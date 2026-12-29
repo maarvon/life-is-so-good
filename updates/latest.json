@@ -1,7 +1,7 @@
 {
-  "versionCode": 105,
-  "versionName": "1.5.0",
-  "notes": "Nueva pestaña Alacena: escribe lo que tienes en casa y recibe ideas de platillos nutritivos. Guarda tus recetas favoritas y regístralas con Desayuné esto, Comí esto o Cené esto.",
-  "url": "https://raw.githubusercontent.com/maarvon/life-is-so-good/descargas/life-is-so-good-1.5.0.apk",
-  "sha256": "73a95d0b7597b1a205deea2caf0c0439035be2168626fcbe108413fd0562b393"
+  "versionCode": 106,
+  "versionName": "1.5.1",
+  "notes": "El almuerzo ahora se llama Comida en toda la app. Incluye la pestaña Alacena: escribe lo que tienes en casa, recibe ideas de platillos, guarda tus favoritas y regístralas con un botón.",
+  "url": "https://raw.githubusercontent.com/maarvon/life-is-so-good/descargas/life-is-so-good-1.5.1.apk",
+  "sha256": "80fadb21a3c127aa7c9a1ea6d1f89554a08d23c11227dc1504685b077bbaeada"
 }
