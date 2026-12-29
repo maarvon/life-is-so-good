@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The status bar draws only the shape, in one colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="88"
+    android:viewportHeight="88">
+    <group android:translateX="-20" android:translateY="-20">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M64,98C40,80 28,66 28,52C28,40 37,32 47,32C55,32 61,37 64,43C67,37 73,32 81,32C91,32 100,40 100,52C100,66 88,80 64,98Z" />
+    </group>
+</vector>

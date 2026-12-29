@@ -5,6 +5,7 @@ import 'package:opennutritracker/core/utils/daily_reminder_scheduler.dart';
 import 'package:opennutritracker/core/utils/hive_db_provider.dart';
 import 'package:opennutritracker/core/utils/tracked_day_lock.dart';
 import 'package:opennutritracker/core/utils/tracked_day_reconciler.dart';
+import 'package:opennutritracker/core/utils/user_image_storage.dart';
 import 'package:opennutritracker/core/utils/widget/calorie_widget_writer.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -42,8 +43,7 @@ class DeleteAllUserDataUsecase {
     this._aiCredentials, {
     CalorieWidgetStore? calorieWidgetStore,
     void Function()? forgetTipRecord,
-  }) : _calorieWidgetStore =
-           calorieWidgetStore ?? HomeWidgetCalorieStore(),
+  }) : _calorieWidgetStore = calorieWidgetStore ?? HomeWidgetCalorieStore(),
        _forgetTipRecord = forgetTipRecord;
 
   Future<void> deleteAll() async {
@@ -68,6 +68,10 @@ class DeleteAllUserDataUsecase {
     // profile records it straight away, in the same locked step as the
     // clear: rows it writes from here on are keyed by it, not by the
     // midnight an unrecorded history is assumed to use (#1317).
+    final reminderImages = [
+      for (final reminder in _hiveDBProvider.reminderBox.values)
+        ?reminder.imagePath,
+    ];
     await withTrackedDayLock(() async {
       await Future.wait([
         _hiveDBProvider.configBox.clear(),
@@ -81,9 +85,18 @@ class DeleteAllUserDataUsecase {
         _hiveDBProvider.favouriteMealBox.clear(),
         _hiveDBProvider.habitBox.clear(),
         _hiveDBProvider.habitLogBox.clear(),
+        _hiveDBProvider.reminderBox.clear(),
       ]);
       await recordTrackedDayBoundary(ConfigDataSource(_hiveDBProvider));
     });
+
+    for (final image in reminderImages) {
+      try {
+        await UserImageStorage.delete(image);
+      } catch (error, stackTrace) {
+        _log.warning('Could not delete a picture', error, stackTrace);
+      }
+    }
 
     // The iOS widget reads its own copy of today's figures from the App
     // Group, not from Hive, so it would keep showing the deleted profile

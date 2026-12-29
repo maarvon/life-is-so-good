@@ -10,6 +10,7 @@ import 'package:opennutritracker/core/data/dbo/favourite_meal_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/intake_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/meal_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/recipe_dbo.dart';
+import 'package:opennutritracker/core/data/dbo/reminder_dbo.dart';
 import 'package:opennutritracker/core/data/repository/config_repository.dart';
 import 'package:opennutritracker/core/data/repository/custom_activity_template_repository.dart';
 import 'package:opennutritracker/core/data/repository/favourite_meal_repository.dart';
@@ -23,6 +24,7 @@ import 'package:opennutritracker/core/utils/export_write_verifier.dart';
 import 'package:opennutritracker/core/utils/tracked_day_lock.dart';
 import 'package:opennutritracker/core/utils/user_image_storage.dart';
 import 'package:opennutritracker/features/habits/data/repository/habit_repository.dart';
+import 'package:opennutritracker/features/reminders/data/repository/reminder_repository.dart';
 import 'package:opennutritracker/features/settings/domain/export_import_failure.dart';
 import 'package:opennutritracker/features/settings/domain/goal_settings_backup.dart';
 import 'package:opennutritracker/features/settings/domain/tracked_day_boundary_record.dart';
@@ -43,8 +45,9 @@ class ExportDataUsecase {
   final ConfigRepository _configRepository;
   final FavouriteMealRepository _favouriteMealRepository;
 
-  /// Null only in tests that do not look at the habits.
+  /// Null only in tests that do not look at them.
   final HabitRepository? _habitRepository;
+  final ReminderRepository? _reminderRepository;
 
   ExportDataUsecase(
     this._userActivityRepository,
@@ -57,10 +60,13 @@ class ExportDataUsecase {
     this._configRepository,
     this._favouriteMealRepository, {
     HabitRepository? habitRepository,
-  }) : _habitRepository = habitRepository;
+    ReminderRepository? reminderRepository,
+  }) : _habitRepository = habitRepository,
+       _reminderRepository = reminderRepository;
 
   static const habitsJsonFileName = 'habits.json';
   static const habitLogJsonFileName = 'habit_log.json';
+  static const remindersJsonFileName = 'reminders.json';
 
   /// Exports user activity, intake, tracked day, recipe, weight-log, Custom
   /// activity template and favourites data, plus the profile's goal
@@ -282,6 +288,7 @@ class ExportDataUsecase {
             customMeals: _customMealDataSource.getAllCustomMeals(),
             intakes: fullIntake,
             favourites: fullFavourites,
+            reminders: _reminderRepository?.getAllDBOs() ?? const [],
           ),
         );
 
@@ -313,6 +320,16 @@ class ExportDataUsecase {
             templatesBytes,
           ),
         );
+
+        final reminders = _reminderRepository?.getAllDBOs();
+        if (reminders != null) {
+          final bytes = utf8.encode(
+            jsonEncode([for (final r in reminders) r.toJson()]),
+          );
+          archive.addFile(
+            ArchiveFile(remindersJsonFileName, bytes.length, bytes),
+          );
+        }
 
         final habits = _habitRepository;
         if (habits != null) {
@@ -379,6 +396,7 @@ class ExportDataUsecase {
     required Iterable<MealDBO> customMeals,
     required Iterable<IntakeDBO> intakes,
     Iterable<FavouriteMealDBO> favourites = const [],
+    Iterable<ReminderDBO> reminders = const [],
   }) {
     final seen = <String>{};
     final paths = <String>[];
@@ -401,6 +419,9 @@ class ExportDataUsecase {
     }
     for (final favourite in favourites) {
       add(favourite.meal.localImagePath);
+    }
+    for (final reminder in reminders) {
+      add(reminder.imagePath);
     }
     return paths;
   }

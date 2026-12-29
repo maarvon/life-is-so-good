@@ -5,7 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:path_provider/path_provider.dart';
 
-/// Two flavours of user-attached photo the app persists on disk.
+/// The kinds of user-attached photo the app persists on disk.
 ///
 /// Recipes live under `recipe_images/`, custom meals live under
 /// `meal_images/`. The subdirectory split keeps the two namespaces
@@ -17,7 +17,8 @@ import 'package:path_provider/path_provider.dart';
 enum UserImageKind {
   recipe('recipe_images'),
   meal('meal_images'),
-  profile('profile_images');
+  profile('profile_images'),
+  reminder('reminder_images');
 
   const UserImageKind(this.subdir);
 

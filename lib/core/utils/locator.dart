@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:get_it/get_it.dart';
 import 'package:opennutritracker/core/data/data_source/config_data_source.dart';
@@ -134,6 +136,10 @@ import 'package:opennutritracker/features/recipes/presentation/bloc/recipe_detai
 import 'package:opennutritracker/features/recipes/presentation/bloc/recipes_bloc.dart';
 import 'package:opennutritracker/features/scanner/domain/usecase/search_product_by_barcode_usecase.dart';
 import 'package:opennutritracker/features/scanner/presentation/scanner_bloc.dart';
+import 'package:opennutritracker/features/reminders/data/data_source/reminder_data_source.dart';
+import 'package:opennutritracker/features/reminders/data/repository/reminder_repository.dart';
+import 'package:opennutritracker/features/reminders/domain/reminder_scheduler.dart';
+import 'package:opennutritracker/features/reminders/presentation/bloc/reminders_bloc.dart';
 import 'package:opennutritracker/features/settings/domain/usecase/download_sample_csv_usecase.dart';
 import 'package:opennutritracker/features/settings/domain/usecase/download_sample_json_usecase.dart';
 import 'package:opennutritracker/features/settings/domain/usecase/import_recipes_json_usecase.dart';
@@ -234,6 +240,14 @@ Future<void> initLocator() async {
       locator<ConfigRepository>(),
       locator<NotificationService>(),
     ),
+  );
+
+  locator.registerLazySingleton<ReminderScheduler>(
+    () => ReminderScheduler(locator(), locator(), locator(), locator()),
+  );
+  // Only the active profile's reminders may ring.
+  hiveDBProvider.addListener(
+    () => unawaited(locator<ReminderScheduler>().refresh()),
   );
 
   // The iOS home-screen widget's App Group copy. One instance for Home,
@@ -396,6 +410,9 @@ Future<void> initLocator() async {
   locator.registerFactory(() => FavouriteMealBloc(locator(), locator()));
   // One per star, closed by the star's widget.
   locator.registerFactory(() => FavouriteToggleBloc(locator(), locator()));
+  locator.registerFactory<RemindersBloc>(
+    () => RemindersBloc(locator(), locator(), locator()),
+  );
   // Shared by the Home card and the habits screens, so a mark made on one
   // shows on the others.
   locator.registerLazySingleton<HabitsBloc>(
@@ -585,6 +602,7 @@ Future<void> initLocator() async {
       locator(),
       locator(),
       habitRepository: locator(),
+      reminderRepository: locator(),
     ),
   );
   locator.registerLazySingleton(
@@ -598,6 +616,8 @@ Future<void> initLocator() async {
       locator(),
       locator(),
       habitRepository: locator(),
+      reminderRepository: locator(),
+      onRemindersImported: () => locator<ReminderScheduler>().refresh(),
       restoreTrackedDays:
           (
             write, {
@@ -683,6 +703,9 @@ Future<void> initLocator() async {
   locator.registerLazySingleton<CustomActivityTemplateRepository>(
     () => CustomActivityTemplateRepository(locator()),
   );
+  locator.registerLazySingleton<ReminderRepository>(
+    () => ReminderRepository(locator()),
+  );
   locator.registerLazySingleton<HabitRepository>(
     () => HabitRepository(locator()),
   );
@@ -735,6 +758,9 @@ Future<void> initLocator() async {
   );
   locator.registerLazySingleton<CustomActivityTemplateDataSource>(
     () => CustomActivityTemplateDataSource(hiveDBProvider),
+  );
+  locator.registerLazySingleton<ReminderDataSource>(
+    () => ReminderDataSource(hiveDBProvider),
   );
   locator.registerLazySingleton<HabitDataSource>(
     () => HabitDataSource(hiveDBProvider),

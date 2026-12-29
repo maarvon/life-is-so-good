@@ -1,3 +1,4 @@
+import 'package:opennutritracker/core/data/dbo/reminder_dbo.dart';
 import 'package:opennutritracker/core/data/repository/profile_repository.dart';
 import 'package:opennutritracker/core/domain/entity/profile_entity.dart';
 import 'package:opennutritracker/core/domain/usecase/switch_profile_usecase.dart';
@@ -31,7 +32,20 @@ class DeleteProfileUsecase {
       await _switchProfileUsecase.switchProfile(fallback);
     }
 
+    // The rows are the only record of which pictures were this profile's.
+    final reminders = await _hiveDBProvider.openScopedBox<ReminderDBO>(
+      HiveDBProvider.reminderBoxName,
+      profile.boxSuffix,
+    );
+    final reminderImages = [
+      for (final reminder in reminders.values) ?reminder.imagePath,
+    ];
+    await reminders.close();
+
     await _hiveDBProvider.deleteProfileBoxes(profile.boxSuffix);
+    for (final image in reminderImages) {
+      await UserImageStorage.delete(image);
+    }
     final imagePath = profile.imagePath;
     if (imagePath != null) {
       await UserImageStorage.delete(imagePath);

@@ -20,6 +20,7 @@ import 'package:opennutritracker/core/data/dbo/physical_activity_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/profile_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/recipe_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/recipe_ingredient_dbo.dart';
+import 'package:opennutritracker/core/data/dbo/reminder_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/tracked_day_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/user_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/user_gender_dbo.dart';
@@ -48,6 +49,7 @@ extension HiveRegistrar on HiveInterface {
     registerAdapter(ProfileDBOAdapter());
     registerAdapter(RecipeDBOAdapter());
     registerAdapter(RecipeIngredientDBOAdapter());
+    registerAdapter(ReminderDBOAdapter());
     registerAdapter(TrackedDayDBOAdapter());
     registerAdapter(UserActivityDBOAdapter());
     registerAdapter(UserDBOAdapter());
@@ -79,6 +81,7 @@ extension IsolatedHiveRegistrar on IsolatedHiveInterface {
     registerAdapter(ProfileDBOAdapter());
     registerAdapter(RecipeDBOAdapter());
     registerAdapter(RecipeIngredientDBOAdapter());
+    registerAdapter(ReminderDBOAdapter());
     registerAdapter(TrackedDayDBOAdapter());
     registerAdapter(UserActivityDBOAdapter());
     registerAdapter(UserDBOAdapter());

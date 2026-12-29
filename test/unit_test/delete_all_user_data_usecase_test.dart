@@ -9,6 +9,7 @@ import 'package:opennutritracker/core/data/dbo/fasting_session_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/favourite_meal_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/habit_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/habit_log_dbo.dart';
+import 'package:opennutritracker/core/data/dbo/reminder_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/intake_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/meal_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/tracked_day_dbo.dart';
@@ -153,6 +154,7 @@ class _TestHiveDBProvider extends HiveDBProvider {
   final Box<FavouriteMealDBO> favourites;
   final Box<HabitDBO> habits;
   final Box<HabitLogDBO> habitLogs;
+  final Box<ReminderDBO> reminders;
   final Box<ConfigDBO> sharedAppConfig;
 
   _TestHiveDBProvider({
@@ -167,6 +169,7 @@ class _TestHiveDBProvider extends HiveDBProvider {
     required this.favourites,
     required this.habits,
     required this.habitLogs,
+    required this.reminders,
     required this.sharedAppConfig,
   });
 
@@ -193,6 +196,8 @@ class _TestHiveDBProvider extends HiveDBProvider {
   @override
   Box<HabitLogDBO> get habitLogBox => habitLogs;
   @override
+  Box<ReminderDBO> get reminderBox => reminders;
+  @override
   Box<ConfigDBO> get appConfigBox => sharedAppConfig;
 }
 
@@ -208,6 +213,7 @@ void main() {
   late Box<FavouriteMealDBO> favouriteBox;
   late Box<HabitDBO> habitBox;
   late Box<HabitLogDBO> habitLogBox;
+  late Box<ReminderDBO> reminderBox;
   late _RecordingWidgetStore widgetStore;
 
   setUp(() async {
@@ -230,6 +236,9 @@ void main() {
       habits: habitBox = await Hive.openBox<HabitDBO>('wipe_habits_$tag'),
       habitLogs: habitLogBox = await Hive.openBox<HabitLogDBO>(
         'wipe_habit_log_$tag',
+      ),
+      reminders: reminderBox = await Hive.openBox<ReminderDBO>(
+        'wipe_reminders_$tag',
       ),
       favourites: favouriteBox = await Hive.openBox<FavouriteMealDBO>(
         'wipe_favourites_$tag',
@@ -401,6 +410,17 @@ void main() {
 
     expect(habitBox.isEmpty, isTrue);
     expect(habitLogBox.isEmpty, isTrue);
+  });
+
+  test('clears the active profile\'s reminders', () async {
+    await reminderBox.put(
+      'r',
+      ReminderDBO(id: 'r', title: 'Private', times: [480], enabled: true),
+    );
+
+    await sut.deleteAll();
+
+    expect(reminderBox.isEmpty, isTrue);
   });
 
   test('clears the home-screen widget', () async {

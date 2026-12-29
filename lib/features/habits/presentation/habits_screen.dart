@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:opennutritracker/core/presentation/widgets/app_card.dart';
 import 'package:opennutritracker/core/styles/dimens.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
+import 'package:opennutritracker/core/utils/navigation_options.dart';
 import 'package:opennutritracker/features/habits/domain/entity/habit_entity.dart';
 import 'package:opennutritracker/features/habits/presentation/bloc/habits_bloc.dart';
 import 'package:opennutritracker/features/habits/presentation/habit_detail_screen.dart';
@@ -39,7 +40,21 @@ class _HabitsScreenState extends State<HabitsScreen> {
   Widget build(BuildContext context) {
     final s = S.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(s.habitsLabel)),
+      appBar: AppBar(
+        title: Text(s.habitsLabel),
+        actions: [
+          Semantics(
+            identifier: 'habits-reminders',
+            child: IconButton(
+              tooltip: s.remindersLabel,
+              icon: const Icon(Icons.notifications_outlined),
+              onPressed: () => Navigator.of(
+                context,
+              ).pushNamed(NavigationOptions.remindersRoute),
+            ),
+          ),
+        ],
+      ),
       floatingActionButton: Semantics(
         identifier: 'habits-add',
         child: FloatingActionButton.extended(

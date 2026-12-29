@@ -13,6 +13,7 @@ import 'package:opennutritracker/core/data/dbo/intake_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/meal_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/profile_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/recipe_dbo.dart';
+import 'package:opennutritracker/core/data/dbo/reminder_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/tracked_day_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/user_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/water_intake_dbo.dart';
@@ -71,6 +72,8 @@ class HiveDBProvider extends ChangeNotifier {
   // The habits this person follows, and what they did of each per day.
   static const habitBoxName = 'HabitBox';
   static const habitLogBoxName = 'HabitLogBox';
+  // Reminders this person wrote. Only the active profile's are scheduled.
+  static const reminderBoxName = 'ReminderBox';
   // #471: registry of profiles. Global — shared across every profile so
   // the app can enumerate and switch profiles before any one of them is
   // active.
@@ -97,6 +100,7 @@ class HiveDBProvider extends ChangeNotifier {
     favouriteMealBoxName,
     habitBoxName,
     habitLogBoxName,
+    reminderBoxName,
   ];
 
   // Global boxes — opened once, never closed on a profile switch.
@@ -127,6 +131,7 @@ class HiveDBProvider extends ChangeNotifier {
   Box<FavouriteMealDBO>? _favouriteMealBox;
   Box<HabitDBO>? _habitBox;
   Box<HabitLogDBO>? _habitLogBox;
+  Box<ReminderDBO>? _reminderBox;
 
   late final HiveAesCipher _cipher;
   String _activeProfileId = '';
@@ -153,6 +158,8 @@ class HiveDBProvider extends ChangeNotifier {
   Box<HabitDBO> get habitBox => _requireBox(_habitBox, habitBoxName);
   Box<HabitLogDBO> get habitLogBox =>
       _requireBox(_habitLogBox, habitLogBoxName);
+  Box<ReminderDBO> get reminderBox =>
+      _requireBox(_reminderBox, reminderBoxName);
 
   Box<T> _requireBox<T>(Box<T>? box, String name) {
     if (_switching) {
@@ -255,6 +262,7 @@ class HiveDBProvider extends ChangeNotifier {
     );
     _habitBox = await _openEncryptedBox(boxNameFor(habitBoxName, suffix));
     _habitLogBox = await _openEncryptedBox(boxNameFor(habitLogBoxName, suffix));
+    _reminderBox = await _openEncryptedBox(boxNameFor(reminderBoxName, suffix));
   }
 
   Future<void> _closeActiveProfileBoxes() async {
@@ -270,6 +278,7 @@ class HiveDBProvider extends ChangeNotifier {
       if (_favouriteMealBox != null) _favouriteMealBox!.close(),
       if (_habitBox != null) _habitBox!.close(),
       if (_habitLogBox != null) _habitLogBox!.close(),
+      if (_reminderBox != null) _reminderBox!.close(),
     ]);
     _configBox = null;
     _intakeBox = null;
@@ -282,6 +291,7 @@ class HiveDBProvider extends ChangeNotifier {
     _favouriteMealBox = null;
     _habitBox = null;
     _habitLogBox = null;
+    _reminderBox = null;
   }
 
   /// Opens (or returns the already-open) box for an arbitrary profile

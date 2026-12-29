@@ -1,3 +1,5 @@
+import 'dart:ui' show Color;
+
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:logging/logging.dart';
@@ -15,6 +17,12 @@ class NotificationService {
   // the system notification settings.
   static const String _channelId = 'daily_reminder';
   static const String _fastingChannelId = 'fasting_complete';
+  static const String _remindersChannelId = 'reminders';
+
+  /// Ids from here up belong to the user's own reminders; lower ones are
+  /// fixed. 999 is the one a test from the editor uses.
+  static const int firstReminderId = 1000;
+  static const int _testReminderId = 999;
 
   final _log = Logger('NotificationService');
   final FlutterLocalNotificationsPlugin _plugin =
@@ -30,7 +38,8 @@ class NotificationService {
     tz.setLocalLocation(tz.getLocation(timeZone.identifier));
 
     const androidSettings = AndroidInitializationSettings(
-      '@mipmap/ic_launcher',
+      // Kept from the resource shrinker by res/raw/keep.xml.
+      'ic_notification',
     );
     const iosSettings = DarwinInitializationSettings(
       requestAlertPermission: false,
@@ -137,6 +146,125 @@ class NotificationService {
     await _ensureInitialized();
     final pending = await _plugin.pendingNotificationRequests();
     return pending.any((request) => request.id == _dailyReminderId);
+  }
+
+  /// Whether the OS lets the app show notifications. True where the platform
+  /// cannot say.
+  Future<bool> areNotificationsAllowed() async {
+    await _ensureInitialized();
+    return await _android?.areNotificationsEnabled() ?? true;
+  }
+
+  AndroidFlutterLocalNotificationsPlugin? get _android =>
+      _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin
+      >();
+
+  /// The system page where the user can allow this app's notifications.
+  Future<void> openSystemSettings() async {
+    await _ensureInitialized();
+    await _android?.openAppNotificationSettings();
+  }
+
+  /// Shows a notification every day at [hour]:[minute], replacing the one
+  /// pending under [id]. On the minute where the OS allows exact alarms,
+  /// otherwise whenever it next wakes up after it.
+  Future<void> scheduleReminder({
+    required int id,
+    required int hour,
+    required int minute,
+    required String title,
+    required String body,
+    required String? imagePath,
+    required String channelName,
+    required String channelDescription,
+  }) async {
+    assert(id >= firstReminderId);
+    await _ensureInitialized();
+    final exact = await _android?.canScheduleExactNotifications() ?? false;
+    await _plugin.zonedSchedule(
+      id: id,
+      title: title,
+      body: body,
+      scheduledDate: computeNextOccurrence(
+        tz.TZDateTime.now(tz.local),
+        hour,
+        minute,
+      ),
+      notificationDetails: _reminderDetails(
+        body,
+        imagePath,
+        channelName,
+        channelDescription,
+      ),
+      androidScheduleMode: exact
+          ? AndroidScheduleMode.exactAllowWhileIdle
+          : AndroidScheduleMode.inexactAllowWhileIdle,
+      matchDateTimeComponents: DateTimeComponents.time,
+    );
+  }
+
+  /// Shows a reminder at once, so its author can see how it looks.
+  Future<void> showReminderNow({
+    required String title,
+    required String body,
+    required String? imagePath,
+    required String channelName,
+    required String channelDescription,
+  }) async {
+    await _ensureInitialized();
+    await _plugin.show(
+      id: _testReminderId,
+      title: title,
+      body: body,
+      notificationDetails: _reminderDetails(
+        body,
+        imagePath,
+        channelName,
+        channelDescription,
+      ),
+    );
+  }
+
+  static NotificationDetails _reminderDetails(
+    String body,
+    String? imagePath,
+    String channelName,
+    String channelDescription,
+  ) {
+    final image = imagePath == null ? null : FilePathAndroidBitmap(imagePath);
+    return NotificationDetails(
+      android: AndroidNotificationDetails(
+        _remindersChannelId,
+        channelName,
+        channelDescription: channelDescription,
+        importance: Importance.high,
+        priority: Priority.high,
+        category: AndroidNotificationCategory.reminder,
+        color: const Color(0xFFB23A66),
+        largeIcon: image,
+        // Expanded, a picture shows in full and a long text is not cut.
+        styleInformation: image == null
+            ? BigTextStyleInformation(body)
+            : BigPictureStyleInformation(image, hideExpandedLargeIcon: true),
+      ),
+      iOS: const DarwinNotificationDetails(),
+    );
+  }
+
+  /// The ids of the user's reminders the OS holds right now.
+  Future<List<int>> pendingReminderIds() async {
+    await _ensureInitialized();
+    final pending = await _plugin.pendingNotificationRequests();
+    return [
+      for (final request in pending)
+        if (request.id >= firstReminderId) request.id,
+    ];
+  }
+
+  Future<void> cancelReminder(int id) async {
+    await _ensureInitialized();
+    await _plugin.cancel(id: id);
   }
 
   /// Schedules a one-shot notification for the moment a fasting session is

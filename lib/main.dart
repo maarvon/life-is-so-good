@@ -49,6 +49,8 @@ import 'package:opennutritracker/features/home/presentation/screens/import_activ
 import 'package:opennutritracker/features/home/presentation/screens/import_meal_scanner_screen.dart';
 import 'package:opennutritracker/features/scanner/scanner_screen.dart';
 import 'package:opennutritracker/features/meal_detail/meal_detail_screen.dart';
+import 'package:opennutritracker/features/reminders/domain/reminder_scheduler.dart';
+import 'package:opennutritracker/features/reminders/presentation/reminders_screen.dart';
 import 'package:opennutritracker/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:opennutritracker/features/settings/presentation/widgets/accent_colour_screen.dart';
 import 'package:opennutritracker/features/settings/presentation/widgets/health_sync_screen.dart';
@@ -64,8 +66,10 @@ final _appLocales = appLocales(S.supportedLocales);
 
 /// Best-effort: a notification plugin that fails is logged, never allowed to
 /// keep the app from opening or to escape a language change.
-Future<void> _refreshDailyReminder(Locale? locale) =>
-    locator<DailyReminderScheduler>().refresh(locale: locale);
+Future<void> _refreshDailyReminder(Locale? locale) async {
+  await locator<DailyReminderScheduler>().refresh(locale: locale);
+  await locator<ReminderScheduler>().setLocale(locale);
+}
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -413,6 +417,7 @@ class _OpenNutriTrackerAppState extends State<OpenNutriTrackerApp>
             const WeightHistoryScreen(),
         NavigationOptions.fastingRoute: (context) => const FastingScreen(),
         NavigationOptions.habitsRoute: (context) => const HabitsScreen(),
+        NavigationOptions.remindersRoute: (context) => const RemindersScreen(),
         NavigationOptions.manageProfilesRoute: (context) =>
             const ManageProfilesScreen(),
       },

@@ -20,6 +20,7 @@ class NavigationOptions {
   static const weightHistoryRoute = "weightHistory";
   static const fastingRoute = "fasting";
   static const habitsRoute = "habits";
+  static const remindersRoute = "reminders";
   static const accentColourRoute = "accentColour";
 
   /// Named rather than pushed directly because Health Connect can ask for this

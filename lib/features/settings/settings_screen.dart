@@ -19,8 +19,6 @@ import 'package:opennutritracker/core/utils/app_locale_sync.dart';
 import 'package:opennutritracker/core/utils/navigation_options.dart';
 import 'package:opennutritracker/core/utils/energy_unit_provider.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
-import 'package:opennutritracker/core/utils/daily_reminder_scheduler.dart';
-import 'package:opennutritracker/core/utils/notification_service.dart';
 import 'package:opennutritracker/core/utils/locale_provider.dart';
 import 'package:opennutritracker/core/utils/reload_diary_and_trends.dart';
 import 'package:opennutritracker/core/utils/theme_mode_provider.dart';
@@ -504,49 +502,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const SizedBox(height: Dimens.spacing20),
               SettingsCategoryHeader(
                 palette: palette,
-                label: S.of(context).settingsNotificationsLabel,
+                label: S.of(context).remindersLabel,
               ),
               SettingsGroup(
                 palette: palette,
                 tiles: [
-                  _SettingsSwitchTile(
+                  SettingsTile(
                     palette: palette,
                     icon: Icons.notifications_rounded,
-                    title: S.of(context).settingsNotificationsLabel,
-                    subtitle: state.notificationsEnabled
-                        ? S
-                              .of(context)
-                              .settingsNotificationsTimeLabel(
-                                _formatNotificationTime(
-                                  state.notificationHour,
-                                  state.notificationMinute,
-                                ),
-                              )
-                        : null,
-                    value: state.notificationsEnabled,
-                    onChanged: (bool value) =>
-                        _onNotificationToggled(context, value, state),
+                    title: S.of(context).remindersLabel,
+                    subtitle: S.of(context).remindersSettingsHint,
+                    onTap: () => Navigator.of(
+                      context,
+                    ).pushNamed(NavigationOptions.remindersRoute),
                   ),
-                  if (state.notificationsEnabled)
-                    SettingsTile(
-                      palette: palette,
-                      icon: Icons.access_time_rounded,
-                      title: S
-                          .of(context)
-                          .settingsNotificationsTimeLabel(
-                            _formatNotificationTime(
-                              state.notificationHour,
-                              state.notificationMinute,
-                            ),
-                          ),
-                      onTap: () => _pickNotificationTime(
-                        context,
-                        TimeOfDay(
-                          hour: state.notificationHour,
-                          minute: state.notificationMinute,
-                        ),
-                      ),
-                    ),
                 ],
               ),
               const SizedBox(height: Dimens.spacing20),
@@ -699,56 +668,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
       appBar: AppBar(title: Text(S.of(context).settingsLabel)),
       body: body,
     );
-  }
-
-  String _formatNotificationTime(int hour, int minute) {
-    final h = hour.toString().padLeft(2, '0');
-    final m = minute.toString().padLeft(2, '0');
-    return '$h:$m';
-  }
-
-  Future<void> _onNotificationToggled(
-    BuildContext context,
-    bool enabled,
-    SettingsLoadedState state,
-  ) async {
-    final l10n = S.of(context);
-    final locale = Localizations.localeOf(context);
-    final notificationService = locator<NotificationService>();
-    await notificationService.initialize();
-    if (enabled) {
-      final granted = await notificationService.requestPermission();
-      if (!granted) {
-        if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.notificationsPermissionDeniedSnack)),
-          );
-        }
-        return;
-      }
-    }
-    // Saves the choice and schedules or cancels in one step, in turn with
-    // any language-change refresh still running.
-    await locator<DailyReminderScheduler>().setEnabled(
-      enabled,
-      locale: locale,
-    );
-    _settingsBloc.add(LoadSettingsEvent());
-  }
-
-  Future<void> _pickNotificationTime(
-    BuildContext context,
-    TimeOfDay current,
-  ) async {
-    final locale = Localizations.localeOf(context);
-    final picked = await showTimePicker(context: context, initialTime: current);
-    if (picked == null) return;
-    await locator<DailyReminderScheduler>().setTime(
-      picked.hour,
-      picked.minute,
-      locale: locale,
-    );
-    _settingsBloc.add(LoadSettingsEvent());
   }
 
   void _showFoodUnitsDialog(

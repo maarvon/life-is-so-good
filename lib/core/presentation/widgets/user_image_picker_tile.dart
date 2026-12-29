@@ -38,12 +38,14 @@ class UserImagePickerTile extends StatelessWidget {
         UserImageKind.recipe => Icons.restaurant_menu_rounded,
         UserImageKind.meal => Icons.restaurant_rounded,
         UserImageKind.profile => Icons.person_rounded,
+        UserImageKind.reminder => Icons.notifications_rounded,
       };
 
   String get _semanticsIdentifier => switch (kind) {
         UserImageKind.recipe => 'recipe-builder-image-picker',
         UserImageKind.meal => 'edit-meal-image-picker',
         UserImageKind.profile => 'profile-image-picker',
+        UserImageKind.reminder => 'reminder-image-picker',
       };
 
   _Strings _stringsFor(BuildContext context) {
@@ -56,7 +58,7 @@ class UserImagePickerTile extends StatelessWidget {
           pickFromGallery: s.recipeImagePickFromGallery,
           remove: s.recipeImageRemove,
         ),
-      UserImageKind.meal => _Strings(
+      UserImageKind.meal || UserImageKind.reminder => _Strings(
           add: s.mealImageLabel,
           replace: s.mealImageReplace,
           takePhoto: s.mealImageTakePhoto,

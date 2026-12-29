@@ -25,6 +25,7 @@ import 'package:opennutritracker/core/data/dbo/intake_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/meal_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/profile_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/recipe_dbo.dart';
+import 'package:opennutritracker/core/data/dbo/reminder_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/tracked_day_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/weight_log_dbo.dart';
 import 'package:opennutritracker/core/data/repository/config_repository.dart';
@@ -39,6 +40,9 @@ import 'package:opennutritracker/core/utils/hive_db_provider.dart';
 import 'package:opennutritracker/features/habits/data/data_source/habit_data_source.dart';
 import 'package:opennutritracker/features/habits/data/repository/habit_repository.dart';
 import 'package:opennutritracker/features/habits/domain/entity/habit_entity.dart';
+import 'package:opennutritracker/features/reminders/data/data_source/reminder_data_source.dart';
+import 'package:opennutritracker/features/reminders/data/repository/reminder_repository.dart';
+import 'package:opennutritracker/features/reminders/domain/entity/reminder_entity.dart';
 import 'package:opennutritracker/features/settings/domain/export_import_failure.dart';
 import 'package:opennutritracker/features/settings/domain/usecase/export_data_usecase.dart';
 import 'package:opennutritracker/features/settings/domain/usecase/import_data_usecase.dart';
@@ -101,6 +105,7 @@ void main() {
   late Directory temp;
   late PathProviderPlatform originalPathProvider;
   var boxSet = 0;
+  var imports = 0;
 
   setUpAll(registerHiveAdaptersOnce);
 
@@ -135,6 +140,7 @@ void main() {
       profileBox: await Hive.openBox<ProfileDBO>('profile$n'),
       habitBox: await Hive.openBox<HabitDBO>('habit$n'),
       habitLogBox: await Hive.openBox<HabitLogDBO>('habitLog$n'),
+      reminderBox: await Hive.openBox<ReminderDBO>('reminder$n'),
     );
   }
 
@@ -239,6 +245,7 @@ void main() {
             RecipeDataSource(db),
           ),
           habitRepository: repositoryOf(db),
+          reminderRepository: ReminderRepository(ReminderDataSource(db)),
         ).assembleArchive(
           format: format,
           userActivityJsonFileName: _files.activity,
@@ -267,6 +274,8 @@ void main() {
         ),
         pickFile: () async => _PickedFile(zip.uri),
         habitRepository: repositoryOf(db),
+        reminderRepository: ReminderRepository(ReminderDataSource(db)),
+        onRemindersImported: () async => imports++,
       ).importData(
         _files.activity,
         _files.intake,
@@ -302,6 +311,33 @@ void main() {
         await restored.loadHabits(_today),
         await repository.loadHabits(_today),
       );
+    });
+
+    test('restores reminders with their picture and schedules them', () async {
+      final source = await device();
+      const slug = 'reminder_images/r-1.webp';
+      final picture = File('${temp.path}/$slug');
+      await picture.create(recursive: true);
+      await picture.writeAsBytes([1, 2, 3]);
+      const reminder = ReminderEntity(
+        id: 'r',
+        title: 'Hola',
+        message: 'Respira',
+        times: [480, 1320],
+        imagePath: slug,
+      );
+      await ReminderRepository(ReminderDataSource(source)).save(reminder);
+      final archive = await export(source, .json);
+      await picture.delete();
+
+      final target = await device();
+      imports = 0;
+      expect(await import(target, archive), isTrue);
+      expect(ReminderRepository(ReminderDataSource(target)).getAll(), [
+        reminder,
+      ]);
+      expect(await picture.readAsBytes(), [1, 2, 3]);
+      expect(imports, 1);
     });
 
     test('a CSV export leaves habits out', () async {

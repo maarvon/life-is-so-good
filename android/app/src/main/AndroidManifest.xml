@@ -9,6 +9,10 @@
     <!-- #312: Notification reminders -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Reminders ring at the minute the user chose. The second one replaces
+         the first from Android 13 on. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
     <!-- Health Connect: read-only, and only requested once workout import is
          enabled in Settings → Health sync. Nothing is ever written back.
 

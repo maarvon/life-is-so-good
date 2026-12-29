@@ -10,6 +10,7 @@ import 'package:opennutritracker/core/data/dbo/habit_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/habit_log_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/intake_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/recipe_dbo.dart';
+import 'package:opennutritracker/core/data/dbo/reminder_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/tracked_day_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/weight_log_dbo.dart';
 import 'package:opennutritracker/core/data/repository/config_repository.dart';
@@ -27,6 +28,8 @@ import 'package:opennutritracker/core/utils/tracked_day_lock.dart';
 import 'package:opennutritracker/core/utils/user_image_storage.dart';
 import 'package:opennutritracker/features/habits/data/repository/habit_repository.dart';
 import 'package:opennutritracker/features/habits/domain/entity/habit_entity.dart';
+import 'package:opennutritracker/features/reminders/data/repository/reminder_repository.dart';
+import 'package:opennutritracker/features/reminders/domain/entity/reminder_entity.dart';
 import 'package:opennutritracker/features/settings/domain/export_import_failure.dart';
 import 'package:opennutritracker/features/settings/domain/goal_settings_backup.dart';
 import 'package:opennutritracker/features/settings/domain/tracked_day_boundary_record.dart';
@@ -60,8 +63,12 @@ class ImportDataUsecase {
   final ConfigRepository _configRepository;
   final FavouriteMealRepository _favouriteMealRepository;
 
-  /// Null only in tests that do not look at the habits.
+  /// Null only in tests that do not look at them.
   final HabitRepository? _habitRepository;
+  final ReminderRepository? _reminderRepository;
+
+  /// Runs once the backup is in place, to schedule its reminders.
+  final Future<void> Function()? _onRemindersImported;
 
   /// Seam for tests: `FilePicker.pickFile` is static and needs a platform
   /// channel, so the picker outcomes (#1103: cancel, a pick without a
@@ -83,7 +90,11 @@ class ImportDataUsecase {
     PickImportFile pickFile = _pickAnyFile,
     RestoreTrackedDays? restoreTrackedDays,
     HabitRepository? habitRepository,
+    ReminderRepository? reminderRepository,
+    Future<void> Function()? onRemindersImported,
   }) : _habitRepository = habitRepository,
+       _reminderRepository = reminderRepository,
+       _onRemindersImported = onRemindersImported,
        _pickFile = pickFile,
        _restoreTrackedDays = restoreTrackedDays;
 
@@ -184,6 +195,18 @@ class ImportDataUsecase {
             return log..day = habitDayKey(parseHabitDay(log.day));
           });
 
+    // Reminders, absent from zips written before they existed.
+    final remindersFile = archive.findFile(
+      ExportDataUsecase.remindersJsonFileName,
+    );
+    final reminderDBOs = remindersFile == null
+        ? const <ReminderDBO>[]
+        : _decodeJsonList(remindersFile, (json) {
+            final reminder = ReminderDBO.fromJson(json);
+            return reminder
+              ..times = ReminderEntity.normalizeTimes(reminder.times);
+          });
+
     // The profile's goal settings (#1363), absent from zips written before
     // they were exported. Checked here with everything else, so a bad
     // value rejects the zip before any of the writes below.
@@ -226,6 +249,7 @@ class ImportDataUsecase {
         await _favouriteMealRepository.addAllFavouriteDBOs(favouriteDBOs);
       }
       await _habitRepository?.addAll(habitDBOs, habitLogDBOs);
+      await _reminderRepository?.addAllDBOs(reminderDBOs);
       if (goalSettings != null) {
         await _configRepository.setConfigGoalSettings(
           kcalAdjustment: goalSettings.kcalAdjustment,
@@ -237,20 +261,21 @@ class ImportDataUsecase {
         );
       }
 
-      final recipeDir = await UserImageStorage.ensureDirectory(
-        UserImageKind.recipe,
-      );
-      final mealDir = await UserImageStorage.ensureDirectory(
-        UserImageKind.meal,
-      );
+      final imageDirs = {
+        for (final kind in [
+          UserImageKind.recipe,
+          UserImageKind.meal,
+          UserImageKind.reminder,
+        ])
+          kind.subdir: await UserImageStorage.ensureDirectory(kind),
+      };
       for (final entry in archive.files) {
         if (!entry.isFile) continue;
         final sanitized = UserImageStorage.sanitizeRelative(entry.name);
         if (sanitized == null) continue;
         final parts = sanitized.split('/');
-        final targetDir = parts[0] == UserImageKind.recipe.subdir
-            ? recipeDir
-            : mealDir;
+        final targetDir =
+            imageDirs[parts[0]] ?? imageDirs[UserImageKind.meal.subdir]!;
         final destPath = '${targetDir.path}/${parts[1]}';
         final destFile = File(destPath);
         await destFile.writeAsBytes(entry.content as List<int>, flush: true);
@@ -258,6 +283,8 @@ class ImportDataUsecase {
 
       return true;
     }, startedOn: startedOn);
+    // After the pictures are in place, which the notifications point at.
+    if (imported == true) await _onRemindersImported?.call();
     return imported ?? false;
   }
 
