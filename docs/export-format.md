@@ -30,6 +30,8 @@ next to its CSV counterpart will not find one.
 | `custom_activity_templates.json` | Saved custom activities — name and typical kcal.         |
 | `goal_settings.json`             | The profile's goal settings. See [below](#goal_settingsjson). |
 | `user_favourites.json`           | The starred foods and meals, each with a meal snapshot. See [below](#user_favouritesjson). |
+| `habits.json`                    | Habits: `id`, `name` (null follows the app language), `iconKey`, `slots`, `order`, `startDay`, `removed`. Optional on import, merged by `id`. |
+| `habit_log.json`                 | One row per habit and logical day with something done: `habitId`, `day`, `doneSlots`, `plannedSlots`. Optional on import, merged by habit and day. |
 | `tracked_day_boundary.json`      | The day boundary the tracked days are keyed by. See [below](#tracked_day_boundaryjson--tracked_day_boundarycsv). |
 
 **CSV bundle**

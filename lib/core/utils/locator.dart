@@ -121,6 +121,9 @@ import 'package:opennutritracker/features/fasting/domain/usecase/complete_fastin
 import 'package:opennutritracker/features/fasting/domain/usecase/get_active_fasting_session_usecase.dart';
 import 'package:opennutritracker/features/fasting/domain/usecase/start_fasting_usecase.dart';
 import 'package:opennutritracker/features/fasting/presentation/bloc/fasting_bloc.dart';
+import 'package:opennutritracker/features/habits/data/data_source/habit_data_source.dart';
+import 'package:opennutritracker/features/habits/data/repository/habit_repository.dart';
+import 'package:opennutritracker/features/habits/presentation/bloc/habits_bloc.dart';
 import 'package:opennutritracker/features/home/presentation/bloc/home_bloc.dart';
 import 'package:opennutritracker/features/meal_detail/presentation/bloc/meal_detail_bloc.dart';
 import 'package:opennutritracker/features/onboarding/presentation/bloc/onboarding_bloc.dart';
@@ -393,6 +396,11 @@ Future<void> initLocator() async {
   locator.registerFactory(() => FavouriteMealBloc(locator(), locator()));
   // One per star, closed by the star's widget.
   locator.registerFactory(() => FavouriteToggleBloc(locator(), locator()));
+  // Shared by the Home card and the habits screens, so a mark made on one
+  // shows on the others.
+  locator.registerLazySingleton<HabitsBloc>(
+    () => HabitsBloc(locator(), locator()),
+  );
   // #84: fasting timer. Factory so the screen-scoped timer and dialog
   // state reset cleanly each time the user opens the screen.
   locator.registerFactory<FastingBloc>(
@@ -576,6 +584,7 @@ Future<void> initLocator() async {
       locator(),
       locator(),
       locator(),
+      habitRepository: locator(),
     ),
   );
   locator.registerLazySingleton(
@@ -588,6 +597,7 @@ Future<void> initLocator() async {
       locator(),
       locator(),
       locator(),
+      habitRepository: locator(),
       restoreTrackedDays:
           (
             write, {
@@ -673,6 +683,9 @@ Future<void> initLocator() async {
   locator.registerLazySingleton<CustomActivityTemplateRepository>(
     () => CustomActivityTemplateRepository(locator()),
   );
+  locator.registerLazySingleton<HabitRepository>(
+    () => HabitRepository(locator()),
+  );
   locator.registerLazySingleton<FastingRepository>(
     () => FastingRepository(locator()),
   );
@@ -722,6 +735,9 @@ Future<void> initLocator() async {
   );
   locator.registerLazySingleton<CustomActivityTemplateDataSource>(
     () => CustomActivityTemplateDataSource(hiveDBProvider),
+  );
+  locator.registerLazySingleton<HabitDataSource>(
+    () => HabitDataSource(hiveDBProvider),
   );
   locator.registerLazySingleton<FastingDataSource>(
     () => FastingDataSource(hiveDBProvider),

@@ -22,6 +22,7 @@ import 'package:opennutritracker/core/utils/csv_data_exporter.dart';
 import 'package:opennutritracker/core/utils/export_write_verifier.dart';
 import 'package:opennutritracker/core/utils/tracked_day_lock.dart';
 import 'package:opennutritracker/core/utils/user_image_storage.dart';
+import 'package:opennutritracker/features/habits/data/repository/habit_repository.dart';
 import 'package:opennutritracker/features/settings/domain/export_import_failure.dart';
 import 'package:opennutritracker/features/settings/domain/goal_settings_backup.dart';
 import 'package:opennutritracker/features/settings/domain/tracked_day_boundary_record.dart';
@@ -42,6 +43,9 @@ class ExportDataUsecase {
   final ConfigRepository _configRepository;
   final FavouriteMealRepository _favouriteMealRepository;
 
+  /// Null only in tests that do not look at the habits.
+  final HabitRepository? _habitRepository;
+
   ExportDataUsecase(
     this._userActivityRepository,
     this._intakeRepository,
@@ -51,8 +55,12 @@ class ExportDataUsecase {
     this._weightLogRepository,
     this._customActivityTemplateRepository,
     this._configRepository,
-    this._favouriteMealRepository,
-  );
+    this._favouriteMealRepository, {
+    HabitRepository? habitRepository,
+  }) : _habitRepository = habitRepository;
+
+  static const habitsJsonFileName = 'habits.json';
+  static const habitLogJsonFileName = 'habit_log.json';
 
   /// Exports user activity, intake, tracked day, recipe, weight-log, Custom
   /// activity template and favourites data, plus the profile's goal
@@ -305,6 +313,23 @@ class ExportDataUsecase {
             templatesBytes,
           ),
         );
+
+        final habits = _habitRepository;
+        if (habits != null) {
+          for (final (name, rows) in [
+            (
+              habitsJsonFileName,
+              [for (final h in habits.getAllHabitDBOs()) h.toJson()],
+            ),
+            (
+              habitLogJsonFileName,
+              [for (final l in habits.getAllLogDBOs()) l.toJson()],
+            ),
+          ]) {
+            final bytes = utf8.encode(jsonEncode(rows));
+            archive.addFile(ArchiveFile(name, bytes.length, bytes));
+          }
+        }
 
         // The profile's goal settings (#1363), so a restore after a reset or
         // a reinstall brings back the goals and not just the diary.

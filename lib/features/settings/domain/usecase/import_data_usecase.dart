@@ -6,6 +6,8 @@ import 'package:file_picker/file_picker.dart';
 import 'package:opennutritracker/core/data/data_source/custom_activity_template_dbo.dart';
 import 'package:opennutritracker/core/data/data_source/user_activity_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/favourite_meal_dbo.dart';
+import 'package:opennutritracker/core/data/dbo/habit_dbo.dart';
+import 'package:opennutritracker/core/data/dbo/habit_log_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/intake_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/recipe_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/tracked_day_dbo.dart';
@@ -23,9 +25,12 @@ import 'package:opennutritracker/core/utils/extensions.dart';
 import 'package:opennutritracker/core/utils/off_micronutrient_repair.dart';
 import 'package:opennutritracker/core/utils/tracked_day_lock.dart';
 import 'package:opennutritracker/core/utils/user_image_storage.dart';
+import 'package:opennutritracker/features/habits/data/repository/habit_repository.dart';
+import 'package:opennutritracker/features/habits/domain/entity/habit_entity.dart';
 import 'package:opennutritracker/features/settings/domain/export_import_failure.dart';
 import 'package:opennutritracker/features/settings/domain/goal_settings_backup.dart';
 import 'package:opennutritracker/features/settings/domain/tracked_day_boundary_record.dart';
+import 'package:opennutritracker/features/settings/domain/usecase/export_data_usecase.dart';
 
 /// Opens the system file picker for a single file of any type and resolves
 /// to the pick, or to null when the user dismissed the picker.
@@ -55,6 +60,9 @@ class ImportDataUsecase {
   final ConfigRepository _configRepository;
   final FavouriteMealRepository _favouriteMealRepository;
 
+  /// Null only in tests that do not look at the habits.
+  final HabitRepository? _habitRepository;
+
   /// Seam for tests: `FilePicker.pickFile` is static and needs a platform
   /// channel, so the picker outcomes (#1103: cancel, a pick without a
   /// path, a pick of the wrong file) can only be driven from here.
@@ -74,7 +82,9 @@ class ImportDataUsecase {
     this._favouriteMealRepository, {
     PickImportFile pickFile = _pickAnyFile,
     RestoreTrackedDays? restoreTrackedDays,
-  }) : _pickFile = pickFile,
+    HabitRepository? habitRepository,
+  }) : _habitRepository = habitRepository,
+       _pickFile = pickFile,
        _restoreTrackedDays = restoreTrackedDays;
 
   /// Imports user activity, intake, tracked day, and (optionally) recipe,
@@ -154,6 +164,26 @@ class ImportDataUsecase {
         ? null
         : _decodeJsonList(favouriteFile, FavouriteMealDBO.fromJson);
 
+    // Habits, absent from zips written before they existed. A day that is
+    // not a date rejects the zip here: read back later, it would break the
+    // habits screen for good.
+    final habitsFile = archive.findFile(ExportDataUsecase.habitsJsonFileName);
+    final habitDBOs = habitsFile == null
+        ? const <HabitDBO>[]
+        : _decodeJsonList(habitsFile, (json) {
+            final habit = HabitDBO.fromJson(json);
+            return habit..startDay = habitDayKey(parseHabitDay(habit.startDay));
+          });
+    final habitLogFile = archive.findFile(
+      ExportDataUsecase.habitLogJsonFileName,
+    );
+    final habitLogDBOs = habitLogFile == null
+        ? const <HabitLogDBO>[]
+        : _decodeJsonList(habitLogFile, (json) {
+            final log = HabitLogDBO.fromJson(json);
+            return log..day = habitDayKey(parseHabitDay(log.day));
+          });
+
     // The profile's goal settings (#1363), absent from zips written before
     // they were exported. Checked here with everything else, so a bad
     // value rejects the zip before any of the writes below.
@@ -195,6 +225,7 @@ class ImportDataUsecase {
         // Upsert by identity while retaining favourites not in this backup.
         await _favouriteMealRepository.addAllFavouriteDBOs(favouriteDBOs);
       }
+      await _habitRepository?.addAll(habitDBOs, habitLogDBOs);
       if (goalSettings != null) {
         await _configRepository.setConfigGoalSettings(
           kcalAdjustment: goalSettings.kcalAdjustment,

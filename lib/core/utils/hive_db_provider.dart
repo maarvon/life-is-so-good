@@ -7,6 +7,8 @@ import 'package:opennutritracker/core/data/data_source/user_activity_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/config_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/favourite_meal_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/fasting_session_dbo.dart';
+import 'package:opennutritracker/core/data/dbo/habit_dbo.dart';
+import 'package:opennutritracker/core/data/dbo/habit_log_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/intake_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/meal_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/profile_dbo.dart';
@@ -66,6 +68,9 @@ class HiveDBProvider extends ChangeNotifier {
   // list of what *this* person usually eats, unlike the shared custom-meal
   // and recipe libraries it may point into.
   static const favouriteMealBoxName = 'FavouriteMealBox';
+  // The habits this person follows, and what they did of each per day.
+  static const habitBoxName = 'HabitBox';
+  static const habitLogBoxName = 'HabitLogBox';
   // #471: registry of profiles. Global — shared across every profile so
   // the app can enumerate and switch profiles before any one of them is
   // active.
@@ -90,6 +95,8 @@ class HiveDBProvider extends ChangeNotifier {
     waterIntakeBoxName,
     fastingBoxName,
     favouriteMealBoxName,
+    habitBoxName,
+    habitLogBoxName,
   ];
 
   // Global boxes — opened once, never closed on a profile switch.
@@ -118,6 +125,8 @@ class HiveDBProvider extends ChangeNotifier {
   Box<WaterIntakeDBO>? _waterIntakeBox;
   Box<FastingSessionDBO>? _fastingBox;
   Box<FavouriteMealDBO>? _favouriteMealBox;
+  Box<HabitDBO>? _habitBox;
+  Box<HabitLogDBO>? _habitLogBox;
 
   late final HiveAesCipher _cipher;
   String _activeProfileId = '';
@@ -141,6 +150,9 @@ class HiveDBProvider extends ChangeNotifier {
       _requireBox(_fastingBox, fastingBoxName);
   Box<FavouriteMealDBO> get favouriteMealBox =>
       _requireBox(_favouriteMealBox, favouriteMealBoxName);
+  Box<HabitDBO> get habitBox => _requireBox(_habitBox, habitBoxName);
+  Box<HabitLogDBO> get habitLogBox =>
+      _requireBox(_habitLogBox, habitLogBoxName);
 
   Box<T> _requireBox<T>(Box<T>? box, String name) {
     if (_switching) {
@@ -241,6 +253,8 @@ class HiveDBProvider extends ChangeNotifier {
     _favouriteMealBox = await _openEncryptedBox(
       boxNameFor(favouriteMealBoxName, suffix),
     );
+    _habitBox = await _openEncryptedBox(boxNameFor(habitBoxName, suffix));
+    _habitLogBox = await _openEncryptedBox(boxNameFor(habitLogBoxName, suffix));
   }
 
   Future<void> _closeActiveProfileBoxes() async {
@@ -254,6 +268,8 @@ class HiveDBProvider extends ChangeNotifier {
       if (_waterIntakeBox != null) _waterIntakeBox!.close(),
       if (_fastingBox != null) _fastingBox!.close(),
       if (_favouriteMealBox != null) _favouriteMealBox!.close(),
+      if (_habitBox != null) _habitBox!.close(),
+      if (_habitLogBox != null) _habitLogBox!.close(),
     ]);
     _configBox = null;
     _intakeBox = null;
@@ -264,6 +280,8 @@ class HiveDBProvider extends ChangeNotifier {
     _waterIntakeBox = null;
     _fastingBox = null;
     _favouriteMealBox = null;
+    _habitBox = null;
+    _habitLogBox = null;
   }
 
   /// Opens (or returns the already-open) box for an arbitrary profile

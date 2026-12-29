@@ -7,6 +7,8 @@ import 'package:opennutritracker/core/data/data_source/user_activity_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/config_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/fasting_session_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/favourite_meal_dbo.dart';
+import 'package:opennutritracker/core/data/dbo/habit_dbo.dart';
+import 'package:opennutritracker/core/data/dbo/habit_log_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/intake_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/meal_dbo.dart';
 import 'package:opennutritracker/core/data/dbo/tracked_day_dbo.dart';
@@ -149,6 +151,8 @@ class _TestHiveDBProvider extends HiveDBProvider {
   final Box<WaterIntakeDBO> water;
   final Box<FastingSessionDBO> fasting;
   final Box<FavouriteMealDBO> favourites;
+  final Box<HabitDBO> habits;
+  final Box<HabitLogDBO> habitLogs;
   final Box<ConfigDBO> sharedAppConfig;
 
   _TestHiveDBProvider({
@@ -161,6 +165,8 @@ class _TestHiveDBProvider extends HiveDBProvider {
     required this.water,
     required this.fasting,
     required this.favourites,
+    required this.habits,
+    required this.habitLogs,
     required this.sharedAppConfig,
   });
 
@@ -183,6 +189,10 @@ class _TestHiveDBProvider extends HiveDBProvider {
   @override
   Box<FavouriteMealDBO> get favouriteMealBox => favourites;
   @override
+  Box<HabitDBO> get habitBox => habits;
+  @override
+  Box<HabitLogDBO> get habitLogBox => habitLogs;
+  @override
   Box<ConfigDBO> get appConfigBox => sharedAppConfig;
 }
 
@@ -196,6 +206,8 @@ void main() {
   late Box<ConfigDBO> configBox;
   late Box<ConfigDBO> appConfigBox;
   late Box<FavouriteMealDBO> favouriteBox;
+  late Box<HabitDBO> habitBox;
+  late Box<HabitLogDBO> habitLogBox;
   late _RecordingWidgetStore widgetStore;
 
   setUp(() async {
@@ -215,6 +227,10 @@ void main() {
       weight: await Hive.openBox<WeightLogDBO>('wipe_weight_$tag'),
       water: await Hive.openBox<WaterIntakeDBO>('wipe_water_$tag'),
       fasting: await Hive.openBox<FastingSessionDBO>('wipe_fasting_$tag'),
+      habits: habitBox = await Hive.openBox<HabitDBO>('wipe_habits_$tag'),
+      habitLogs: habitLogBox = await Hive.openBox<HabitLogDBO>(
+        'wipe_habit_log_$tag',
+      ),
       favourites: favouriteBox = await Hive.openBox<FavouriteMealDBO>(
         'wipe_favourites_$tag',
       ),
@@ -358,6 +374,33 @@ void main() {
     await sut.deleteAll();
 
     expect(favouriteBox.isEmpty, isTrue);
+  });
+
+  test('clears the active profile\'s habits and their history', () async {
+    await habitBox.put(
+      'shower',
+      HabitDBO(
+        id: 'shower',
+        iconKey: 'shower',
+        slots: ['anytime'],
+        order: 0,
+        startDay: '2026-10-04',
+      ),
+    );
+    await habitLogBox.put(
+      'shower|2026-10-04',
+      HabitLogDBO(
+        habitId: 'shower',
+        day: '2026-10-04',
+        doneSlots: ['anytime'],
+        plannedSlots: ['anytime'],
+      ),
+    );
+
+    await sut.deleteAll();
+
+    expect(habitBox.isEmpty, isTrue);
+    expect(habitLogBox.isEmpty, isTrue);
   });
 
   test('clears the home-screen widget', () async {

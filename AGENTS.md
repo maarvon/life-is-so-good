@@ -262,6 +262,7 @@ lib/
     add_activity/ # Log physical activity, including custom kcal templates
     activity_detail/ # View logged activity
     fasting/      # Intermittent-fasting timer with content-warning gate
+    habits/       # Habits by time of day, calendar and 7/30-day consistency
     recipes/      # Reusable recipes with photo, brand, ingredient picker
     settings/     # App settings, data export/import, day-start, theme picker
     onboarding/   # First-run user setup flow
@@ -311,6 +312,8 @@ Named routes are defined in `NavigationOptions` and registered in `main.dart`. T
 | `WaterIntakeBox`               | `WaterIntakeDBO`            | Water log entries powering the home chip                             |
 | `FastingBox`                   | `FastingSessionDBO`         | Fasting sessions (current and historical) for the timer              |
 | `FavouriteMealBox`             | `FavouriteMealDBO`          | Starred foods and meals for the add-food Favourites tab              |
+| `HabitBox`                     | `HabitDBO`                  | Habits the user follows, with their times of day                     |
+| `HabitLogBox`                  | `HabitLogDBO`               | What was done of each habit per logical day                          |
 
 When adding a new `@HiveType`, assign a unique `typeId`. Check all existing DBOs to avoid collisions — IDs are currently scattered across 0–30+.
 

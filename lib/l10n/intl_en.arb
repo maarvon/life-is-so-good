@@ -1590,5 +1590,34 @@
   "appUpdateOpenPermissionLabel": "Open permission",
   "appUpdateInstallLabel": "Install",
   "appUpdateNoneLabel": "You have the latest version.",
-  "appUpdateCheckFailedLabel": "Could not check for updates. Check your connection."
+  "appUpdateCheckFailedLabel": "Could not check for updates. Check your connection.",
+  "habitsLabel": "Habits",
+  "habitsTodayLabel": "Today's habits",
+  "habitsDoneCountLabel": "{done} of {total}",
+  "@habitsDoneCountLabel": {
+    "placeholders": {
+      "done": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "habitSlotMorning": "Morning",
+  "habitSlotAfternoon": "Afternoon",
+  "habitSlotEvening": "Evening",
+  "habitSlotAnytime": "Once a day",
+  "habitBrushTeethName": "Brush teeth",
+  "habitShowerName": "Shower",
+  "habitSkincareName": "Skincare routine",
+  "habitMedicationName": "Medication",
+  "habitConsistencySevenDays": "Last 7 days",
+  "habitConsistencyThirtyDays": "Last 30 days",
+  "habitConsistencyHint": "Today counts once it is complete.",
+  "habitsDayTapHint": "Tap a day to see or change what you did.",
+  "habitAddLabel": "Add habit",
+  "habitEditLabel": "Edit habit",
+  "habitDeleteLabel": "Delete habit",
+  "habitDeleteContent": "This also deletes its history. It cannot be undone.",
+  "habitNameLabel": "Name",
+  "habitIconLabel": "Icon",
+  "habitTimesLabel": "When",
+  "habitsEmptyLabel": "You have no habits yet."
 }
