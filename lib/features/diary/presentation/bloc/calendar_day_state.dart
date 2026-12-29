@@ -21,12 +21,14 @@ class CalendarDayLoaded extends CalendarDayState {
   final List<IntakeEntity> lunchIntakeList;
   final List<IntakeEntity> dinnerIntakeList;
   final List<IntakeEntity> snackIntakeList;
+  final List<IntakeEntity> middaySnackIntakeList;
   // #150: per-meal recommended kcal targets for this calendar day.
   // 0 means no daily goal exists for this day, in which case the diary
   // view simply omits the target portion of the section header.
   final double breakfastKcalTarget;
   final double lunchKcalTarget;
   final double dinnerKcalTarget;
+  // For each of the two snacks, which split the snack share.
   final double snackKcalTarget;
   // #150 follow-up: per-meal share percentages. A 0% share hides the section
   // while it is empty so OMAD / two-meal users don't see meal slots they've
@@ -56,6 +58,7 @@ class CalendarDayLoaded extends CalendarDayState {
     this.lunchSharePct,
     this.dinnerSharePct,
     this.snackSharePct, {
+    this.middaySnackIntakeList = const [],
     this.diarySortPreferences,
   });
 

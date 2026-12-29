@@ -400,6 +400,11 @@ class ConfigEntity extends Equatable {
     return (dailyKcalGoal * pct) / 100;
   }
 
+  /// The target of each of the two snacks, which split the snack share evenly
+  /// so the day's targets still add up to the goal.
+  double targetKcalPerSnack(double dailyKcalGoal) =>
+      targetKcalForMeal(mealKeySnack, dailyKcalGoal) / 2;
+
   /// Drops any keys outside the known set and only returns a map if all four
   /// expected meals are present. Defensive in case the stored map was written
   /// by an older or partially-broken build.

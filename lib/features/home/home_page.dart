@@ -6,26 +6,26 @@ import 'package:logging/logging.dart';
 import 'package:opennutritracker/core/domain/entity/calories_profile_entity.dart';
 import 'package:opennutritracker/core/domain/entity/intake_entity.dart';
 import 'package:opennutritracker/core/domain/entity/user_gender_entity.dart';
-import 'package:opennutritracker/core/presentation/widgets/empty_hint.dart';
 import 'package:opennutritracker/core/presentation/widgets/low_kcal_warning_card.dart';
 import 'package:opennutritracker/core/styles/dimens.dart';
 import 'package:opennutritracker/core/utils/calc/calorie_goal_calc.dart';
 import 'package:opennutritracker/core/domain/entity/intake_type_entity.dart';
-import 'package:opennutritracker/core/domain/entity/tracked_day_entity.dart';
 import 'package:opennutritracker/core/domain/entity/user_activity_entity.dart';
 import 'package:opennutritracker/core/presentation/widgets/activity_vertial_list.dart';
 import 'package:opennutritracker/core/presentation/widgets/edit_activity_dialog.dart';
-import 'package:opennutritracker/core/presentation/widgets/edit_dialog.dart';
 import 'package:opennutritracker/core/presentation/widgets/delete_dialog.dart';
 import 'package:opennutritracker/core/presentation/widgets/disclaimer_dialog.dart';
 import 'package:opennutritracker/core/domain/usecase/import_workouts_usecase.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
+import 'package:opennutritracker/core/utils/navigation_options.dart';
+import 'package:opennutritracker/features/add_meal/presentation/add_meal_screen.dart';
 import 'package:opennutritracker/features/add_meal/presentation/add_meal_type.dart';
 import 'package:opennutritracker/features/diary/presentation/bloc/calendar_day_bloc.dart';
 import 'package:opennutritracker/features/diary/presentation/bloc/diary_bloc.dart';
 import 'package:opennutritracker/features/habits/presentation/widgets/habits_home_card.dart';
 import 'package:opennutritracker/features/home/presentation/bloc/home_bloc.dart';
 import 'package:opennutritracker/features/home/presentation/widgets/dashboard_widget.dart';
+import 'package:opennutritracker/features/home/presentation/widgets/home_meals_card.dart';
 import 'package:opennutritracker/features/home/presentation/widgets/intake_vertical_list.dart';
 import 'package:opennutritracker/features/home/presentation/widgets/fasting_home_chip.dart';
 import 'package:opennutritracker/features/home/presentation/widgets/quick_water_widget.dart';
@@ -34,7 +34,10 @@ import 'package:opennutritracker/features/home/presentation/widgets/quick_weight
 import 'package:opennutritracker/generated/l10n.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  /// Opens the Diary on today, where the food in each meal is listed.
+  final VoidCallback onOpenDiary;
+
+  const HomePage({super.key, required this.onOpenDiary});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -44,9 +47,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   final log = Logger('HomePage');
 
   late HomeBloc _homeBloc;
-  bool _isIntakeDragging = false;
   bool _isActivityDragging = false;
-  bool get _isDragging => _isIntakeDragging || _isActivityDragging;
 
   @override
   void initState() {
@@ -95,16 +96,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             state.lunchIntakeList,
             state.dinnerIntakeList,
             state.snackIntakeList,
+            state.middaySnackIntakeList,
             state.userActivityList,
             state.usesImperialUnits,
             state.bodyWeightUnit,
             state.showActivityTracking,
-            state.showMealMacros,
             state.userWeightKg,
-            state.breakfastKcalTarget,
-            state.lunchKcalTarget,
-            state.dinnerKcalTarget,
-            state.snackKcalTarget,
             state.breakfastSharePct,
             state.lunchSharePct,
             state.dinnerSharePct,
@@ -152,16 +149,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     List<IntakeEntity> lunchIntakeList,
     List<IntakeEntity> dinnerIntakeList,
     List<IntakeEntity> snackIntakeList,
+    List<IntakeEntity> middaySnackIntakeList,
     List<UserActivityEntity> userActivities,
     bool usesImperialUnits,
     BodyWeightUnit bodyWeightUnit,
     bool showActivityTracking,
-    bool showMealMacros,
     double userWeightKg,
-    double breakfastKcalTarget,
-    double lunchKcalTarget,
-    double dinnerKcalTarget,
-    double snackKcalTarget,
     int breakfastSharePct,
     int lunchSharePct,
     int dinnerSharePct,
@@ -216,17 +209,35 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               totalProteinsGoal: totalProteinsGoal,
             ),
             const HabitsHomeCard(),
-            // Day-one / empty-day guidance: when nothing is logged yet, point
-            // the way to the centre + rather than leaving a silent dashboard.
-            if (breakfastIntakeList.isEmpty &&
-                lunchIntakeList.isEmpty &&
-                dinnerIntakeList.isEmpty &&
-                snackIntakeList.isEmpty &&
-                userActivities.isEmpty)
-              EmptyHint(
-                icon: Icons.add_circle_outline_rounded,
-                title: S.of(context).homeFirstMealHint,
-              ),
+            HomeMealsCard(
+              // #150 follow-up: a 0% share (e.g. OMAD sets snack to 0) hides
+              // a meal the user opted out of. One that holds food always
+              // shows, since it counts toward the day (#1305).
+              loggedByMeal: {
+                for (final (meal, sharePct, intakes) in [
+                  (
+                    IntakeTypeEntity.breakfast,
+                    breakfastSharePct,
+                    breakfastIntakeList,
+                  ),
+                  (
+                    IntakeTypeEntity.middaySnack,
+                    snackSharePct,
+                    middaySnackIntakeList,
+                  ),
+                  (IntakeTypeEntity.lunch, lunchSharePct, lunchIntakeList),
+                  (IntakeTypeEntity.snack, snackSharePct, snackIntakeList),
+                  (IntakeTypeEntity.dinner, dinnerSharePct, dinnerIntakeList),
+                ])
+                  if (IntakeVerticalList.isShown(
+                    sharePct: sharePct,
+                    intakes: intakes,
+                  ))
+                    meal: intakes.isNotEmpty,
+              },
+              onLogMeal: _openAddMeal,
+              onOpenDiary: widget.onOpenDiary,
+            ),
             if (CalorieGoalCalc.isBelowRecommendedDailyKcalFloor(
               goalKcal: totalKcalDaily,
               gender: userGender,
@@ -247,96 +258,24 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 onItemTappedCallback: onActivityItemTapped,
                 onItemDragCallback: onActivityItemDrag,
               ),
-            // #150 follow-up: a 0% share (e.g. OMAD sets snack to 0) hides an
-            // empty section so the home view doesn't carry a header the user
-            // explicitly opted out of. A section that holds intakes always
-            // shows, so they stay editable and deletable (#1305).
-            if (IntakeVerticalList.isShown(
-              sharePct: breakfastSharePct,
-              intakes: breakfastIntakeList,
-            ))
-              IntakeVerticalList(
-                day: DateTime.now(),
-                title: S.of(context).breakfastLabel,
-                listIcon: IntakeTypeEntity.breakfast.getIconData(),
-                addMealType: AddMealType.breakfastType,
-                intakeList: breakfastIntakeList,
-                onDeleteIntakeCallback: onDeleteIntake,
-                onItemDragCallback: onIntakeItemDrag,
-                onItemTappedCallback: onIntakeItemTapped,
-                usesImperialUnits: usesImperialUnits,
-                showMealMacros: showMealMacros,
-                mealKcalTarget: breakfastKcalTarget,
-              ),
-            if (IntakeVerticalList.isShown(
-              sharePct: lunchSharePct,
-              intakes: lunchIntakeList,
-            ))
-              IntakeVerticalList(
-                day: DateTime.now(),
-                title: S.of(context).lunchLabel,
-                listIcon: IntakeTypeEntity.lunch.getIconData(),
-                addMealType: AddMealType.lunchType,
-                intakeList: lunchIntakeList,
-                onDeleteIntakeCallback: onDeleteIntake,
-                onItemDragCallback: onIntakeItemDrag,
-                onItemTappedCallback: onIntakeItemTapped,
-                usesImperialUnits: usesImperialUnits,
-                showMealMacros: showMealMacros,
-                mealKcalTarget: lunchKcalTarget,
-              ),
-            if (IntakeVerticalList.isShown(
-              sharePct: dinnerSharePct,
-              intakes: dinnerIntakeList,
-            ))
-              IntakeVerticalList(
-                day: DateTime.now(),
-                title: S.of(context).dinnerLabel,
-                addMealType: AddMealType.dinnerType,
-                listIcon: IntakeTypeEntity.dinner.getIconData(),
-                intakeList: dinnerIntakeList,
-                onDeleteIntakeCallback: onDeleteIntake,
-                onItemDragCallback: onIntakeItemDrag,
-                onItemTappedCallback: onIntakeItemTapped,
-                usesImperialUnits: usesImperialUnits,
-                showMealMacros: showMealMacros,
-                mealKcalTarget: dinnerKcalTarget,
-              ),
-            if (IntakeVerticalList.isShown(
-              sharePct: snackSharePct,
-              intakes: snackIntakeList,
-            ))
-              IntakeVerticalList(
-                day: DateTime.now(),
-                title: S.of(context).snackLabel,
-                listIcon: IntakeTypeEntity.snack.getIconData(),
-                addMealType: AddMealType.snackType,
-                intakeList: snackIntakeList,
-                onDeleteIntakeCallback: onDeleteIntake,
-                onItemDragCallback: onIntakeItemDrag,
-                onItemTappedCallback: onIntakeItemTapped,
-                usesImperialUnits: usesImperialUnits,
-                showMealMacros: showMealMacros,
-                mealKcalTarget: snackKcalTarget,
-              ),
             const SizedBox(height: 48.0),
           ],
         ),
         Align(
           alignment: Alignment.bottomCenter,
           child: Visibility(
-            visible: _isDragging,
+            visible: _isActivityDragging,
             child: SizedBox(
               height: 70,
               child: Stack(
                 children: [
-                  DragTarget<IntakeEntity>(
+                  DragTarget<UserActivityEntity>(
                     onAcceptWithDetails: (data) {
-                      _confirmDelete(context, data.data);
+                      _confirmDeleteActivity(context, data.data);
                     },
                     onLeave: (data) {
                       setState(() {
-                        _isIntakeDragging = false;
+                        _isActivityDragging = false;
                       });
                     },
                     builder: (context, candidateData, rejectedData) {
@@ -361,25 +300,22 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                       );
                     },
                   ),
-                  DragTarget<UserActivityEntity>(
-                    onAcceptWithDetails: (data) {
-                      _confirmDeleteActivity(context, data.data);
-                    },
-                    onLeave: (data) {
-                      setState(() {
-                        _isActivityDragging = false;
-                      });
-                    },
-                    builder: (context, candidateData, rejectedData) {
-                      return const SizedBox.expand();
-                    },
-                  ),
                 ],
               ),
             ),
           ),
         ),
       ],
+    );
+  }
+
+  void _openAddMeal(IntakeTypeEntity meal) {
+    Navigator.of(context).pushNamed(
+      NavigationOptions.addMealRoute,
+      arguments: AddMealScreenArguments(
+        AddMealExtension.fromIntakeTypeEntity(meal),
+        DateTime.now(),
+      ),
     );
   }
 
@@ -401,36 +337,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         );
       }
     }
-  }
-
-  void onIntakeItemLongPressed(
-    BuildContext context,
-    IntakeEntity intakeEntity,
-  ) async {
-    final deleteIntake = await showDialog<bool>(
-      context: context,
-      builder: (context) => const DeleteDialog(),
-    );
-
-    if (deleteIntake != null) {
-      // The write can wait for the tracked-day lock (#1317), and Home
-      // reloads only once it is stored, so it does not show the old totals.
-      await _homeBloc.deleteIntakeItem(intakeEntity);
-      _homeBloc.add(const LoadItemsEvent());
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(S.of(context).itemDeletedSnackbar)),
-        );
-      }
-    }
-  }
-
-  void onIntakeItemDrag(bool isDragging) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      setState(() {
-        _isIntakeDragging = isDragging;
-      });
-    });
   }
 
   void onActivityItemDrag(bool isDragging) {
@@ -458,53 +364,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         );
       }
     }
-  }
-
-  void onIntakeItemTapped(
-    BuildContext context,
-    IntakeEntity intakeEntity,
-    bool usesImperialUnits,
-  ) async {
-    final changeIntakeAmount = await showDialog<double>(
-      context: context,
-      builder: (context) => EditDialog(
-        intakeEntity: intakeEntity,
-        usesImperialUnits: usesImperialUnits,
-      ),
-    );
-    if (changeIntakeAmount != null) {
-      await _homeBloc.updateIntakeItem(intakeEntity.id, {
-        'amount': changeIntakeAmount,
-      });
-      _homeBloc.add(const LoadItemsEvent());
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(S.of(context).itemUpdatedSnackbar)),
-        );
-      }
-    }
-  }
-
-  Future<void> onDeleteIntake(
-    IntakeEntity intake,
-    TrackedDayEntity? trackedDayEntity,
-  ) async {
-    await _homeBloc.deleteIntakeItem(intake);
-    _homeBloc.add(const LoadItemsEvent());
-  }
-
-  void _confirmDelete(BuildContext context, IntakeEntity intake) async {
-    bool? delete = await showDialog<bool>(
-      context: context,
-      builder: (context) => const DeleteDialog(),
-    );
-
-    if (delete == true) {
-      onDeleteIntake(intake, null);
-    }
-    setState(() {
-      _isIntakeDragging = false;
-    });
   }
 
   void _confirmDeleteActivity(

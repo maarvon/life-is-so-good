@@ -109,7 +109,7 @@ Array of intake records:
     "id": "uuid-string",
     "unit": "g",                     // or "ml", "serving", ...
     "amount": 120.0,                 // numeric amount in `unit`
-    "type": "breakfast",             // breakfast | lunch | dinner | snack
+    "type": "breakfast",             // breakfast | lunch | dinner | snack | middaySnack
     "dateTime": "2026-05-13T08:15:00.000",
     "meal": {
       "code": "1234567890123",       // barcode or null
@@ -375,7 +375,7 @@ Header lookup is case-insensitive.
 | ------------------------------- | ------ | -------- | ---------------------------------------------- |
 | `id`                            | string | yes      | Intake UUID.                                   |
 | `date_time`                     | string | yes      | ISO-8601 timestamp.                            |
-| `type`                          | enum   | yes      | `breakfast` / `lunch` / `dinner` / `snack`.    |
+| `type`                          | enum   | yes      | `breakfast` / `lunch` / `dinner` / `snack` (afternoon) / `middaySnack`. |
 | `amount`                        | number | yes      | Quantity logged.                               |
 | `unit`                          | string | yes      | e.g. `g`, `ml`, `serving`.                     |
 | `meal_code`                     | string | no       | Barcode / FDC ID; empty for custom foods.      |

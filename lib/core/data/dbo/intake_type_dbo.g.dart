@@ -21,6 +21,8 @@ class IntakeTypeDBOAdapter extends TypeAdapter<IntakeTypeDBO> {
         return IntakeTypeDBO.dinner;
       case 3:
         return IntakeTypeDBO.snack;
+      case 4:
+        return IntakeTypeDBO.middaySnack;
       default:
         return IntakeTypeDBO.breakfast;
     }
@@ -37,6 +39,8 @@ class IntakeTypeDBOAdapter extends TypeAdapter<IntakeTypeDBO> {
         writer.writeByte(2);
       case IntakeTypeDBO.snack:
         writer.writeByte(3);
+      case IntakeTypeDBO.middaySnack:
+        writer.writeByte(4);
     }
   }
 

@@ -22,57 +22,36 @@ void main() {
           IntakeTypeEntity.breakfast);
     });
 
-    test('lunch covers 11:00 through 14:59', () {
+    test('midday snack covers 11:00 through 12:59', () {
+      expect(MealTypeSuggester.suggestFromTime(at(11)),
+          IntakeTypeEntity.middaySnack);
+      expect(MealTypeSuggester.suggestFromTime(at(12, 59)),
+          IntakeTypeEntity.middaySnack);
+    });
+
+    test('lunch covers 13:00 through 16:59', () {
       expect(
-          MealTypeSuggester.suggestFromTime(at(11)), IntakeTypeEntity.lunch);
-      expect(MealTypeSuggester.suggestFromTime(at(13, 30)),
-          IntakeTypeEntity.lunch);
-      expect(MealTypeSuggester.suggestFromTime(at(14, 59)),
+          MealTypeSuggester.suggestFromTime(at(13)), IntakeTypeEntity.lunch);
+      expect(MealTypeSuggester.suggestFromTime(at(16, 59)),
           IntakeTypeEntity.lunch);
     });
 
-    test('afternoon 15:00 through 16:59 falls back to snack', () {
+    test('afternoon snack covers 17:00 through 18:59', () {
       expect(
-          MealTypeSuggester.suggestFromTime(at(15)), IntakeTypeEntity.snack);
-      expect(MealTypeSuggester.suggestFromTime(at(16, 59)),
+          MealTypeSuggester.suggestFromTime(at(17)), IntakeTypeEntity.snack);
+      expect(MealTypeSuggester.suggestFromTime(at(18, 59)),
           IntakeTypeEntity.snack);
     });
 
-    test('dinner covers 17:00 through 21:59', () {
+    test('dinner covers 19:00 through 03:59', () {
       expect(
-          MealTypeSuggester.suggestFromTime(at(17)), IntakeTypeEntity.dinner);
-      expect(MealTypeSuggester.suggestFromTime(at(19, 30)),
+          MealTypeSuggester.suggestFromTime(at(19)), IntakeTypeEntity.dinner);
+      expect(MealTypeSuggester.suggestFromTime(at(23, 59)),
           IntakeTypeEntity.dinner);
-      expect(MealTypeSuggester.suggestFromTime(at(21, 59)),
+      expect(
+          MealTypeSuggester.suggestFromTime(at(0)), IntakeTypeEntity.dinner);
+      expect(MealTypeSuggester.suggestFromTime(at(3, 59)),
           IntakeTypeEntity.dinner);
-    });
-
-    test('late night 22:00 through 03:59 falls back to snack', () {
-      expect(
-          MealTypeSuggester.suggestFromTime(at(22)), IntakeTypeEntity.snack);
-      expect(
-          MealTypeSuggester.suggestFromTime(at(23, 59)), IntakeTypeEntity.snack);
-      expect(MealTypeSuggester.suggestFromTime(at(0)), IntakeTypeEntity.snack);
-      expect(
-          MealTypeSuggester.suggestFromTime(at(3, 59)), IntakeTypeEntity.snack);
-    });
-
-    test('exact range boundaries are deterministic', () {
-      // 04:00 → breakfast (not snack)
-      expect(MealTypeSuggester.suggestFromTime(at(4)),
-          IntakeTypeEntity.breakfast);
-      // 11:00 → lunch (not breakfast)
-      expect(
-          MealTypeSuggester.suggestFromTime(at(11)), IntakeTypeEntity.lunch);
-      // 15:00 → snack (not lunch)
-      expect(
-          MealTypeSuggester.suggestFromTime(at(15)), IntakeTypeEntity.snack);
-      // 17:00 → dinner (not snack)
-      expect(
-          MealTypeSuggester.suggestFromTime(at(17)), IntakeTypeEntity.dinner);
-      // 22:00 → snack (not dinner)
-      expect(
-          MealTypeSuggester.suggestFromTime(at(22)), IntakeTypeEntity.snack);
     });
   });
 
@@ -116,39 +95,46 @@ void main() {
 
     test('two-meal splits the lunch window between its neighbours', () {
       final twoMeal = MealPatternEntity.twoMeal.toSharesMap();
-      // Lunch runs 11:00–14:59; breakfast ends at 10:59, snack starts at 15:00.
-      expect(suggest(at(11), twoMeal), IntakeTypeEntity.breakfast);
-      expect(suggest(at(12, 59), twoMeal), IntakeTypeEntity.breakfast);
-      expect(suggest(at(13), twoMeal), IntakeTypeEntity.snack);
-      expect(suggest(at(14, 59), twoMeal), IntakeTypeEntity.snack);
+      // Lunch runs 13:00–16:59, between the two snacks.
+      expect(suggest(at(13), twoMeal), IntakeTypeEntity.middaySnack);
+      expect(suggest(at(14, 59), twoMeal), IntakeTypeEntity.middaySnack);
+      expect(suggest(at(15), twoMeal), IntakeTypeEntity.snack);
+      expect(suggest(at(16, 59), twoMeal), IntakeTypeEntity.snack);
       // Outside the lunch window nothing changes.
       expect(suggest(at(7), twoMeal), IntakeTypeEntity.breakfast);
       expect(suggest(at(19), twoMeal), IntakeTypeEntity.dinner);
     });
 
-    test('a disabled breakfast moves to the nearer of snack and lunch', () {
+    test('a disabled breakfast moves to the nearer of dinner and midday snack',
+        () {
       final noBreakfast = shares(breakfast: 0);
-      // Night snack ends at 03:59, lunch starts at 11:00.
-      expect(suggest(at(5), noBreakfast), IntakeTypeEntity.snack);
-      expect(suggest(at(9), noBreakfast), IntakeTypeEntity.lunch);
+      // Dinner ends at 03:59, the midday snack starts at 11:00.
+      expect(suggest(at(5), noBreakfast), IntakeTypeEntity.dinner);
+      expect(suggest(at(9), noBreakfast), IntakeTypeEntity.middaySnack);
     });
 
-    test('a disabled snack wraps across midnight to the nearest meal', () {
+    test('a disabled dinner wraps across midnight to the nearest meal', () {
+      final noDinner = shares(dinner: 0);
+      // The afternoon snack ends at 18:59, breakfast starts at 04:00.
+      expect(suggest(at(22), noDinner), IntakeTypeEntity.snack);
+      expect(suggest(at(1), noDinner), IntakeTypeEntity.breakfast);
+    });
+
+    test('disabled snacks move to the nearest meal', () {
       final noSnack = shares(snack: 0);
-      // Dinner ends at 21:59, breakfast starts at 04:00.
-      expect(suggest(at(23), noSnack), IntakeTypeEntity.dinner);
-      expect(suggest(at(3), noSnack), IntakeTypeEntity.breakfast);
-      // Afternoon snack (15:00–16:59): lunch ends 14:59, dinner starts 17:00.
-      expect(suggest(at(15, 30), noSnack), IntakeTypeEntity.lunch);
-      expect(suggest(at(16, 30), noSnack), IntakeTypeEntity.dinner);
+      expect(suggest(at(11, 30), noSnack), IntakeTypeEntity.breakfast);
+      expect(suggest(at(12, 30), noSnack), IntakeTypeEntity.lunch);
+      expect(suggest(at(17, 30), noSnack), IntakeTypeEntity.lunch);
+      expect(suggest(at(18, 30), noSnack), IntakeTypeEntity.dinner);
     });
 
     test('all shares at 0 falls back to the time-of-day mapping', () {
       final none = shares(breakfast: 0, lunch: 0, dinner: 0, snack: 0);
       expect(suggest(at(7), none), IntakeTypeEntity.breakfast);
-      expect(suggest(at(12), none), IntakeTypeEntity.lunch);
+      expect(suggest(at(12), none), IntakeTypeEntity.middaySnack);
+      expect(suggest(at(15), none), IntakeTypeEntity.lunch);
       expect(suggest(at(19), none), IntakeTypeEntity.dinner);
-      expect(suggest(at(23), none), IntakeTypeEntity.snack);
+      expect(suggest(at(18), none), IntakeTypeEntity.snack);
     });
 
     test('a missing share counts as 0, matching the Home and Diary sections',

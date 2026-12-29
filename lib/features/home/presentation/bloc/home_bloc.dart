@@ -97,7 +97,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       final usesImperialUnits = configData.usesImperialFoodUnits;
       final bodyWeightUnit = configData.bodyWeightUnit;
       final showDisclaimerDialog = !configData.hasAcceptedDisclaimer;
-      final showMealMacros = configData.showMealMacros;
       final showActivityTracking = configData.showActivityTracking;
 
       final breakfastIntakeList = await _getIntakeUsecase
@@ -137,26 +136,40 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       final totalSnackFats = getTotalFats(snackIntakeList);
       final totalSnackProteins = getTotalProteins(snackIntakeList);
 
+      final middaySnackIntakeList = await _getIntakeUsecase
+          .getTodayMiddaySnackIntake(
+            dayStartOffsetHours: dayStartOffsetHours,
+            dayStartOffsetMinutes: dayStartOffsetMinutes,
+          );
+      final totalMiddaySnackKcal = getTotalKcal(middaySnackIntakeList);
+      final totalMiddaySnackCarbs = getTotalCarbs(middaySnackIntakeList);
+      final totalMiddaySnackFats = getTotalFats(middaySnackIntakeList);
+      final totalMiddaySnackProteins = getTotalProteins(middaySnackIntakeList);
+
       final totalKcalIntake =
           totalBreakfastKcal +
           totalLunchKcal +
           totalDinnerKcal +
-          totalSnackKcal;
+          totalSnackKcal +
+          totalMiddaySnackKcal;
       final totalCarbsIntake =
           totalBreakfastCarbs +
           totalLunchCarbs +
           totalDinnerCarbs +
-          totalSnackCarbs;
+          totalSnackCarbs +
+          totalMiddaySnackCarbs;
       final totalFatsIntake =
           totalBreakfastFats +
           totalLunchFats +
           totalDinnerFats +
-          totalSnackFats;
+          totalSnackFats +
+          totalMiddaySnackFats;
       final totalProteinsIntake =
           totalBreakfastProteins +
           totalLunchProteins +
           totalDinnerProteins +
-          totalSnackProteins;
+          totalSnackProteins +
+          totalMiddaySnackProteins;
 
       final userActivities = await _getUserActivityUsecase.getTodayUserActivity(
         dayStartOffsetHours: dayStartOffsetHours,
@@ -193,24 +206,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         totalKcalIntake,
       );
 
-      // #150: derive recommended per-meal kcal targets from the saved share.
-      final breakfastKcalTarget = configData.targetKcalForMeal(
-        ConfigEntity.mealKeyBreakfast,
-        totalKcalGoal,
-      );
-      final lunchKcalTarget = configData.targetKcalForMeal(
-        ConfigEntity.mealKeyLunch,
-        totalKcalGoal,
-      );
-      final dinnerKcalTarget = configData.targetKcalForMeal(
-        ConfigEntity.mealKeyDinner,
-        totalKcalGoal,
-      );
-      final snackKcalTarget = configData.targetKcalForMeal(
-        ConfigEntity.mealKeySnack,
-        totalKcalGoal,
-      );
-
       emit(
         HomeLoadedState(
           showDisclaimerDialog: showDisclaimerDialog,
@@ -228,16 +223,12 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           lunchIntakeList: lunchIntakeList,
           dinnerIntakeList: dinnerIntakeList,
           snackIntakeList: snackIntakeList,
+          middaySnackIntakeList: middaySnackIntakeList,
           userActivityList: userActivities,
           usesImperialUnits: usesImperialUnits,
           bodyWeightUnit: bodyWeightUnit,
           showActivityTracking: showActivityTracking,
-          showMealMacros: showMealMacros,
           userWeightKg: user.weightKG,
-          breakfastKcalTarget: breakfastKcalTarget,
-          lunchKcalTarget: lunchKcalTarget,
-          dinnerKcalTarget: dinnerKcalTarget,
-          snackKcalTarget: snackKcalTarget,
           breakfastSharePct:
               configData.mealKcalSharesPct[ConfigEntity.mealKeyBreakfast] ?? 0,
           lunchSharePct:

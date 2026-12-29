@@ -412,7 +412,7 @@ class CsvDataExporter {
   static IntakeTypeDBO _parseIntakeType(String? raw) {
     final name = (raw ?? '').toLowerCase().trim();
     for (final t in IntakeTypeDBO.values) {
-      if (t.name == name) return t;
+      if (t.name.toLowerCase() == name) return t;
     }
     return IntakeTypeDBO.snack;
   }

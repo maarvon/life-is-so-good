@@ -218,6 +218,7 @@ class _DailyNutrientPanelState extends State<DailyNutrientPanel> {
         ..addAll(await getIntakeUsecase.getBreakfastIntakeByDay(day))
         ..addAll(await getIntakeUsecase.getLunchIntakeByDay(day))
         ..addAll(await getIntakeUsecase.getDinnerIntakeByDay(day))
+        ..addAll(await getIntakeUsecase.getMiddaySnackIntakeByDay(day))
         ..addAll(await getIntakeUsecase.getSnackIntakeByDay(day));
     }
     return all;

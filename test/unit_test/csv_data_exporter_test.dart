@@ -69,6 +69,18 @@ void main() {
       expect(parsed[2].meal.name, 'Granola, oats and nuts');
     });
 
+    test('every meal type round-trips', () {
+      final csv = CsvDataExporter.intakesToCsv([
+        for (final type in IntakeTypeDBO.values)
+          _intake(id: type.name, type: type),
+      ]);
+
+      expect(
+        CsvDataExporter.parseIntakesFromCsv(csv).map((intake) => intake.type),
+        IntakeTypeDBO.values,
+      );
+    });
+
     test('nullable nutriments stay null after round-trip', () {
       final intake = _intake(
         meal: _meal(

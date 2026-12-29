@@ -142,7 +142,8 @@ void main() {
     expect(find.text('Hidden Porridge'), findsOneWidget);
     expect(find.text(l10nEn.dinnerLabel), findsOneWidget);
     expect(find.text(l10nEn.lunchLabel), findsNothing);
-    expect(find.text(l10nEn.snackLabel), findsNothing);
+    expect(find.text(l10nEn.middaySnackLabel), findsNothing);
+    expect(find.text(l10nEn.afternoonSnackLabel), findsNothing);
   });
 
   // #1305: showing the entry is half the fix; it must also be deletable

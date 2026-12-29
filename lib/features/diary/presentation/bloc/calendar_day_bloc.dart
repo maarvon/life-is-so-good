@@ -118,6 +118,13 @@ class CalendarDayBloc extends Bloc<CalendarDayEvent, CalendarDayState> {
       dayStartOffsetMinutes: dayStartOffsetMinutes,
     );
 
+    final middaySnackIntakeList = await _getIntakeUsecase
+        .getMiddaySnackIntakeByDay(
+          day,
+          dayStartOffsetHours: dayStartOffsetHours,
+          dayStartOffsetMinutes: dayStartOffsetMinutes,
+        );
+
     final trackedDayEntity = await _getTrackedDayUsecase.getTrackedDay(day);
     final configData = await _getConfigUsecase.getConfig();
 
@@ -141,7 +148,7 @@ class CalendarDayBloc extends Bloc<CalendarDayEvent, CalendarDayState> {
           )
         : 0.0;
     final snackKcalTarget = dailyKcalGoal > 0
-        ? configData.targetKcalForMeal(ConfigEntity.mealKeySnack, dailyKcalGoal)
+        ? configData.targetKcalPerSnack(dailyKcalGoal)
         : 0.0;
 
     // Events run concurrently, so a load for a day the Diary has since
@@ -166,6 +173,7 @@ class CalendarDayBloc extends Bloc<CalendarDayEvent, CalendarDayState> {
         configData.mealKcalSharesPct[ConfigEntity.mealKeyLunch] ?? 0,
         configData.mealKcalSharesPct[ConfigEntity.mealKeyDinner] ?? 0,
         configData.mealKcalSharesPct[ConfigEntity.mealKeySnack] ?? 0,
+        middaySnackIntakeList: middaySnackIntakeList,
         diarySortPreferences: config.diarySortPreferences,
       ),
     );

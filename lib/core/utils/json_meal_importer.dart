@@ -314,6 +314,9 @@ class JsonMealImporter {
         return IntakeTypeEntity.dinner;
       case 'snack':
         return IntakeTypeEntity.snack;
+      case 'middaysnack':
+      case 'midday_snack':
+        return IntakeTypeEntity.middaySnack;
       default:
         return null;
     }

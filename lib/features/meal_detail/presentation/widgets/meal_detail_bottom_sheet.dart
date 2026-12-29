@@ -513,6 +513,11 @@ class _MealDetailBottomSheetState extends State<MealDetailBottomSheet> {
       case IntakeTypeEntity.snack:
         todayIntakes = await getIntakeUsecase.getSnackIntakeByDay(widget.day);
         break;
+      case IntakeTypeEntity.middaySnack:
+        todayIntakes = await getIntakeUsecase.getMiddaySnackIntakeByDay(
+          widget.day,
+        );
+        break;
     }
 
     // Check if meal with same code or name already exists

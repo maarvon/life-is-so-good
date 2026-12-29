@@ -297,9 +297,10 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
               ),
               const SizedBox(height: Dimens.spacing8),
               tile(IntakeTypeEntity.breakfast, s.breakfastLabel),
+              tile(IntakeTypeEntity.middaySnack, s.middaySnackLabel),
               tile(IntakeTypeEntity.lunch, s.lunchLabel),
+              tile(IntakeTypeEntity.snack, s.afternoonSnackLabel),
               tile(IntakeTypeEntity.dinner, s.dinnerLabel),
-              tile(IntakeTypeEntity.snack, s.snackLabel),
             ],
           ),
         );

@@ -31,19 +31,13 @@ class HomeLoadedState extends HomeState {
   final List<IntakeEntity> lunchIntakeList;
   final List<IntakeEntity> dinnerIntakeList;
   final List<IntakeEntity> snackIntakeList;
+  final List<IntakeEntity> middaySnackIntakeList;
   // Food serving units (g/oz). Sourced from the food-units preference.
   final bool usesImperialUnits;
   // Body weight unit (kg/lb/st) for the home weight chip, independent of food.
   final BodyWeightUnit bodyWeightUnit;
   final bool showActivityTracking; // #277
-  final bool showMealMacros;
   final double userWeightKg;
-  // #150: recommended kcal target for each meal section, derived from the
-  // daily goal and the share configured under Settings → Calculations.
-  final double breakfastKcalTarget;
-  final double lunchKcalTarget;
-  final double dinnerKcalTarget;
-  final double snackKcalTarget;
   // #150 follow-up: per-meal share percentages. A 0% share signals that the
   // user has explicitly opted out of seeing that meal section (e.g. OMAD has
   // 0% snack), so the section is hidden while empty rather than showing an
@@ -78,13 +72,10 @@ class HomeLoadedState extends HomeState {
     required this.lunchIntakeList,
     required this.dinnerIntakeList,
     required this.snackIntakeList,
+    required this.middaySnackIntakeList,
     required this.usesImperialUnits,
     required this.bodyWeightUnit,
     required this.userWeightKg,
-    required this.breakfastKcalTarget,
-    required this.lunchKcalTarget,
-    required this.dinnerKcalTarget,
-    required this.snackKcalTarget,
     required this.breakfastSharePct,
     required this.lunchSharePct,
     required this.dinnerSharePct,
@@ -95,7 +86,6 @@ class HomeLoadedState extends HomeState {
     required this.waterGoalMl,
     required this.waterIntakes,
     this.showActivityTracking = true,
-    this.showMealMacros = true,
   });
 
   @override
@@ -104,6 +94,7 @@ class HomeLoadedState extends HomeState {
     lunchIntakeList,
     dinnerIntakeList,
     snackIntakeList,
+    middaySnackIntakeList,
     usesImperialUnits,
     bodyWeightUnit,
     userWeightKg,

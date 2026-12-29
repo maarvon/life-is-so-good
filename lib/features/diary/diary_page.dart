@@ -21,7 +21,11 @@ import 'package:opennutritracker/features/meal_detail/presentation/bloc/meal_det
 import 'package:opennutritracker/generated/l10n.dart';
 
 class DiaryPage extends StatefulWidget {
-  const DiaryPage({super.key});
+  /// Fires when another tab sends the user here to see today. The Diary keeps
+  /// the day it was left on, which may be a different one.
+  final Listenable? showToday;
+
+  const DiaryPage({super.key, this.showToday});
 
   @override
   State<DiaryPage> createState() => _DiaryPageState();
@@ -64,11 +68,13 @@ class _DiaryPageState extends State<DiaryPage> with WidgetsBindingObserver {
     _mealDetailBloc = locator<MealDetailBloc>();
     _activityDetailBloc = locator<ActivityDetailBloc>();
     if (_diaryBloc.state is DiaryLoadedState) _loadedToday = _currentDate;
+    widget.showToday?.addListener(_showToday);
     super.initState();
   }
 
   @override
   void dispose() {
+    widget.showToday?.removeListener(_showToday);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -165,6 +171,7 @@ class _DiaryPageState extends State<DiaryPage> with WidgetsBindingObserver {
                 lunchIntake: state.lunchIntakeList,
                 dinnerIntake: state.dinnerIntakeList,
                 snackIntake: state.snackIntakeList,
+                middaySnackIntake: state.middaySnackIntakeList,
                 onDeleteIntake: _onDeleteIntakeItem,
                 onDeleteActivity: _onDeleteActivityItem,
                 onCopyIntake: _onCopyIntakeItem,
@@ -382,6 +389,12 @@ class _DiaryPageState extends State<DiaryPage> with WidgetsBindingObserver {
         SnackBar(content: Text(S.of(context).diaryFutureDateWarning)),
       );
     }
+  }
+
+  void _showToday() {
+    if (_pickedDate == null) return;
+    setState(() => _pickedDate = null);
+    _calendarDayBloc.add(LoadCalendarDayEvent(_selectedDate));
   }
 
   /// Keeps the day view on "today" when today moves under it, unless the

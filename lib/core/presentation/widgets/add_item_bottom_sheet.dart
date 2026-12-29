@@ -111,6 +111,34 @@ class AddItemBottomSheet extends StatelessWidget {
             ),
           ),
           Semantics(
+            identifier: 'add-item-midday-snack',
+            child: ListTile(
+              title: Text(
+                S.of(context).middaySnackLabel,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
+              ),
+              subtitle: Text(
+                S.of(context).middaySnackExample,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.onSurface.withValues(alpha: 0.7),
+                    ),
+              ),
+              // ignore: sized_box_for_whitespace
+              leading: Container(
+                height: double.infinity,
+                child: Icon(IntakeTypeEntity.middaySnack.getIconData()),
+              ),
+              trailing: _suggestedChip(context, IntakeTypeEntity.middaySnack),
+              onTap: () {
+                _showAddItemScreen(context, AddMealType.middaySnackType);
+              },
+            ),
+          ),
+          Semantics(
             identifier: 'add-item-lunch',
             child: ListTile(
               title: Text(
@@ -139,6 +167,34 @@ class AddItemBottomSheet extends StatelessWidget {
             ),
           ),
           Semantics(
+            identifier: 'add-item-snack',
+            child: ListTile(
+              title: Text(
+                S.of(context).afternoonSnackLabel,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
+              ),
+              subtitle: Text(
+                S.of(context).snackExample,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.onSurface.withValues(alpha: 0.7),
+                    ),
+              ),
+              // ignore: sized_box_for_whitespace
+              leading: Container(
+                height: double.infinity,
+                child: Icon(IntakeTypeEntity.snack.getIconData()),
+              ),
+              trailing: _suggestedChip(context, IntakeTypeEntity.snack),
+              onTap: () {
+                _showAddItemScreen(context, AddMealType.snackType);
+              },
+            ),
+          ),
+          Semantics(
             identifier: 'add-item-dinner',
             child: ListTile(
               title: Text(
@@ -163,34 +219,6 @@ class AddItemBottomSheet extends StatelessWidget {
               trailing: _suggestedChip(context, IntakeTypeEntity.dinner),
               onTap: () {
                 _showAddItemScreen(context, AddMealType.dinnerType);
-              },
-            ),
-          ),
-          Semantics(
-            identifier: 'add-item-snack',
-            child: ListTile(
-              title: Text(
-                S.of(context).snackLabel,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurface,
-                    ),
-              ),
-              subtitle: Text(
-                S.of(context).snackExample,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.onSurface.withValues(alpha: 0.7),
-                    ),
-              ),
-              // ignore: sized_box_for_whitespace
-              leading: Container(
-                height: double.infinity,
-                child: Icon(IntakeTypeEntity.snack.getIconData()),
-              ),
-              trailing: _suggestedChip(context, IntakeTypeEntity.snack),
-              onTap: () {
-                _showAddItemScreen(context, AddMealType.snackType);
               },
             ),
           ),

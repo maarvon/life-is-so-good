@@ -32,6 +32,9 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
   /// screen twice — but it would spend two channel round trips finding out.
   bool _checkingHealthRationale = false;
 
+  /// Bumped to bring the Diary back to today before switching to it.
+  final _showDiaryToday = ValueNotifier<int>(0);
+
   late List<Widget> _bodyPages;
   late List<PreferredSizeWidget> _appbarPages;
 
@@ -45,6 +48,7 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _showDiaryToday.dispose();
     super.dispose();
   }
 
@@ -104,8 +108,8 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
   @override
   void didChangeDependencies() {
     _bodyPages = [
-      const HomePage(),
-      const DiaryPage(),
+      HomePage(onOpenDiary: _openDiaryToday),
+      DiaryPage(showToday: _showDiaryToday),
       const TrendsPage(),
       const ProfilePage(),
     ];
@@ -205,6 +209,11 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
     setState(() {
       _selectedPageIndex = selectedIndex;
     });
+  }
+
+  void _openDiaryToday() {
+    _showDiaryToday.value++;
+    _setPage(1);
   }
 
   Future<void> _onFabPressed(BuildContext context) async {

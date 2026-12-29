@@ -12,7 +12,10 @@ enum IntakeTypeDBO {
   @HiveField(2)
   dinner,
   @HiveField(3)
-  snack;
+  snack,
+  // Appended, never reordered: the field numbers are what is on disk.
+  @HiveField(4)
+  middaySnack;
 
   factory IntakeTypeDBO.fromIntakeTypeEntity(IntakeTypeEntity entityType) {
     IntakeTypeDBO intakeDBOType;
@@ -28,6 +31,9 @@ enum IntakeTypeDBO {
         break;
       case IntakeTypeEntity.snack:
         intakeDBOType = IntakeTypeDBO.snack;
+        break;
+      case IntakeTypeEntity.middaySnack:
+        intakeDBOType = IntakeTypeDBO.middaySnack;
         break;
     }
     return intakeDBOType;

@@ -227,6 +227,7 @@ void main() {
         IntakeTypeEntity.lunch: intakeUsecase.getTodayLunchIntake,
         IntakeTypeEntity.dinner: intakeUsecase.getTodayDinnerIntake,
         IntakeTypeEntity.snack: intakeUsecase.getTodaySnackIntake,
+        IntakeTypeEntity.middaySnack: intakeUsecase.getTodayMiddaySnackIntake,
       };
       for (final entry in reads.entries) {
         final result = await entry.value(dayStartOffsetHours: offsetHours);

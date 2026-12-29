@@ -4,13 +4,13 @@ import 'package:opennutritracker/core/domain/entity/intake_type_entity.dart';
 /// Suggests a meal type based on the local time of day.
 ///
 /// The ranges below are inclusive of the start hour and exclusive of the
-/// end hour, so e.g. 11:00 is Lunch and 15:00 is Snack.
+/// end hour, so e.g. 11:00 is Midday snack and 13:00 is Lunch.
 ///
-/// * Breakfast: 04:00 – 10:59
-/// * Lunch:     11:00 – 14:59
-/// * Snack:     15:00 – 16:59
-/// * Dinner:    17:00 – 21:59
-/// * Snack:     22:00 – 03:59  (late night and pre-dawn)
+/// * Breakfast:       04:00 – 10:59
+/// * Midday snack:    11:00 – 12:59
+/// * Lunch:           13:00 – 16:59
+/// * Afternoon snack: 17:00 – 18:59
+/// * Dinner:          19:00 – 03:59
 ///
 /// A single call site owns the mapping so the ranges can be tweaked in one
 /// place without hunting through UI code.
@@ -47,9 +47,10 @@ class MealTypeSuggester {
 
   static IntakeTypeEntity _mealAtHour(int hour) {
     if (hour >= 4 && hour < 11) return IntakeTypeEntity.breakfast;
-    if (hour >= 11 && hour < 15) return IntakeTypeEntity.lunch;
-    if (hour >= 17 && hour < 22) return IntakeTypeEntity.dinner;
-    return IntakeTypeEntity.snack;
+    if (hour >= 11 && hour < 13) return IntakeTypeEntity.middaySnack;
+    if (hour >= 13 && hour < 17) return IntakeTypeEntity.lunch;
+    if (hour >= 17 && hour < 19) return IntakeTypeEntity.snack;
+    return IntakeTypeEntity.dinner;
   }
 
   static String _shareKey(IntakeTypeEntity type) {
@@ -60,6 +61,8 @@ class MealTypeSuggester {
         return ConfigEntity.mealKeyLunch;
       case IntakeTypeEntity.dinner:
         return ConfigEntity.mealKeyDinner;
+      // Both snacks draw on the one snack share.
+      case IntakeTypeEntity.middaySnack:
       case IntakeTypeEntity.snack:
         return ConfigEntity.mealKeySnack;
     }

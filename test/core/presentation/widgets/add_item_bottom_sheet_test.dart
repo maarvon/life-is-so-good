@@ -95,7 +95,8 @@ void main() {
       expect(find.text(l10nEn.breakfastLabel), findsOneWidget);
       expect(find.text(l10nEn.lunchLabel), findsOneWidget);
       expect(find.text(l10nEn.dinnerLabel), findsOneWidget);
-      expect(find.text(l10nEn.snackLabel), findsOneWidget);
+      expect(find.text(l10nEn.middaySnackLabel), findsOneWidget);
+      expect(find.text(l10nEn.afternoonSnackLabel), findsOneWidget);
     },
   );
 
@@ -209,7 +210,8 @@ void main() {
       expect(find.text(l10nEn.breakfastLabel), findsOneWidget);
       expect(find.text(l10nEn.lunchLabel), findsOneWidget);
       expect(find.text(l10nEn.dinnerLabel), findsOneWidget);
-      expect(find.text(l10nEn.snackLabel), findsOneWidget);
+      expect(find.text(l10nEn.middaySnackLabel), findsOneWidget);
+      expect(find.text(l10nEn.afternoonSnackLabel), findsOneWidget);
     },
   );
 }

@@ -108,6 +108,24 @@ class GetIntakeUsecase {
           dayStartOffsetHours: dayStartOffsetHours,
           dayStartOffsetMinutes: dayStartOffsetMinutes);
 
+  Future<List<IntakeEntity>> getMiddaySnackIntakeByDay(
+    DateTime day, {
+    int dayStartOffsetHours = 0,
+    int dayStartOffsetMinutes = 0,
+  }) async =>
+      await _getIntakeByDay(IntakeTypeEntity.middaySnack, day,
+          dayStartOffsetHours: dayStartOffsetHours,
+          dayStartOffsetMinutes: dayStartOffsetMinutes);
+
+  Future<List<IntakeEntity>> getTodayMiddaySnackIntake({
+    int dayStartOffsetHours = 0,
+    int dayStartOffsetMinutes = 0,
+  }) async =>
+      await getMiddaySnackIntakeByDay(
+          _logicalToday(dayStartOffsetHours, dayStartOffsetMinutes),
+          dayStartOffsetHours: dayStartOffsetHours,
+          dayStartOffsetMinutes: dayStartOffsetMinutes);
+
   /// Recents are built from the meal snapshot each intake stored, which is
   /// right for the diary and wrong for re-logging: after a recipe is edited,
   /// its old name, nutrition and servings kept being offered (#1276). A

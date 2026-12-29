@@ -2,7 +2,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:opennutritracker/core/domain/entity/intake_type_entity.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
-enum AddMealType { breakfastType, lunchType, dinnerType, snackType }
+/// In the order of the day, which is the order pickers list them in.
+enum AddMealType {
+  breakfastType,
+  middaySnackType,
+  lunchType,
+  snackType,
+  dinnerType,
+}
 
 extension AddMealExtension on AddMealType {
   static AddMealType fromIntakeTypeEntity(IntakeTypeEntity intakeType) {
@@ -15,6 +22,8 @@ extension AddMealExtension on AddMealType {
         return AddMealType.dinnerType;
       case IntakeTypeEntity.snack:
         return AddMealType.snackType;
+      case IntakeTypeEntity.middaySnack:
+        return AddMealType.middaySnackType;
     }
   }
 
@@ -27,7 +36,9 @@ extension AddMealExtension on AddMealType {
       case AddMealType.dinnerType:
         return S.of(context).dinnerLabel;
       case AddMealType.snackType:
-        return S.of(context).snackLabel;
+        return S.of(context).afternoonSnackLabel;
+      case AddMealType.middaySnackType:
+        return S.of(context).middaySnackLabel;
     }
   }
 
@@ -41,6 +52,8 @@ extension AddMealExtension on AddMealType {
         return IntakeTypeEntity.dinner;
       case AddMealType.snackType:
         return IntakeTypeEntity.snack;
+      case AddMealType.middaySnackType:
+        return IntakeTypeEntity.middaySnack;
     }
   }
 }

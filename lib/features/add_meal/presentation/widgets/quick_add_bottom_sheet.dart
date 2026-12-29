@@ -259,7 +259,9 @@ class _QuickAddBottomSheetState extends State<QuickAddBottomSheet> {
       case IntakeTypeEntity.dinner:
         return S.of(context).dinnerLabel;
       case IntakeTypeEntity.snack:
-        return S.of(context).snackLabel;
+        return S.of(context).afternoonSnackLabel;
+      case IntakeTypeEntity.middaySnack:
+        return S.of(context).middaySnackLabel;
     }
   }
 
