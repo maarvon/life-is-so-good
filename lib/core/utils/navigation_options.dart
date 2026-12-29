@@ -20,6 +20,7 @@ class NavigationOptions {
   static const weightHistoryRoute = "weightHistory";
   static const fastingRoute = "fasting";
   static const habitsRoute = "habits";
+  static const dishIdeaRoute = "dishIdea";
   static const remindersRoute = "reminders";
   static const accentColourRoute = "accentColour";
 

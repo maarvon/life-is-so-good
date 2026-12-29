@@ -24,6 +24,7 @@ import 'package:opennutritracker/core/utils/export_write_verifier.dart';
 import 'package:opennutritracker/core/utils/tracked_day_lock.dart';
 import 'package:opennutritracker/core/utils/user_image_storage.dart';
 import 'package:opennutritracker/features/habits/data/repository/habit_repository.dart';
+import 'package:opennutritracker/features/pantry/data/pantry_repository.dart';
 import 'package:opennutritracker/features/reminders/data/repository/reminder_repository.dart';
 import 'package:opennutritracker/features/settings/domain/export_import_failure.dart';
 import 'package:opennutritracker/features/settings/domain/goal_settings_backup.dart';
@@ -48,6 +49,7 @@ class ExportDataUsecase {
   /// Null only in tests that do not look at them.
   final HabitRepository? _habitRepository;
   final ReminderRepository? _reminderRepository;
+  final PantryRepository? _pantryRepository;
 
   ExportDataUsecase(
     this._userActivityRepository,
@@ -61,12 +63,15 @@ class ExportDataUsecase {
     this._favouriteMealRepository, {
     HabitRepository? habitRepository,
     ReminderRepository? reminderRepository,
+    PantryRepository? pantryRepository,
   }) : _habitRepository = habitRepository,
-       _reminderRepository = reminderRepository;
+       _reminderRepository = reminderRepository,
+       _pantryRepository = pantryRepository;
 
   static const habitsJsonFileName = 'habits.json';
   static const habitLogJsonFileName = 'habit_log.json';
   static const remindersJsonFileName = 'reminders.json';
+  static const pantryJsonFileName = 'pantry.json';
 
   /// Exports user activity, intake, tracked day, recipe, weight-log, Custom
   /// activity template and favourites data, plus the profile's goal
@@ -328,6 +333,14 @@ class ExportDataUsecase {
           );
           archive.addFile(
             ArchiveFile(remindersJsonFileName, bytes.length, bytes),
+          );
+        }
+
+        final pantry = _pantryRepository;
+        if (pantry != null) {
+          final bytes = utf8.encode(jsonEncode([pantry.toBackup()]));
+          archive.addFile(
+            ArchiveFile(pantryJsonFileName, bytes.length, bytes),
           );
         }
 

@@ -49,6 +49,7 @@ import 'package:opennutritracker/features/home/presentation/screens/import_activ
 import 'package:opennutritracker/features/home/presentation/screens/import_meal_scanner_screen.dart';
 import 'package:opennutritracker/features/scanner/scanner_screen.dart';
 import 'package:opennutritracker/features/meal_detail/meal_detail_screen.dart';
+import 'package:opennutritracker/features/pantry/presentation/dish_idea_screen.dart';
 import 'package:opennutritracker/features/reminders/domain/reminder_scheduler.dart';
 import 'package:opennutritracker/features/reminders/presentation/reminders_screen.dart';
 import 'package:opennutritracker/features/settings/presentation/bloc/settings_bloc.dart';
@@ -416,6 +417,7 @@ class _OpenNutriTrackerAppState extends State<OpenNutriTrackerApp>
         NavigationOptions.weightHistoryRoute: (context) =>
             const WeightHistoryScreen(),
         NavigationOptions.fastingRoute: (context) => const FastingScreen(),
+        NavigationOptions.dishIdeaRoute: (context) => const DishIdeaScreen(),
         NavigationOptions.habitsRoute: (context) => const HabitsScreen(),
         NavigationOptions.remindersRoute: (context) => const RemindersScreen(),
         NavigationOptions.manageProfilesRoute: (context) =>

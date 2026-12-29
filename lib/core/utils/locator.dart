@@ -137,6 +137,9 @@ import 'package:opennutritracker/features/recipes/presentation/bloc/recipe_detai
 import 'package:opennutritracker/features/recipes/presentation/bloc/recipes_bloc.dart';
 import 'package:opennutritracker/features/scanner/domain/usecase/search_product_by_barcode_usecase.dart';
 import 'package:opennutritracker/features/scanner/presentation/scanner_bloc.dart';
+import 'package:opennutritracker/features/pantry/data/dish_book_data_source.dart';
+import 'package:opennutritracker/features/pantry/data/pantry_repository.dart';
+import 'package:opennutritracker/features/pantry/presentation/bloc/pantry_bloc.dart';
 import 'package:opennutritracker/features/reminders/data/data_source/reminder_data_source.dart';
 import 'package:opennutritracker/features/reminders/data/repository/reminder_repository.dart';
 import 'package:opennutritracker/features/reminders/domain/reminder_scheduler.dart';
@@ -423,6 +426,14 @@ Future<void> initLocator() async {
   locator.registerLazySingleton<HabitsBloc>(
     () => HabitsBloc(locator(), locator()),
   );
+  // Shared by the pantry tab and the dish screen, so a star given on one
+  // shows on the other.
+  locator.registerLazySingleton<DishBookDataSource>(
+    () => DishBookDataSource(locator()),
+  );
+  locator.registerLazySingleton<PantryBloc>(
+    () => PantryBloc(locator(), locator(), reloadOn: hiveDBProvider),
+  );
   // #84: fasting timer. Factory so the screen-scoped timer and dialog
   // state reset cleanly each time the user opens the screen.
   locator.registerFactory<FastingBloc>(
@@ -613,6 +624,7 @@ Future<void> initLocator() async {
       locator(),
       habitRepository: locator(),
       reminderRepository: locator(),
+      pantryRepository: locator(),
     ),
   );
   locator.registerLazySingleton(
@@ -627,6 +639,7 @@ Future<void> initLocator() async {
       locator(),
       habitRepository: locator(),
       reminderRepository: locator(),
+      pantryRepository: locator(),
       onRemindersImported: () => locator<ReminderScheduler>().refresh(),
       restoreTrackedDays:
           (
@@ -712,6 +725,9 @@ Future<void> initLocator() async {
   );
   locator.registerLazySingleton<CustomActivityTemplateRepository>(
     () => CustomActivityTemplateRepository(locator()),
+  );
+  locator.registerLazySingleton<PantryRepository>(
+    () => PantryRepository(hiveDBProvider),
   );
   locator.registerLazySingleton<ReminderRepository>(
     () => ReminderRepository(locator()),

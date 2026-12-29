@@ -26,6 +26,9 @@ class BundledFoodDataSource {
   static const _knownDishScore = 0.9;
   static const _maxResults = 25;
 
+  /// Prefixed, so a code can never be taken for a backend food id.
+  static const _codePrefix = 'mx-';
+
   static final _log = Logger('BundledFoodDataSource');
 
   final AssetBundle _bundle;
@@ -64,6 +67,12 @@ class BundledFoodDataSource {
     mergeSort(matches, compare: (a, b) => b.score.compareTo(a.score));
     return [for (final match in matches.take(_maxResults)) match.food.meal];
   }
+
+  /// Every food, keyed by its id in the asset.
+  Future<Map<String, MealEntity>> foodsById() async => {
+    for (final food in await _load())
+      food.meal.code!.substring(_codePrefix.length): food.meal,
+  };
 
   /// Answers, without waiting, whether a phrase is the name of one food in
   /// the catalogue.
@@ -125,8 +134,7 @@ class _BundledFood {
     ];
     return _BundledFood(
       MealEntity(
-        // Prefixed, so it can never be taken for a backend food id.
-        code: 'mx-${json['id']}',
+        code: '${BundledFoodDataSource._codePrefix}${json['id']}',
         name: json['name'] as String,
         // A dish added up from several records has no page of its own.
         url: fdcId == null ? null : FDCConst.getFoodDetailUrlString(fdcId),

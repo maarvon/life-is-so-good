@@ -33,6 +33,7 @@ next to its CSV counterpart will not find one.
 | `habits.json`                    | Habits: `id`, `name` (null follows the app language), `iconKey`, `slots`, `order`, `startDay`, `removed`. Optional on import, merged by `id`. |
 | `habit_log.json`                 | One row per habit and logical day with something done: `habitId`, `day`, `doneSlots`, `plannedSlots`. Optional on import, merged by habit and day. |
 | `reminders.json`                 | Reminders: `id`, `title`, `message` (both null means the app's own text), `times` (minutes since midnight), `imagePath`, `enabled`. Optional on import, merged by `id`. Pictures travel under `reminder_images/`. |
+| `pantry.json`                    | A list with one object: `items` (`name`, optional `amount`, both as written) and `favouriteDishes` (dish ids). Optional on import, merged by name and by id. |
 | `tracked_day_boundary.json`      | The day boundary the tracked days are keyed by. See [below](#tracked_day_boundaryjson--tracked_day_boundarycsv). |
 
 **CSV bundle**

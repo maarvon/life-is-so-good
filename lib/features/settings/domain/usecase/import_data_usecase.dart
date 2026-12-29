@@ -28,6 +28,7 @@ import 'package:opennutritracker/core/utils/tracked_day_lock.dart';
 import 'package:opennutritracker/core/utils/user_image_storage.dart';
 import 'package:opennutritracker/features/habits/data/repository/habit_repository.dart';
 import 'package:opennutritracker/features/habits/domain/entity/habit_entity.dart';
+import 'package:opennutritracker/features/pantry/data/pantry_repository.dart';
 import 'package:opennutritracker/features/reminders/data/repository/reminder_repository.dart';
 import 'package:opennutritracker/features/reminders/domain/entity/reminder_entity.dart';
 import 'package:opennutritracker/features/settings/domain/export_import_failure.dart';
@@ -66,6 +67,7 @@ class ImportDataUsecase {
   /// Null only in tests that do not look at them.
   final HabitRepository? _habitRepository;
   final ReminderRepository? _reminderRepository;
+  final PantryRepository? _pantryRepository;
 
   /// Runs once the backup is in place, to schedule its reminders.
   final Future<void> Function()? _onRemindersImported;
@@ -91,9 +93,11 @@ class ImportDataUsecase {
     RestoreTrackedDays? restoreTrackedDays,
     HabitRepository? habitRepository,
     ReminderRepository? reminderRepository,
+    PantryRepository? pantryRepository,
     Future<void> Function()? onRemindersImported,
   }) : _habitRepository = habitRepository,
        _reminderRepository = reminderRepository,
+       _pantryRepository = pantryRepository,
        _onRemindersImported = onRemindersImported,
        _pickFile = pickFile,
        _restoreTrackedDays = restoreTrackedDays;
@@ -207,6 +211,12 @@ class ImportDataUsecase {
               ..times = ReminderEntity.normalizeTimes(reminder.times);
           });
 
+    // The pantry and the starred dishes, absent from older zips.
+    final pantryFile = archive.findFile(ExportDataUsecase.pantryJsonFileName);
+    final pantryBackups = pantryFile == null
+        ? const <PantryBackup>[]
+        : _decodeJsonList(pantryFile, PantryBackup.fromJson);
+
     // The profile's goal settings (#1363), absent from zips written before
     // they were exported. Checked here with everything else, so a bad
     // value rejects the zip before any of the writes below.
@@ -250,6 +260,9 @@ class ImportDataUsecase {
       }
       await _habitRepository?.addAll(habitDBOs, habitLogDBOs);
       await _reminderRepository?.addAllDBOs(reminderDBOs);
+      for (final backup in pantryBackups) {
+        await _pantryRepository?.restore(backup);
+      }
       if (goalSettings != null) {
         await _configRepository.setConfigGoalSettings(
           kcalAdjustment: goalSettings.kcalAdjustment,

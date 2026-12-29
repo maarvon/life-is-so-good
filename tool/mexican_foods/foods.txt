@@ -261,6 +261,11 @@ sr11428 | Verdolagas cocidas | verdolagas | taza=cup
 72201211 | Brócoli cocido | brócoli; brócoli al vapor | taza=1 cup
 75101800 | Ejotes | ejote; ejotes cocidos | taza=1 cup
 75107000 | Coliflor |  | taza=1 cup
+75103000 | Repollo | col; col blanca; repollo crudo; col rallada; repollo rallado | taza=1 cup; hoja=1 leaf
+75224021 | Chícharos | chícharo; chícharos cocidos; guisantes | taza=1 cup
+75208011 | Betabel cocido | betabel; betabeles; remolacha | taza=1 cup; pieza=1 whole; rebanada=1 slice
+75109000 | Apio | apio crudo; tallo de apio | pieza=1 stalk; taza=1 cup
+56204005 | Quinoa cocida | quinoa; quinua | taza=1 cup, cooked
 75115000 | Champiñones | champiñón; hongos; setas | taza=1 cup; pieza=1 whole
 75122100 | Pimiento verde | pimiento; pimiento morrón; chile morrón | pieza=1 regular; taza=1 cup
 75114000 | Ensalada verde | ensalada; ensalada de lechuga | taza=1 cup

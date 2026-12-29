@@ -40,6 +40,7 @@ import 'package:opennutritracker/core/utils/hive_db_provider.dart';
 import 'package:opennutritracker/features/habits/data/data_source/habit_data_source.dart';
 import 'package:opennutritracker/features/habits/data/repository/habit_repository.dart';
 import 'package:opennutritracker/features/habits/domain/entity/habit_entity.dart';
+import 'package:opennutritracker/features/pantry/data/pantry_repository.dart';
 import 'package:opennutritracker/features/reminders/data/data_source/reminder_data_source.dart';
 import 'package:opennutritracker/features/reminders/data/repository/reminder_repository.dart';
 import 'package:opennutritracker/features/reminders/domain/entity/reminder_entity.dart';
@@ -141,6 +142,8 @@ void main() {
       habitBox: await Hive.openBox<HabitDBO>('habit$n'),
       habitLogBox: await Hive.openBox<HabitLogDBO>('habitLog$n'),
       reminderBox: await Hive.openBox<ReminderDBO>('reminder$n'),
+      pantryBox: await Hive.openBox<String>('pantry$n'),
+      favouriteDishBox: await Hive.openBox<String>('favouriteDish$n'),
     );
   }
 
@@ -246,6 +249,7 @@ void main() {
           ),
           habitRepository: repositoryOf(db),
           reminderRepository: ReminderRepository(ReminderDataSource(db)),
+          pantryRepository: PantryRepository(db),
         ).assembleArchive(
           format: format,
           userActivityJsonFileName: _files.activity,
@@ -275,6 +279,7 @@ void main() {
         pickFile: () async => _PickedFile(zip.uri),
         habitRepository: repositoryOf(db),
         reminderRepository: ReminderRepository(ReminderDataSource(db)),
+        pantryRepository: PantryRepository(db),
         onRemindersImported: () async => imports++,
       ).importData(
         _files.activity,
@@ -338,6 +343,33 @@ void main() {
       ]);
       expect(await picture.readAsBytes(), [1, 2, 3]);
       expect(imports, 1);
+    });
+
+    test('restores the pantry and its starred dishes', () async {
+      final source = await device();
+      await PantryRepository(source).addItems(const [
+        PantryItem(name: 'Huevo', amount: '6'),
+        PantryItem(name: 'Arroz'),
+      ]);
+      await PantryRepository(source).addItems(const [
+        PantryItem(name: 'huevo'),
+        PantryItem(name: 'Arroz', amount: '1 kg'),
+      ]);
+      await PantryRepository(source).setFavouriteDish('x/a', favourite: true);
+
+      final target = await device();
+      expect(await import(target, await export(source, .json)), isTrue);
+      final restored = PantryRepository(target);
+      expect(restored.getItems(), const [
+        PantryItem(name: 'Arroz', amount: '1 kg'),
+        PantryItem(name: 'Huevo', amount: '6'),
+      ]);
+      expect(restored.getFavouriteDishes(), {'x/a'});
+
+      await restored.removeItem(const PantryItem(name: 'huevo'));
+      await restored.setFavouriteDish('x/a', favourite: false);
+      expect(restored.getItems().single.name, 'Arroz');
+      expect(restored.getFavouriteDishes(), isEmpty);
     });
 
     test('a CSV export leaves habits out', () async {

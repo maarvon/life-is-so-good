@@ -74,6 +74,9 @@ class HiveDBProvider extends ChangeNotifier {
   static const habitLogBoxName = 'HabitLogBox';
   // Reminders this person wrote. Only the active profile's are scheduled.
   static const reminderBoxName = 'ReminderBox';
+  // The food this person has at home, and the dish ideas they starred.
+  static const pantryBoxName = 'PantryBox';
+  static const favouriteDishBoxName = 'FavouriteDishBox';
   // #471: registry of profiles. Global — shared across every profile so
   // the app can enumerate and switch profiles before any one of them is
   // active.
@@ -101,6 +104,8 @@ class HiveDBProvider extends ChangeNotifier {
     habitBoxName,
     habitLogBoxName,
     reminderBoxName,
+    pantryBoxName,
+    favouriteDishBoxName,
   ];
 
   // Global boxes — opened once, never closed on a profile switch.
@@ -132,6 +137,8 @@ class HiveDBProvider extends ChangeNotifier {
   Box<HabitDBO>? _habitBox;
   Box<HabitLogDBO>? _habitLogBox;
   Box<ReminderDBO>? _reminderBox;
+  Box<String>? _pantryBox;
+  Box<String>? _favouriteDishBox;
 
   late final HiveAesCipher _cipher;
   String _activeProfileId = '';
@@ -160,6 +167,9 @@ class HiveDBProvider extends ChangeNotifier {
       _requireBox(_habitLogBox, habitLogBoxName);
   Box<ReminderDBO> get reminderBox =>
       _requireBox(_reminderBox, reminderBoxName);
+  Box<String> get pantryBox => _requireBox(_pantryBox, pantryBoxName);
+  Box<String> get favouriteDishBox =>
+      _requireBox(_favouriteDishBox, favouriteDishBoxName);
 
   Box<T> _requireBox<T>(Box<T>? box, String name) {
     if (_switching) {
@@ -263,6 +273,10 @@ class HiveDBProvider extends ChangeNotifier {
     _habitBox = await _openEncryptedBox(boxNameFor(habitBoxName, suffix));
     _habitLogBox = await _openEncryptedBox(boxNameFor(habitLogBoxName, suffix));
     _reminderBox = await _openEncryptedBox(boxNameFor(reminderBoxName, suffix));
+    _pantryBox = await _openEncryptedBox(boxNameFor(pantryBoxName, suffix));
+    _favouriteDishBox = await _openEncryptedBox(
+      boxNameFor(favouriteDishBoxName, suffix),
+    );
   }
 
   Future<void> _closeActiveProfileBoxes() async {
@@ -279,6 +293,8 @@ class HiveDBProvider extends ChangeNotifier {
       if (_habitBox != null) _habitBox!.close(),
       if (_habitLogBox != null) _habitLogBox!.close(),
       if (_reminderBox != null) _reminderBox!.close(),
+      if (_pantryBox != null) _pantryBox!.close(),
+      if (_favouriteDishBox != null) _favouriteDishBox!.close(),
     ]);
     _configBox = null;
     _intakeBox = null;
@@ -292,6 +308,8 @@ class HiveDBProvider extends ChangeNotifier {
     _habitBox = null;
     _habitLogBox = null;
     _reminderBox = null;
+    _pantryBox = null;
+    _favouriteDishBox = null;
   }
 
   /// Opens (or returns the already-open) box for an arbitrary profile

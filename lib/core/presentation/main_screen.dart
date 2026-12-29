@@ -12,6 +12,8 @@ import 'package:opennutritracker/features/diary/diary_page.dart';
 import 'package:opennutritracker/core/presentation/widgets/home_appbar.dart';
 import 'package:opennutritracker/features/home/home_page.dart';
 import 'package:opennutritracker/core/presentation/widgets/main_appbar.dart';
+import 'package:opennutritracker/features/pantry/presentation/bloc/pantry_bloc.dart';
+import 'package:opennutritracker/features/pantry/presentation/pantry_page.dart';
 import 'package:opennutritracker/features/profile/profile_page.dart';
 import 'package:opennutritracker/features/trends/presentation/trends_page.dart';
 import 'package:opennutritracker/generated/l10n.dart';
@@ -24,6 +26,8 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
+  static const _pantryIndex = 2;
+
   int _selectedPageIndex = 0;
   bool _isDemoData = false;
 
@@ -110,12 +114,14 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
     _bodyPages = [
       HomePage(onOpenDiary: _openDiaryToday),
       DiaryPage(showToday: _showDiaryToday),
+      const PantryPage(),
       const TrendsPage(),
       const ProfilePage(),
     ];
     _appbarPages = [
       const HomeAppbar(),
       MainAppbar(title: S.of(context).diaryLabel, iconData: Icons.book),
+      MainAppbar(title: S.of(context).pantryLabel, iconData: Icons.kitchen),
       MainAppbar(title: S.of(context).trendsLabel, iconData: Icons.insights),
       MainAppbar(title: S.of(context).youLabel, iconData: Icons.account_circle),
     ];
@@ -156,48 +162,71 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
         padding: EdgeInsets.zero,
         shape: const CircularNotchedRectangle(),
         notchMargin: 8,
+        // Halves, so the notch stays centred with an uneven number of tabs.
         child: Row(
           children: [
-            _NavItem(
-              id: 'nav-home',
-              icon: Icons.home_outlined,
-              selectedIcon: Icons.home_rounded,
-              label: S.of(context).homeLabel,
-              index: 0,
-              selectedIndex: _selectedPageIndex,
-              palette: palette,
-              onTap: _setPage,
-            ),
-            _NavItem(
-              id: 'nav-diary',
-              icon: Icons.book_outlined,
-              selectedIcon: Icons.book_rounded,
-              label: S.of(context).diaryLabel,
-              index: 1,
-              selectedIndex: _selectedPageIndex,
-              palette: palette,
-              onTap: _setPage,
+            Expanded(
+              child: Row(
+                children: [
+                  _NavItem(
+                    id: 'nav-home',
+                    icon: Icons.home_outlined,
+                    selectedIcon: Icons.home_rounded,
+                    label: S.of(context).homeLabel,
+                    index: 0,
+                    selectedIndex: _selectedPageIndex,
+                    palette: palette,
+                    onTap: _setPage,
+                  ),
+                  _NavItem(
+                    id: 'nav-diary',
+                    icon: Icons.book_outlined,
+                    selectedIcon: Icons.book_rounded,
+                    label: S.of(context).diaryLabel,
+                    index: 1,
+                    selectedIndex: _selectedPageIndex,
+                    palette: palette,
+                    onTap: _setPage,
+                  ),
+                  _NavItem(
+                    id: 'nav-pantry',
+                    icon: Icons.kitchen_outlined,
+                    selectedIcon: Icons.kitchen_rounded,
+                    label: S.of(context).pantryLabel,
+                    index: _pantryIndex,
+                    selectedIndex: _selectedPageIndex,
+                    palette: palette,
+                    onTap: _setPage,
+                  ),
+                ],
+              ),
             ),
             const SizedBox(width: 64), // notch gap for the centre Add FAB
-            _NavItem(
-              id: 'nav-trends',
-              icon: Icons.insights_outlined,
-              selectedIcon: Icons.insights_rounded,
-              label: S.of(context).trendsLabel,
-              index: 2,
-              selectedIndex: _selectedPageIndex,
-              palette: palette,
-              onTap: _setPage,
-            ),
-            _NavItem(
-              id: 'nav-you',
-              icon: Icons.account_circle_outlined,
-              selectedIcon: Icons.account_circle_rounded,
-              label: S.of(context).youLabel,
-              index: 3,
-              selectedIndex: _selectedPageIndex,
-              palette: palette,
-              onTap: _setPage,
+            Expanded(
+              child: Row(
+                children: [
+                  _NavItem(
+                    id: 'nav-trends',
+                    icon: Icons.insights_outlined,
+                    selectedIcon: Icons.insights_rounded,
+                    label: S.of(context).trendsLabel,
+                    index: 3,
+                    selectedIndex: _selectedPageIndex,
+                    palette: palette,
+                    onTap: _setPage,
+                  ),
+                  _NavItem(
+                    id: 'nav-you',
+                    icon: Icons.account_circle_outlined,
+                    selectedIcon: Icons.account_circle_rounded,
+                    label: S.of(context).youLabel,
+                    index: 4,
+                    selectedIndex: _selectedPageIndex,
+                    palette: palette,
+                    onTap: _setPage,
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -206,6 +235,10 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
   }
 
   void _setPage(int selectedIndex) {
+    // The pantry may have been restored or cleared from Settings meanwhile.
+    if (selectedIndex == _pantryIndex) {
+      locator<PantryBloc>().add(const PantryLoadRequested());
+    }
     setState(() {
       _selectedPageIndex = selectedIndex;
     });
@@ -279,11 +312,18 @@ class _NavItem extends StatelessWidget {
               children: [
                 Icon(selected ? selectedIcon : icon, color: color, size: 26),
                 const SizedBox(height: 3),
-                Text(
-                  label,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.labelSmall?.copyWith(color: color),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.labelSmall?.copyWith(color: color),
+                    ),
+                  ),
                 ),
               ],
             ),
