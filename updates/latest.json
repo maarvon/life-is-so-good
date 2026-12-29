@@ -1,7 +1,7 @@
 {
-  "versionCode": 100,
-  "versionName": "1.0.0",
-  "notes": "Primera versión.",
-  "url": "https://raw.githubusercontent.com/maarvon/life-is-so-good/descargas/life-is-so-good-1.0.0.apk",
-  "sha256": "ab6217e6db7097e94e18ffaaac512e0632cda9510814d5166af6ac73c64317d7"
+  "versionCode": 101,
+  "versionName": "1.1.0",
+  "notes": "Nueva sección de hábitos: márcalos desde Inicio, revisa tu calendario y tu constancia de 7 y 30 días, y agrega o edita los tuyos.",
+  "url": "https://raw.githubusercontent.com/maarvon/life-is-so-good/descargas/life-is-so-good-1.1.0.apk",
+  "sha256": "5be234f7b7f6117ad7e55b461726271bcb3bd4a1715b11203a1453c677d73c8b"
 }
