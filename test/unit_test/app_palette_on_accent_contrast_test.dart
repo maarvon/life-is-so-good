@@ -91,7 +91,30 @@ void main() {
 
     test('hand-tuned default palettes keep their onAccent', () {
       expect(AppPalette.light.onAccent, const Color(0xFFFFFFFF));
-      expect(AppPalette.dark.onAccent, const Color(0xFF06281A));
+      expect(AppPalette.dark.onAccent, const Color(0xFF3B0D20));
+    });
+
+    test('the default palettes are readable (WCAG AA)', () {
+      double ratio(Color a, Color b) {
+        final la = a.computeLuminance(), lb = b.computeLuminance();
+        return la > lb
+            ? (la + 0.05) / (lb + 0.05)
+            : (lb + 0.05) / (la + 0.05);
+      }
+
+      for (final p in [AppPalette.light, AppPalette.dark]) {
+        expect(ratio(p.onAccent, p.accent), greaterThanOrEqualTo(4.5));
+        expect(ratio(p.onFill, p.fill), greaterThanOrEqualTo(4.5));
+        expect(ratio(p.onHighlight, p.highlight), greaterThanOrEqualTo(4.5));
+        for (final background in [p.canvas, p.surface, p.surfaceMuted]) {
+          for (final text in [p.accent, p.textStrong, p.textMuted]) {
+            expect(ratio(text, background), greaterThanOrEqualTo(4.5));
+          }
+          for (final macro in [p.carbs, p.fat, p.protein]) {
+            expect(ratio(macro, background), greaterThanOrEqualTo(3));
+          }
+        }
+      }
     });
   });
 }

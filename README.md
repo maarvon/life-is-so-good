@@ -1,3 +1,13 @@
+# Life is so Good
+
+Versión modificada de [OpenNutriTracker](https://github.com/simonoppowa/OpenNutriTracker) 2.7.0,
+con cambios desde diciembre de 2026. Se distribuye bajo la misma licencia, [GPLv3](LICENSE).
+Los responsables de OpenNutriTracker no dan soporte a esta versión.
+
+A continuación, la documentación del proyecto original.
+
+---
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/icon/ont_banner_top_light.png">

@@ -63,15 +63,15 @@ ThemeData buildAppTheme(AppPalette p) {
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: p.surface,
-      indicatorColor: p.accent.withValues(alpha: 0.16),
+      indicatorColor: p.fill.withValues(alpha: p.brightness == Brightness.light ? 0.6 : 0.24),
       elevation: 0,
       height: 72,
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       indicatorShape: pill,
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: p.accent,
-      foregroundColor: p.onAccent,
+      backgroundColor: p.highlight,
+      foregroundColor: p.onHighlight,
       elevation: 0,
       focusElevation: 0,
       hoverElevation: 0,
@@ -80,8 +80,8 @@ ThemeData buildAppTheme(AppPalette p) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: p.accent,
-        foregroundColor: p.onAccent,
+        backgroundColor: p.fill,
+        foregroundColor: p.onFill,
         minimumSize: const Size(64, Dimens.minTouchTarget),
         shape: pill,
         textStyle: text.labelLarge,
@@ -137,13 +137,13 @@ ThemeData buildAppTheme(AppPalette p) {
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: ButtonStyle(
         backgroundColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? scheme.primary : null,
+          (states) => states.contains(WidgetState.selected) ? p.fill : null,
         ),
         foregroundColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? scheme.onPrimary : null,
+          (states) => states.contains(WidgetState.selected) ? p.onFill : null,
         ),
         iconColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? scheme.onPrimary : null,
+          (states) => states.contains(WidgetState.selected) ? p.onFill : null,
         ),
       ),
     ),

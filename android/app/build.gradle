@@ -59,7 +59,9 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.opennutritracker.ont.opennutritracker"
+        // Permanent identity of this fork: changing it would make Android treat the
+        // next build as a different app and strand the data on the phone.
+        applicationId "com.lifeissogood.app"
         // The health package's Health Connect client requires API 26; Flutter's
         // default is 24, so the floor is pinned here.
         //

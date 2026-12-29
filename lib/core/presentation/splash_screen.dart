@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:opennutritracker/core/utils/navigation_options.dart';
 
-/// First screen shown on launch: the OpenNutriTracker logo with the spoon
+/// First screen shown on launch: the logo heart with its gold ring
 /// making a single accelerating-then-settling spin, after which it routes on
 /// to the main screen (returning user) or onboarding (first run).
 ///
@@ -40,7 +40,7 @@ class _SplashScreenState extends State<SplashScreen>
 
     // Accelerate in, then decelerate to a stop — mirrors the design mock's
     // cubic-bezier easing (0.45, 0, 0.12, 1). A single full turn (turns: 0 → 1)
-    // leaves the spoon back in its original upright position.
+    // leaves the ring back in its original upright position.
     _spin = Tween<double>(begin: 0.0, end: 1.0).animate(CurvedAnimation(
         parent: _controller, curve: const Cubic(0.45, 0.0, 0.12, 1.0)));
 
@@ -78,11 +78,6 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    // The spoon follows the theme, matching the app's own white/dark logo
-    // variants: black on the light canvas, white on the dark canvas.
-    final spoonColor = isDark ? Colors.white : Colors.black;
-
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Center(
@@ -92,14 +87,13 @@ class _SplashScreenState extends State<SplashScreen>
           child: Stack(
             alignment: Alignment.center,
             children: [
-              SvgPicture.asset('assets/icon/ont_splash_rings.svg',
+              SvgPicture.asset('assets/icon/lsg_heart.svg',
                   width: _logoSize, height: _logoSize),
               RotationTransition(
                 turns: _spin,
-                child: SvgPicture.asset('assets/icon/ont_splash_spoon.svg',
+                child: SvgPicture.asset('assets/icon/lsg_ring.svg',
                     width: _logoSize,
-                    height: _logoSize,
-                    theme: SvgTheme(currentColor: spoonColor)),
+                    height: _logoSize),
               ),
             ],
           ),

@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 
 /// The palette behind the calm friendly-flat redesign.
 ///
-/// A warm-neutral canvas with a gentle surface ladder carries the app; depth
+/// A soft-pink canvas with a white surface ladder carries the app; depth
 /// comes from hairline borders and soft shadows, not colour. A single vivid
-/// [accent] (a fresh leaf-green by default, nodding to the nutrition brand) is
+/// [accent] (a deep rose by default) is
 /// the only loud colour and is user-overridable via the accent picker / Material
-/// You. The macro trio (carbs amber, fat coral, protein teal) stays fixed so the
+/// You. The macro trio (carbs gold, fat coral, protein mauve) stays fixed so the
 /// dashboard always reads the same, whatever accent is chosen.
 class AppPalette {
   final Brightness brightness;
@@ -45,39 +45,50 @@ class AppPalette {
   Color get fat => fatColor;
   Color get protein => proteinColor;
 
+  bool get _isBrand => accent == light.accent || accent == dark.accent;
+
+  /// Large filled controls. The brand look fills them with soft pink, which
+  /// is too light to be read as text, so [accent] keeps that role. An accent
+  /// the user picked is used as it is.
+  Color get fill => _isBrand ? const Color(0xFFF6BFCF) : accent;
+  Color get onFill => _isBrand ? const Color(0xFF4A1629) : onAccent;
+
+  /// The gold touch, kept for the one main action of a screen.
+  Color get highlight => _isBrand ? const Color(0xFFE3BC5B) : accent;
+  Color get onHighlight => _isBrand ? const Color(0xFF3A2A08) : onAccent;
+
   static const light = AppPalette(
     brightness: Brightness.light,
-    canvas: Color(0xFFF7F4EF),
+    canvas: Color(0xFFFFF7F9),
     surface: Color(0xFFFFFFFF),
-    surfaceMuted: Color(0xFFEFEAE1),
-    border: Color(0xFFE7E1D6),
-    shadow: Color(0x14403A2E),
-    // Deepened from #1FA971 so white-on-accent and accent-as-text both clear
-    // WCAG AA (~4.6:1) on the light surface — buttons, nav labels and the ring.
-    accent: Color(0xFF0E7A4D),
+    surfaceMuted: Color(0xFFFBEAF0),
+    border: Color(0xFFF2D8E1),
+    shadow: Color(0x14803A55),
+    // A deep rose: the soft pinks of the canvas and fills are too light for
+    // white text, and this clears WCAG AA both as a fill and as text.
+    accent: Color(0xFFB23A66),
     onAccent: Color(0xFFFFFFFF),
-    carbsColor: Color(0xFFB87410),
+    carbsColor: Color(0xFF9A6E0C),
     fatColor: Color(0xFFD05536),
-    proteinColor: Color(0xFF1F8E80),
-    textStrong: Color(0xFF2B2A27),
-    // Darkened from #8A857C (~3.5:1) to ~4.6:1 so secondary text passes AA.
-    textMuted: Color(0xFF6E685E),
+    proteinColor: Color(0xFF7A5BA6),
+    textStrong: Color(0xFF33242A),
+    textMuted: Color(0xFF75616A),
   );
 
   static const dark = AppPalette(
     brightness: Brightness.dark,
-    canvas: Color(0xFF1B1A18),
-    surface: Color(0xFF252320),
-    surfaceMuted: Color(0xFF302D28),
-    border: Color(0xFF38352F),
+    canvas: Color(0xFF1C1619),
+    surface: Color(0xFF282023),
+    surfaceMuted: Color(0xFF35292E),
+    border: Color(0xFF433439),
     shadow: Color(0x33000000),
-    accent: Color(0xFF34D08A),
-    onAccent: Color(0xFF06281A),
-    carbsColor: Color(0xFFF2B45A),
+    accent: Color(0xFFF3A7BF),
+    onAccent: Color(0xFF3B0D20),
+    carbsColor: Color(0xFFE8C468),
     fatColor: Color(0xFFFF937B),
-    proteinColor: Color(0xFF49C9B8),
-    textStrong: Color(0xFFECE8E1),
-    textMuted: Color(0xFFA39E94),
+    proteinColor: Color(0xFFC9ADEA),
+    textStrong: Color(0xFFF3E8EC),
+    textMuted: Color(0xFFB5A2A9),
   );
 
   /// Returns a copy with the accent swapped for [newAccent] (accent picker or a
@@ -129,8 +140,8 @@ class AppPalette {
         brightness: brightness,
         primary: accent,
         onPrimary: onAccent,
-        primaryContainer: accent,
-        onPrimaryContainer: onAccent,
+        primaryContainer: fill,
+        onPrimaryContainer: onFill,
         secondary: proteinColor,
         onSecondary: onAccent,
         secondaryContainer: surfaceMuted,
