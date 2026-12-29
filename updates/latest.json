@@ -1,7 +1,7 @@
 {
-  "versionCode": 104,
-  "versionName": "1.4.0",
-  "notes": "Inicio más simple: ahora solo muestra si cada comida ya está registrada o cuál es la siguiente. Hay dos colaciones opcionales, una a mediodía y otra por la tarde. El detalle de cada alimento está en Diario.",
-  "url": "https://raw.githubusercontent.com/maarvon/life-is-so-good/descargas/life-is-so-good-1.4.0.apk",
-  "sha256": "d3ac4ac1e20cfca7c1e5b615538ffb5ed5dcfe76e27fe8090c9fadcee6c64b70"
+  "versionCode": 105,
+  "versionName": "1.5.0",
+  "notes": "Nueva pestaña Alacena: escribe lo que tienes en casa y recibe ideas de platillos nutritivos. Guarda tus recetas favoritas y regístralas con Desayuné esto, Comí esto o Cené esto.",
+  "url": "https://raw.githubusercontent.com/maarvon/life-is-so-good/descargas/life-is-so-good-1.5.0.apk",
+  "sha256": "73a95d0b7597b1a205deea2caf0c0439035be2168626fcbe108413fd0562b393"
 }
