@@ -163,7 +163,7 @@ void main() {
     final tops = [
       'Desayuno',
       'Colación de mediodía',
-      'Almuerzo',
+      'Comida',
       'Colación de la tarde',
       'Cena',
     ].map((meal) => tester.getTopLeft(find.text(meal)).dy).toList();
