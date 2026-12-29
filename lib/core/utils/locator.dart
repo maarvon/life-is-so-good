@@ -100,6 +100,7 @@ import 'package:opennutritracker/features/activity_detail/presentation/bloc/acti
 import 'package:opennutritracker/features/trends/presentation/bloc/trends_bloc.dart';
 import 'package:opennutritracker/features/add_activity/presentation/bloc/activities_bloc.dart';
 import 'package:opennutritracker/features/add_activity/presentation/bloc/recent_activities_bloc.dart';
+import 'package:opennutritracker/features/add_meal/data/data_sources/bundled_food_data_source.dart';
 import 'package:opennutritracker/features/add_meal/data/data_sources/off_data_source.dart';
 import 'package:opennutritracker/features/add_meal/data/data_sources/sp_food_data_source.dart';
 import 'package:opennutritracker/features/add_meal/data/repository/products_repository.dart';
@@ -179,11 +180,15 @@ Future<void> initLocator() async {
   // so building one each time the user taps Search would accumulate
   // sockets for the life of the process.
   locator.registerLazySingleton<http.Client>(() => http.Client());
+  locator.registerLazySingleton<BundledFoodDataSource>(
+    () => BundledFoodDataSource(),
+  );
   locator.registerLazySingleton<ReadMealTextUseCase>(
     () => ReadMealTextUseCase(
       locator<AiCredentialStorage>(),
       (selection) =>
           ModelMealTextInterpreter(mealItemsApiFor(locator(), selection)),
+      bundledFoods: locator<BundledFoodDataSource>(),
     ),
   );
   locator.registerLazySingleton<ReadMealPhotoUseCase>(
@@ -487,6 +492,11 @@ Future<void> initLocator() async {
       locator(),
       locator(),
       locator(),
+      bundledFoods: locator<BundledFoodDataSource>(),
+      // `.invalid` is what .env holds when there is no backend to call.
+      backendConnected: !Uri.parse(
+        Env.supabaseProjectUrl,
+      ).host.endsWith('.invalid'),
     ),
   );
   // Per-navigation, matching how the AddMeal / Products / Food blocs that

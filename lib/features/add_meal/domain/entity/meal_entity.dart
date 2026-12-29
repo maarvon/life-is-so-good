@@ -109,6 +109,14 @@ class MealEntity extends Equatable {
   /// row then behaves exactly as it did before portions existed.
   final List<MealPortionEntity> portions;
 
+  /// Every name this food answers to in a search, its own included:
+  /// "huevo", "huevo estrellado" and "blanquillo" for "Huevo frito".
+  ///
+  /// Only the bundled Mexican catalogue fills it, and the scorers read a
+  /// meal that has it with the Spanish rules in `spanish_food_text.dart`.
+  /// Never persisted, like [portions].
+  final List<String> searchNames;
+
   /// True when [portions] is empty because the lookup that fills it could
   /// not be made — not because the backend has none for this food.
   ///
@@ -236,6 +244,7 @@ class MealEntity extends Equatable {
     this.machineTranslatedName = false,
     this.servingSizeIsLocalized = false,
     this.portions = const [],
+    this.searchNames = const [],
     this.portionsUnavailable = false,
     this.localImagePath,
     this.detailed = false,
@@ -267,6 +276,7 @@ class MealEntity extends Equatable {
     machineTranslatedName: machineTranslatedName,
     servingSizeIsLocalized: true,
     portions: portions,
+    searchNames: searchNames,
     portionsUnavailable: portionsUnavailable,
     localImagePath: localImagePath,
     detailed: detailed,
@@ -295,6 +305,7 @@ class MealEntity extends Equatable {
     machineTranslatedName: machineTranslatedName,
     servingSizeIsLocalized: servingSizeIsLocalized,
     portions: found,
+    searchNames: searchNames,
     portionsUnavailable: portionsUnavailable,
     localImagePath: localImagePath,
     detailed: detailed,
@@ -323,6 +334,7 @@ class MealEntity extends Equatable {
     machineTranslatedName: machineTranslatedName,
     servingSizeIsLocalized: servingSizeIsLocalized,
     portions: portions,
+    searchNames: searchNames,
     portionsUnavailable: true,
     localImagePath: localImagePath,
     detailed: detailed,
@@ -347,6 +359,7 @@ class MealEntity extends Equatable {
     machineTranslatedName: machineTranslatedName,
     servingSizeIsLocalized: servingSizeIsLocalized,
     portions: portions,
+    searchNames: searchNames,
     portionsUnavailable: portionsUnavailable,
     localImagePath: localImagePath,
     detailed: detailed,

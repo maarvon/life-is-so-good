@@ -1356,7 +1356,7 @@
   "scannerLockOrientationTooltip": "Bloquear en vertical",
   "scannerUnlockOrientationTooltip": "Permitir rotación",
   "bulkAddTitle": "Agregar varios elementos",
-  "bulkAddInputHint": "2 huevos, 100 g de tostada, café solo",
+  "bulkAddInputHint": "2 huevos con jamón, frijoles, 3 tortillas y un café",
   "bulkAddParseLabel": "Buscar alimentos",
   "bulkAddSubmitLabel": "Registrar {count} elementos",
   "@bulkAddSubmitLabel": {

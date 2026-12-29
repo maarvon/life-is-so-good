@@ -1,7 +1,9 @@
 import 'package:logging/logging.dart';
 import 'package:opennutritracker/core/utils/ai_credential_storage.dart';
+import 'package:opennutritracker/features/add_meal/data/data_sources/bundled_food_data_source.dart';
 import 'package:opennutritracker/features/add_meal/domain/meal_text_interpreter.dart';
 import 'package:opennutritracker/features/add_meal/util/meal_text_parser.dart';
+import 'package:opennutritracker/features/add_meal/util/spanish_meal_text.dart';
 
 /// A model failure the user can act on, and which will not fix itself.
 ///
@@ -93,10 +95,26 @@ class ReadMealTextUseCase {
   /// the lifetime of a singleton.
   final MealTextInterpreter Function(AiSelection selection) _interpreterFactory;
 
-  ReadMealTextUseCase(this._credentials, this._interpreterFactory);
+  /// Tells the Spanish reader which phrases are one dish. Null leaves every
+  /// language to the plain parser.
+  final BundledFoodDataSource? _bundledFoods;
+
+  ReadMealTextUseCase(
+    this._credentials,
+    this._interpreterFactory, {
+    BundledFoodDataSource? bundledFoods,
+  }) : _bundledFoods = bundledFoods;
+
+  Future<MealTextParseResult> _parse(String input, String? localeCode) async {
+    final foods = _bundledFoods;
+    if (foods == null || !(localeCode?.startsWith('es') ?? false)) {
+      return parseMealText(input);
+    }
+    return parseSpanishMealText(input, isKnownDish: await foods.knownDishes());
+  }
 
   Future<MealTextReading> read(String input, {String? localeCode}) async {
-    final parsed = parseMealText(input);
+    final parsed = await _parse(input, localeCode);
 
     final selection = await _credentials.readSelection();
     if (selection == null) {

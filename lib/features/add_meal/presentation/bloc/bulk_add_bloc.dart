@@ -53,6 +53,11 @@ enum BulkAddQuantityError {
 /// Holds the user's edits separately from what the resolver produced, so
 /// re-parsing or picking a different candidate never silently discards a
 /// quantity the user typed.
+/// What the bundled Mexican catalogue calls one whole unit of a food, and a
+/// cup of it.
+const _piece = 'pieza';
+const _cup = 'taza';
+
 class BulkAddRow extends Equatable {
   final ResolvedMealItem resolved;
 
@@ -190,6 +195,18 @@ class BulkAddRow extends Equatable {
     return typed ?? resolved.parsed.quantity!;
   }
 
+  /// True for "4 ejotes" where the food is only known by the cup: four cups
+  /// is not what was meant, so the row asks instead.
+  bool get _piecesUnknown {
+    final portions = meal?.portions ?? const [];
+    return resolved.parsed.countsPieces &&
+        (resolved.parsed.quantity ?? 0) > 1 &&
+        (meal?.isSolid ?? false) &&
+        portions.isNotEmpty &&
+        matchPortionToKey(_piece, portions) == null &&
+        matchPortionToKey(_cup, [portions.first]) != null;
+  }
+
   /// True when the model named a portion, this food has portions to choose
   /// from, and neither that word nor the query words is one of them.
   ///
@@ -218,6 +235,7 @@ class BulkAddRow extends Equatable {
   bool get portionKeyMissed {
     final key = resolved.parsed.portion;
     final food = meal;
+    if (_piecesUnknown) return true;
     if (key == null || food == null || fromPhoto) return false;
     if (resolved.parsed.quantity == null) return false;
     if (food.portionsUnavailable || food.portions.isEmpty) return false;
@@ -635,6 +653,9 @@ class BulkAddBloc extends Bloc<BulkAddEvent, BulkAddState> {
       // English label; the user's words go against the localized one.
       final named =
           matchPortionToKey(parsed.portion, meal.portions) ??
+          (parsed.countsPieces
+              ? matchPortionToKey(_piece, meal.portions)
+              : null) ??
           matchPortionToQuery(parsed.query, meal.portions);
       if (named != null) return portionUnit(named);
     }

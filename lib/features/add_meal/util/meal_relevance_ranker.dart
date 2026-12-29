@@ -1,5 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
+import 'package:opennutritracker/features/add_meal/util/spanish_food_text.dart';
 
 /// Scores [meal] against [query] on a 0.0-1.0 scale that is comparable
 /// across sources (OFF, Supabase backend, FDC, custom meals, ...). Existing
@@ -30,11 +31,14 @@ double scoreMealRelevance(MealEntity meal, String query) {
   final normalizedQuery = _normalize(query);
   if (normalizedQuery.isEmpty) return 0.0;
 
-  final nameScore = _textScore(
-    meal.scoringName,
-    normalizedQuery,
-    qualifiers: meal.scoringQualifiers,
-  );
+  // The bundled catalogue answers to several names per food, in Spanish.
+  final nameScore = meal.searchNames.isNotEmpty
+      ? scoreSpanishNames(meal.searchNames, query)
+      : _textScore(
+          meal.scoringName,
+          normalizedQuery,
+          qualifiers: meal.scoringQualifiers,
+        );
   final brandScore = _textScore(meal.brands, normalizedQuery);
   // Brand-only matches (e.g. searching "nestle") still surface the product,
   // but count for less than the same match on the name itself.

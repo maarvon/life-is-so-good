@@ -25,6 +25,7 @@ library;
 import 'package:collection/collection.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
 import 'package:opennutritracker/features/add_meal/util/soft_text_score.dart';
+import 'package:opennutritracker/features/add_meal/util/spanish_food_text.dart';
 
 /// Quality tie-breakers, matching the shared ranker so that near-equal text
 /// matches resolve the same way in both places.
@@ -123,15 +124,18 @@ double scoreMealForResolution(MealEntity meal, String query) {
   final queryTokens = tokenize(query);
   if (queryTokens.isEmpty) return 0.0;
 
-  final nameScore = scoreText(
-    meal.scoringName,
-    queryTokens,
-    qualifiers: meal.scoringQualifiers,
-  );
+  // The bundled catalogue answers to several names per food, in Spanish.
+  final nameScore = meal.searchNames.isNotEmpty
+      ? scoreSpanishNames(meal.searchNames, query)
+      : scoreText(
+          meal.scoringName,
+          queryTokens,
+          qualifiers: meal.scoringQualifiers,
+        );
   final brandScore = scoreText(meal.brands, queryTokens);
   var score = nameScore >= brandScore ? nameScore : brandScore * 0.6;
 
-  if (meal.detailed) score += detailedBonus;
+  if (meal.detailed && meal.searchNames.isEmpty) score += detailedBonus;
   if (meal.machineTranslatedName) score -= _machineTranslatedPenalty;
 
   // Backend records only. `MealEntity.portions` is filled from the
@@ -325,6 +329,12 @@ List<MealEntity> _sorted(List<MealEntity> meals, String query, bool counted) {
   mergeSort(decorated, compare: (a, b) {
     final byScore = b.score.compareTo(a.score);
     if (byScore != 0) return byScore;
+    // An everyday food with household portions before a packaged product of
+    // the same name.
+    final byCatalogue = (b.meal.searchNames.isEmpty ? 0 : 1).compareTo(
+      a.meal.searchNames.isEmpty ? 0 : 1,
+    );
+    if (byCatalogue != 0) return byCatalogue;
     // The name, not the title that was scored. Siblings that reach this key
     // share a title — every "Milk" is "Milk" — so its length says nothing;
     // the description is where they differ, and the shorter one is the

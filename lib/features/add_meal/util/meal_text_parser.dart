@@ -34,11 +34,17 @@ class ParsedMealItem {
   /// number. #864.
   final String? portion;
 
+  /// True when [quantity] counts whole pieces of the food — "5 fresas", as
+  /// against "5 cups" — so a food whose usual portion is a cup is not logged
+  /// as five of them. Only the Spanish reader can tell and sets it.
+  final bool countsPieces;
+
   const ParsedMealItem({
     required this.query,
     this.quantity,
     this.unit,
     this.portion,
+    this.countsPieces = false,
   });
 
   @override

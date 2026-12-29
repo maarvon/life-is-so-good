@@ -6,6 +6,7 @@ import 'package:opennutritracker/core/data/dbo/meal_dbo.dart';
 import 'package:opennutritracker/core/domain/entity/recipe_entity.dart';
 import 'package:opennutritracker/core/domain/usecase/get_config_usecase.dart';
 import 'package:opennutritracker/core/domain/usecase/get_intake_usecase.dart';
+import 'package:opennutritracker/features/add_meal/data/data_sources/bundled_food_data_source.dart';
 import 'package:opennutritracker/features/add_meal/data/repository/products_repository.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
 import 'package:opennutritracker/features/meal_detail/util/hydrate_off_meal.dart';
@@ -42,14 +43,24 @@ class SearchProductsUseCase {
   final RecipeDataSource _recipeDataSource;
   final GetConfigUsecase _getConfigUsecase;
 
+  /// Foods that ship with the app; null where a caller has none.
+  final BundledFoodDataSource? _bundledFoods;
+
+  /// False in a build with no reference-food backend behind it. The backend
+  /// is then left alone, rather than reported as failing on every search.
+  final bool _backendConnected;
+
   SearchProductsUseCase(
     this._productsRepository,
     this._getIntakeUsecase,
     this._customMealDataSource,
     this._cachedOffMealDataSource,
     this._recipeDataSource,
-    this._getConfigUsecase,
-  );
+    this._getConfigUsecase, {
+    BundledFoodDataSource? bundledFoods,
+    bool backendConnected = true,
+  }) : _bundledFoods = bundledFoods,
+       _backendConnected = backendConnected;
 
   /// [skipRemote] limits the search to local matches (custom meals, recipes,
   /// recent intake, cached results) and does not touch the network — used for
@@ -93,9 +104,12 @@ class SearchProductsUseCase {
     bool skipRemote = false,
     bool forResolution = false,
   }) async {
-    if (skipRemote) {
-      return _buildResult(searchString, const [],
-          remoteSkipped: true, cacheSource: MealSourceEntity.fdc);
+    // On the device already, so searched on every path, and never cached.
+    final bundled =
+        await _bundledFoods?.search(searchString) ?? const <MealEntity>[];
+    if (skipRemote || !_backendConnected) {
+      return _buildResult(searchString, bundled,
+          remoteSkipped: skipRemote, cacheSource: MealSourceEntity.fdc);
     }
     final remote = await _safeRemoteCall(
       'FDC',
@@ -105,7 +119,7 @@ class SearchProductsUseCase {
       ),
     );
     await _cacheRemoteResults(remote.meals);
-    return _buildResult(searchString, remote.meals,
+    return _buildResult(searchString, [...bundled, ...remote.meals],
         remoteFailed: remote.failed, cacheSource: MealSourceEntity.fdc);
   }
 

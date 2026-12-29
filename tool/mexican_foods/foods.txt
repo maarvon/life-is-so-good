@@ -1,0 +1,378 @@
+# record | name | other names; ... | portion=USDA portion; ... | liquid
+# README.md explains the format.
+
+## Huevo
+31105005 | Huevo frito | huevo estrellado; huevo; huevo entero; blanquillo; huevo estrellado con aceite | pieza=1 egg
+31106010 | Huevo cocido | huevo duro; huevo hervido; huevo tibio; huevo sin grasa; huevo sin aceite | pieza=1 egg
+32130010 | Huevo revuelto | huevos revueltos con aceite; omelette; omelet; tortilla de huevo; huevos al gusto | pieza=1 egg; taza=1 cup
+32130080 | Omelette de restaurante | omelet de restaurante | pieza=1 egg; taza=1 cup
+31108100 | Clara de huevo | claras; claras de huevo | pieza=1 egg white; taza=1 cup
+32130210 | Huevo con jamón, chorizo o machaca | huevo con jamón; huevo con chorizo; huevo con salchicha; huevo con tocino; huevo con machaca; machaca con huevo; huevos revueltos con jamón; huevos revueltos con chorizo; huevos revueltos con salchicha; huevos revueltos con tocino; omelette de jamón; huevo con carne; jamón con huevo; chorizo con huevo | pieza=1 egg; taza=1 cup
+32130110 | Huevo con queso | omelette de queso; huevos revueltos con queso; omelet con queso | pieza=1 egg; taza=1 cup
+~Egg omelet or scrambled egg, with cheese and meat, made with oil | Huevo con jamón y queso | omelette de jamón y queso; omelette con jamón y queso; huevos revueltos con jamón y queso | pieza=1 egg; taza=1 cup
+~Egg omelet or scrambled egg, with tomatoes, fat added | Huevo a la mexicana | huevos a la mexicana; huevos revueltos a la mexicana; huevo con jitomate; huevos con salsa; huevo en salsa; huevos ahogados | pieza=1 egg; taza=1 cup
+~Egg omelet or scrambled egg, with dark-green vegetables, fat added | Huevo con espinacas | omelette de espinacas; huevos con acelgas | pieza=1 egg; taza=1 cup
+32130490 | Huevo con verduras | huevo con nopales; huevo con ejotes; huevo con calabacitas; huevo con champiñones; omelette de champiñones; omelette de verduras; huevos con rajas; nopales con huevo; ejotes con huevo | pieza=1 egg; taza=1 cup
+~Egg omelet or scrambled egg, with potatoes and/or onions, fat added | Huevo con papa | huevos con papas; papas con huevo; tortilla española; huevo con cebolla | pieza=1 egg; taza=1 cup
+32105180 | Huevos rancheros | huevo ranchero | pieza=1 egg; taza=1 cup
+mix 31105005:110 + 52215100:56 + 74402200:60 + 74402350:60 | Huevos divorciados |  | orden de 2 huevos=286
+
+## Platillos de desayuno y antojitos
+58100360 | Chilaquiles | chilaquiles verdes; chilaquiles rojos; chilaquiles en salsa verde; chilaquiles en salsa roja; chilaquiles con crema y queso; chilaquiles con queso; chilaquiles con crema | plato (1½ tazas)=1 cup*1.5; taza=1 cup
+mix 58100360:255 + 24103020:60 | Chilaquiles con pollo | chilaquiles verdes con pollo; chilaquiles rojos con pollo | plato=315
+mix 58100360:255 + 31105005:55 | Chilaquiles con huevo | chilaquiles verdes con huevo; chilaquiles rojos con huevo; chilaquiles con huevo estrellado | plato=310
+mix 51158100:58.5 + 41205010:65 + 14131500:28 | Molletes | mollete; molletes con queso; molletes de frijol con queso; molletes con frijoles y queso; molletes con pico de gallo | mollete (medio bolillo)=151.5
+58103100 | Tamal | tamales; tamal de rajas; tamal verde; tamal rojo; tamal oaxaqueño; tamal de mole; tamal de hoja | pieza=1 item, any size
+58103130 | Tamal de pollo | tamal verde de pollo; tamal de mole con pollo; tamal de pollo en salsa verde | pieza=1 item, any size
+58103125 | Tamal de puerco | tamal de cerdo; tamal rojo de puerco; tamal de carne | pieza=1 item, any size
+58103250 | Tamal sin carne | tamal de frijol; tamal de elote; tamal de verduras | pieza=1 item, any size
+sr36056 | Tamal de queso | tamal de rajas con queso; tamal de queso con rajas | pieza=tamale
+53430700 | Tamal de dulce | tamal dulce; tamal de fresa; tamal de piña; tamal rosa | pieza chica=1 tamale; pieza grande (4 chicas)=1 tamale*4
+mix 51158100:117 + 58103100:140 | Torta de tamal | guajolota; guajolotas; torta con tamal | pieza=257
+58104710 | Quesadilla | quesadilla de queso; quesadilla de harina; quesadilla de maíz; quesadilla con queso; quesadillas de queso oaxaca | pieza=1 half circle; pieza grande=1 full circle
+58104740 | Quesadilla de pollo | quesadilla con pollo | pieza=1 half circle; pieza grande=1 full circle
+58104730 | Quesadilla con carne | quesadilla de carne; quesadilla de chorizo; quesadilla de chicharrón; quesadilla de tinga; quesadilla de res; sincronizada; sincronizadas; quesadilla de jamón; quesadilla con jamón | pieza=1 half circle; pieza grande=1 full circle
+58104750 | Quesadilla con verduras | quesadilla de flor de calabaza; quesadilla de champiñones; quesadilla de huitlacoche; quesadilla de rajas; quesadilla de hongos | pieza=1 half circle; pieza grande=1 full circle
+58104780 | Quesadilla con huevo | quesadilla de huevo | pieza=1 half circle; pieza grande=1 full circle
+mix 52208760:47 + 41205010:30 + 14133000:10 + 12310100:10 + 75113000:8 + 74402200:16 | Sope | sopes; sope de frijol; sope sencillo; sopes con frijoles | pieza=121
+52208760 | Base de sope o gordita | gordita sola; sope sin nada | pieza=1 shell
+58104255 | Gordita de queso |  | pieza=1 item, any size
+58104260 | Gordita de frijoles | gordita de frijol; gordita con frijoles | pieza=1 item, any size
+58104290 | Gordita | gordita de chicharrón; gordita de carne; gordita de guisado; gordita de carne deshebrada | pieza=1 item, any size
+58102800 | Enchiladas | enchilada; enchiladas rojas; enchiladas verdes; enchiladas suizas; enchiladas de mole; enmoladas; entomatadas | pieza=1 enchilada, any size; taza=1 cup
+58102830 | Enchiladas de pollo | enchiladas verdes de pollo; enchiladas rojas con pollo; enchiladas con pollo; enchiladas suizas de pollo; enchiladas verdes con pollo | pieza=1 enchilada, any size; taza=1 cup
+58102840 | Enchiladas de queso | enchilada sin carne; enchiladas con queso; entomatadas de queso | pieza=1 enchilada, any size; taza=1 cup
+58102810 | Enchiladas de res | enchiladas de carne | pieza=1 enchilada, any size; taza=1 cup
+mix 52215100:84 + 41205010:130 + 14133000:20 + 12310100:15 | Enfrijoladas | enfrijolada; enfrijoladas con queso; enfrijoladas con crema y queso | orden de 3=249; pieza=83
+58102220 | Taco de carne | taco; tacos; taco al pastor; taco de pastor; taco de bistec; taco de carnitas; taco de barbacoa; taco de suadero; taco de carne asada; taco de res; taco de birria; taco de guisado; taco de chicharrón | taco=1 small/regular; taco chico=1 miniature; taco grande=1 large
+58102050 | Taco de pollo | taco de pollo con queso; taco de tinga | taco=1 small/regular; taco chico=1 miniature
+58102210 | Taco de pescado | taco de camarón; taco baja | taco=1 small/regular; taco chico=1 miniature
+58102240 | Taco de frijoles | taco de frijol; taco de papa | taco=1 small/regular; taco chico=1 miniature
+58102250 | Taco de queso |  | taco=1 small/regular; taco grande=1 large
+58104825 | Taco dorado de carne | flauta de carne; flauta de res; flauta; flautas; taquitos dorados; taco dorado | pieza=1 small/regular taquito; pieza grande=1 large taquito
+58104835 | Taco dorado de pollo | flauta de pollo; flautas de pollo; taquitos de pollo; tacos dorados de pollo | pieza=1 small/regular taquito; pieza grande=1 large taquito
+58102300 | Burrito | burro; burritos; burrito de carne; burro de guisado; burrito de machaca | pieza=1 small/regular; pieza grande=1 large; pieza chica=1 miniature
+58102530 | Burrito de pollo | burrito de pollo con frijoles | pieza=1 small/regular; pieza grande=1 large
+58102610 | Burrito de frijoles con queso | burrito de frijoles; burrito de frijol; burrito de frijoles y queso | pieza=1 small/regular; pieza grande=1 large
+34003100 | Burrito de huevo | burrito con huevo; burrito de desayuno | pieza=1 item, any size
+34003120 | Burrito de huevo con chorizo | burrito de chorizo; burrito de huevo con salchicha | pieza=1 item, any size
+34003140 | Burrito de huevo con jamón |  | pieza=1 item, any size
+58104500 | Chimichanga | chivichanga | pieza=1 item, any size
+58101930 | Tostada de carne | tostada; ensalada de taco con carne | taza=1 cup
+58101935 | Tostada de pollo | tostada de tinga; tostadas de pollo | taza=1 cup
+mix 51158100:117 + 25230210:56 + 14131500:21 + 63105010:30 + 83107000:14 | Torta de jamón | torta de jamón con queso; torta; torta de jamón y queso | pieza=238
+mix 51158100:117 + 31105005:110 + 41205010:30 | Torta de huevo | torta de huevo con frijoles; torta de huevo con jamón | pieza=257
+28315150 | Pozole | pozole rojo; pozole verde; pozole blanco; pozole de puerco; pozole de pollo | plato (2 tazas)=1 cup*2; taza=1 cup
+27146160 | Mole con pollo | pollo con mole; mole; mole poblano; pollo en mole; mole verde con pollo | taza=1 cup
+28522000 | Salsa de mole | mole en pasta preparado; mole solo | cucharada=1 tablespoon
+22002050 | Carnitas | carnitas de puerco; carnitas de cerdo | taza=1 cup
+27116350 | Picadillo | carne molida guisada; picadillo de res | taza=1 cup
+27211550 | Picadillo con papas | carne molida con papas; picadillo con papa | taza=1 cup
+27141050 | Pollo guisado en salsa de jitomate | tinga; tinga de pollo; pollo en salsa; pollo en salsa roja; pollo en salsa verde; pollo entomatado; pollo guisado | taza=1 cup; muslo con salsa=1 chicken thigh with sauce; pierna con salsa=1 chicken drumstick with sauce
+27151030 | Ceviche | ceviche de pescado; ceviche de camarón | taza=1 cup
+
+## Tortillas, pan y cereales
+52215100 | Tortilla de maíz | tortilla; tortillas; tortilla de nixtamal; tortillas hechas a mano | pieza=1 medium; pieza chica=1 small; pieza grande=1 large
+52215200 | Tortilla de harina | tortillas de harina de trigo | pieza=1 medium; pieza chica=1 small; pieza grande=1 large
+52215260 | Tortilla de harina integral | tortilla integral | pieza=1 medium; pieza grande=1 large
+52215300 | Tostada de maíz | tostada sola; tostadas fritas; tostadas de maíz; tostadas solas | pieza=1 medium; pieza chica=1 small
+54401075 | Totopos | totopo; tortilla chips; nachos solos | taza=1 cup; pieza=1 chip
+51158100 | Bolillo | telera; pan bolillo; birote; pan francés; pan blanco; bolillo con migajón | pieza=1 medium/regular/sandwich size roll; pieza chica=1 miniature/small roll; pieza grande=1 large roll
+51101000 | Pan de caja blanco | pan; pan de caja; pan bimbo; pan de molde; pan blanco de caja | rebanada=1 medium or regular slice; rebanada delgada=1 small or thin/very thin slice; rebanada gruesa=1 large or thick slice
+51101010 | Pan tostado | pan tostado blanco; tostada de pan; pan de caja tostado | rebanada=1 medium or regular slice; rebanada gruesa=1 large or thick slice
+51300110 | Pan integral | pan de caja integral; pan integral de caja | rebanada=1 medium or regular slice; rebanada gruesa=1 large or thick slice
+51300120 | Pan integral tostado | pan tostado integral | rebanada=1 medium or regular slice; rebanada gruesa=1 large or thick slice
+51107010 | Baguette | pan baguette | rebanada=1 medium or regular slice; pieza chica=1 mini baguette
+51154100 | Pan para hamburguesa | bollo para hamburguesa; media noche | pieza=1 hamburger bun
+51161270 | Concha | conchas; pan dulce; pan dulce con azúcar; concha de vainilla; concha de chocolate; pan de dulce | pieza=1 medium; pieza chica=1 small; pieza grande=1 large; pieza mini=1 miniature
+51161250 | Pan dulce sin cubierta | cuerno de azúcar; pan de muerto; rosca de reyes; cocol; bisquet; rebanada de pan dulce | pieza=1 medium; pieza chica=1 small; pieza grande=1 large
+51161000 | Pan dulce con fruta | pan dulce relleno de fruta; pan danés con fruta | pieza=1 medium; pieza chica=1 small; pieza grande=1 large
+sr18958 | Polvorón | polvorones; pan dulce tipo galleta; hojarasca | pieza=piece (1 serving)
+51166000 | Cuernito | croissant; cuerno; cuernito de mantequilla | pieza=1 medium croissant; pieza chica=1 small croissant; pieza grande=1 large croissant
+51166200 | Chocolatín | croissant de chocolate; cuernito de chocolate | pieza=1 croissant
+51160100 | Rol de canela | rollo de canela; rol de canela sin glaseado | pieza=1 medium; pieza chica=1 small; pieza grande=1 large
+51160110 | Rol de canela glaseado | rollo de canela con glaseado; cinnamon roll | pieza=1 medium; pieza chica=1 small
+53520200 | Churros | churro; churros con azúcar | pieza=1 regular; pieza chica=1 miniature
+53520000 | Dona | donas; dona glaseada; dona de azúcar | pieza=1 doughnut; pieza mini=1 miniature
+53520140 | Dona de chocolate | dona con chocolate; dona cubierta de chocolate | pieza=1 doughnut; pieza mini=1 miniature
+53453150 | Empanada de fruta | empanada; empanada de piña; empanada de manzana; empanada dulce; empanada de cajeta | pieza=1 item, any size
+53415110 | Buñuelo | buñuelos; fritura de harina | pieza=1 fritter
+52302010 | Panquecito de fruta | muffin; muffin de moras; panqué individual; mantecada; mantecadas; panquecito | pieza=1 medium; pieza chica=1 small; pieza mini=1 miniature
+52302600 | Panquecito de chocolate | muffin de chocolate | pieza=1 medium; pieza chica=1 small; pieza mini=1 miniature
+53102700 | Panqué de plátano | pan de plátano; pastel de plátano | panquecito=1 cupcake, any size; rebanada=1 piece/slice, any size
+53100100 | Pastel | rebanada de pastel; pastel de cumpleaños | rebanada=1 piece/slice, any size; panquecito=1 cupcake, any size
+53105270 | Pastel de chocolate |  | panquecito=1 regular cupcake; taza=1 cup
+51180010 | Bagel |  | pieza=1 regular; pieza chica=1 small
+55101000 | Hot cakes | hotcakes; hot cake; panqueques; pancakes | pieza=1 medium pancake; pieza chica=1 small pancake; pieza grande=1 large pancake
+55201000 | Waffles | waffle; wafle; wafles | pieza=1 medium waffle; pieza chica=1 small waffle; pieza grande=1 large waffle
+55300010 | Pan francés dulce | pan francés con huevo; french toast; torrija; pan francés de desayuno | rebanada=1 slice, any size
+53430200 | Crepa de fruta | crepa; crepas; crepa con fruta | pieza=1 crepe with filling, any size
+53430100 | Crepa de chocolate | crepa de nutella; crepa con chocolate | pieza=1 crepe with filling, any size
+56203056 | Avena con agua | avena; avena cocida; avena cocida con agua; avena en agua | taza=1 cup, cooked
+56203066 | Avena con leche | avena cocida con leche; avena en leche | taza=1 cup, cooked
+57602100 | Avena en hojuelas | avena cruda; hojuelas de avena; avena seca | taza=1 cup
+57134000 | Hojuelas de maíz | corn flakes; cereal corn flakes; cereal de maíz; cereal | taza=1 cup
+57348000 | Hojuelas de maíz azucaradas | zucaritas; cereal azucarado; cereal zucaritas | taza=1 cup
+57420130 | Cereal de chocolate | choco krispis; chocokrispis; cereal chocolatado; choco milk cereal | taza=1 cup
+57401100 | Cereal de aritos | cheerios; aritos de avena | taza=1 cup
+57227000 | Granola | granola con miel | taza=1 cup
+53712100 | Barra de granola | barrita de granola; barra de cereal; barrita de cereal; barrita de avena | pieza=1 bar
+sr20002 | Amaranto cocido | amaranto | taza=cup
+56205008 | Arroz blanco | arroz; arroz cocido; arroz blanco cocido; arroz al vapor | taza=1 cup, cooked
+sr36417 | Arroz rojo | arroz a la mexicana; arroz con jitomate; sopa de arroz; arroz mexicano | taza=cup
+56205018 | Arroz integral | arroz integral cocido | taza=1 cup, cooked
+56130000 | Pasta cocida | pasta; espagueti; macarrones; tallarines; coditos | taza=1 cup, cooked
+58145110 | Macarrones con queso | pasta con queso; mac and cheese; espagueti con crema y queso | taza=1 cup
+56201600 | Masa de maíz cocida | masa de maíz | taza=1 cup, cooked
+sr20030 | Maíz pozolero | maíz cacahuazintle; maíz blanco cocido | taza=cup
+75216111 | Elote | elote cocido; elote hervido; elote solo; mazorca | pieza=1 regular ear; taza=1 cup
+75216135 | Elote con mantequilla | granos de elote con mantequilla; esquites; esquite | pieza=1 regular ear; taza=1 cup
+
+## Frijoles y leguminosas
+41205010 | Frijoles refritos | frijol refrito; frijoles chinitos; frijoles machacados | taza=1 cup; cucharada (1/16 de taza)=1 cup*0.0625
+41101020 | Frijoles de la olla | frijoles; frijol; frijoles cocidos; frijoles caldosos; frijoles enteros; frijoles de olla | taza=1 cup
+41102020 | Frijoles negros | frijol negro; frijoles negros de la olla | taza=1 cup
+41104020 | Frijoles pintos | frijol pinto; frijoles bayos; frijol bayo; frijoles peruanos | taza=1 cup
+41205030 | Frijoles refritos con carne | frijoles puercos; frijoles charros; frijoles con chorizo; frijoles maneados | taza=1 cup
+41305000 | Lentejas | lenteja; lentejas cocidas | taza=1 cup
+41302020 | Garbanzos | garbanzo; garbanzos cocidos | taza=1 cup
+sr11089 | Habas cocidas | habas; haba; habas verdes | 
+
+## Carnes, pollo y pescado
+25230210 | Jamón | jamón de pierna; jamón de cerdo; jamón de puerco; rebanada de jamón | rebanada=1 slice, NFS
+25230780 | Pechuga de pavo | jamón de pavo; pechuga de pavo rebanada; pavo | rebanada=1 slice, NFS
+25210110 | Salchicha | salchichas; salchicha para hot dog; salchicha de res | pieza=1 regular; pieza chica=1 cocktail/miniature
+25210410 | Salchicha de pavo |  | pieza=1 regular
+25220710 | Chorizo | longaniza; chorizo frito; chorizo de cerdo | pieza=1 piece; rebanada=1 slice
+22600200 | Tocino | tocino frito; tocino de cerdo; rebanadas de tocino | rebanada=1 medium slice
+22709010 | Chicharrón | chicharrón de cerdo; chicharrón de puerco | taza=1 cup
+25220410 | Mortadela |  | rebanada=1 slice, NFS
+25221500 | Salami |  | rebanada=1 slice, NFS
+21602100 | Carne seca | machaca; cecina seca | taza=1 cup
+21101000 | Bistec de res | bistec; bistec asado; carne asada; arrachera; carne de res asada; cecina; bistec de res asado | pieza=1 regular; pieza delgada=1 thin; taza=1 cup
+21500100 | Carne molida de res | carne molida; carne molida cocida | taza=1 cup
+22101000 | Chuleta de cerdo | chuleta; chuleta de puerco; chuleta ahumada | pieza=1 regular; pieza gruesa=1 thick
+22000100 | Carne de cerdo | carne de puerco; puerco; cerdo; lomo de cerdo; cochinita; cochinita pibil | taza=1 cup; rebanada=1 slice, any size
+24103020 | Pollo cocido | pollo; pollo deshebrado; pollo hervido; pollo desmenuzado | taza=1 cup, cooked, diced; pieza=1 piece
+24123301 | Pechuga de pollo asada | pechuga de pollo; pechuga asada; pollo asado; pechuga a la plancha; pollo a la plancha; pechuga | pieza=1 medium breast; pieza chica=1 small breast; taza=1 cup, cooked, diced
+24102060 | Pollo rostizado | pollo rostizado con piel; pollo al carbón | pieza=1 piece; taza=1 cup, cooked, diced
+24107070 | Pollo empanizado | pollo frito; milanesa de pollo; pechuga empanizada; pollo kentucky | pieza=1 piece; rebanada=1 slice
+24198729 | Nuggets de pollo | nuggets; nugget | pieza=1 nugget; taza=1 cup
+25110450 | Hígado de pollo | higaditos de pollo; higaditos | pieza=1 liver; taza=1 cup
+25110140 | Hígado de res | hígado encebollado; hígado | rebanada=1 slice, any size
+25170110 | Panza de res | pancita cocida; tripa; tripas | taza=1 cup
+26155110 | Atún en lata | atún; atún de lata; atún en agua | lata=1 standard can; taza=1 cup
+26139180 | Sardinas en lata | sardinas; sardina | lata=1 standard can; pieza=1 sardine
+26100120 | Pescado asado | pescado; filete de pescado; pescado a la plancha; mojarra asada | filete=1 small/regular fillet; filete grande=1 large fillet
+26100140 | Pescado frito | mojarra frita; pescado empanizado; mojarra | filete=1 small/regular fillet; pieza entera=1 whole fish, any size
+26158000 | Tilapia | filete de tilapia | filete=1 small/regular fillet
+26137110 | Salmón | filete de salmón | filete=1 small/regular fillet
+26319130 | Camarones cocidos | camarones; camarón | pieza=1 small/medium shrimp; taza=1 cup
+26319140 | Camarones fritos | camarones empanizados; camarones al ajillo | pieza=1 small/medium shrimp; taza=1 cup
+
+## Lácteos
+11111000 | Leche entera | leche; leche de vaca; vaso de leche | vaso=1 cup; taza=1 cup | liquid
+11112110 | Leche semidescremada | leche light; leche baja en grasa | vaso=1 cup; taza=1 cup | liquid
+11113000 | Leche descremada | leche sin grasa | vaso=1 cup; taza=1 cup | liquid
+11114350 | Leche deslactosada | leche deslactosada entera; leche sin lactosa | vaso=1 cup; taza=1 cup | liquid
+11114330 | Leche deslactosada light | leche deslactosada semidescremada | vaso=1 cup; taza=1 cup | liquid
+11511100 | Leche con chocolate | chocomilk; choco milk; leche de chocolate; leche chocolatada; chocolate frío | vaso=1 cup; taza=1 cup | liquid
+11350040 | Leche de almendra | leche de almendras; bebida de almendra | vaso=1 cup; taza=1 cup | liquid
+11320000 | Leche de soya | leche de soja; bebida de soya | vaso=1 cup; taza=1 cup | liquid
+11220000 | Leche condensada | lechera | cucharada (½ fl oz)=1 fl oz*0.5; taza=1 cup
+11211050 | Leche evaporada | leche clavel | taza=1 cup | liquid
+11411100 | Yogur natural | yogurt natural; yogur; yogurt; yogurt sin azúcar; yogur natural entero | envase=1 container, NFS; taza=1 cup
+11431000 | Yogur con fruta | yogurt de fresa; yogurt con fruta; yogur de fresa; yogurt de durazno; danonino | envase=1 container, NFS; taza=1 cup
+11434100 | Yogur de sabor | yogurt de vainilla; yogurt para beber; yogurt bebible; yogur bebible | envase=1 container, NFS; taza=1 cup
+11411400 | Yogur griego natural | yogurt griego; yogur griego; yogurt griego natural; yogurt griego sin azúcar | envase=1 container, NFS; taza=1 cup
+11434000 | Yogur griego con fruta | yogurt griego con fruta; yogurt griego de fresa | envase=1 container, NFS; taza=1 cup
+14133000 | Queso fresco | queso; queso ranchero; queso blanco; queso de rancho | rebanada=1 slice; taza=1 cup
+14131500 | Queso asadero | queso chihuahua; queso menonita | rebanada=1 slice; taza rallado=1 cup, shredded
+14131000 | Queso añejo |  | taza=1 cup, crumbled
+14134000 | Queso cotija | queso rallado cotija | cucharada=1 tablespoon; taza=1 cup
+14106200 | Queso tipo Monterey |  queso monterey jack | rebanada=1 slice
+14107010 | Queso mozzarella | mozzarella | rebanada=1 slice; taza rallado=1 cup, shredded
+14104100 | Queso cheddar | queso amarillo cheddar | rebanada=1 slice; taza rallado=1 cup, shredded
+14108010 | Queso parmesano | parmesano | cucharada=1 tablespoon
+14200100 | Queso cottage | cottage; requesón light | taza=1 cup
+14201500 | Requesón | ricotta | taza=1 cup
+14301010 | Queso crema | queso philadelphia; philadelphia | cucharada=1 tablespoon
+12310100 | Crema ácida | crema; crema mexicana; crema agria | cucharada=1 tablespoon; taza=1 cup
+12310350 | Crema ácida light | crema light; crema baja en grasa | cucharada=1 tablespoon; taza=1 cup
+81100500 | Mantequilla | mantequilla con sal | cucharada=1 tablespoon; cucharadita (1/3 de cucharada)=1 tablespoon*0.3333
+81102000 | Margarina |  | cucharada=1 tablespoon
+
+## Fruta
+63133010 | Papaya |  papaya maradol; papaya picada | taza=1 cup; rebanada=1 slice/chunk; pieza=1 fruit
+63107010 | Plátano | plátano tabasco; banana; plátano maduro; platanito | pieza=1 banana; taza=1 cup; rebanada=1 slice
+63101000 | Manzana | manzana roja; manzana verde | pieza=1 medium; pieza chica=1 small; pieza grande=1 extra large; rebanada=1 slice
+61119010 | Naranja | gajos de naranja | pieza=1 fruit; taza=1 cup
+61125010 | Mandarina | tangerina | pieza=1 fruit; taza=1 cup
+61101010 | Toronja |  | media toronja=1 half; pieza=1 fruit
+61116010 | Limón | limón verde | pieza=1 fruit
+63129010 | Mango | mango manila; mango ataulfo; mango picado | pieza=1 mango; taza=1 cup
+63109010 | Melón | melón picado; melón chino | taza=1 cup; pieza=1 medium melon; rebanada=1 medium wedge/slice
+63149010 | Sandía | sandía picada | taza=1 cup; rebanada=1 medium wedge/slice; pieza=1 medium melon
+63141010 | Piña | piña picada | taza=1 cup; rebanada=1 slice; pieza=1 fruit
+63223020 | Fresas | fresa; fresas picadas | taza=1 cup; pieza=1 fruit
+63203010 | Moras azules | arándano azul; blueberries; mora azul; arándanos | taza=1 cup
+63201010 | Zarzamoras | zarzamora; moras | taza=1 cup
+63219000 | Frambuesas | frambuesa | taza=1 cup
+63123000 | Uvas | uva | taza=1 cup; pieza=1 grape
+63125010 | Guayaba | guayabas | pieza=1 fruit; taza=1 cup
+63137010 | Pera | peras | pieza=1 fruit; taza=1 cup
+63135010 | Durazno | duraznos; melocotón | pieza=1 fruit; taza=1 cup
+63143010 | Ciruela | ciruelas | pieza=1 fruit; taza=1 cup
+63126500 | Kiwi | kiwis | pieza=1 fruit; taza=1 cup
+63119010 | Higo | higos | pieza=1 fig
+63115010 | Cerezas | cereza | taza=1 cup; pieza=1 cherry
+63145010 | Granada | granada roja | pieza=1 fruit; taza=1 cup
+63134010 | Maracuyá | granada china; fruta de la pasión | pieza=1 fruit
+sr9287 | Tuna | tunas; tuna roja; tuna verde; tuna fruta | pieza=fruit without refuse; taza=cup
+sr9314 | Mamey | mameyes | taza=cup 1" pieces
+sr9313 | Chicozapote | zapote; chico zapote | pieza=sapodilla; taza=cup, pulp
+sr9315 | Guanábana |  | taza=cup, pulp
+sr9322 | Tamarindo | pulpa de tamarindo | taza=cup, pulp
+75111800 | Jícama | jícama picada; jícama con limón; jícama con chile | taza=1 cup; rebanada=1 slice
+63311050 | Fruta picada | fruta; ensalada de fruta; coctel de fruta; cóctel de frutas; plato de fruta; fruta de temporada; fruta mixta | taza=1 cup
+42106000 | Coco | coco fresco; coco rallado | taza=1 cup
+63105010 | Aguacate | palta; aguacate hass | mitad=1 fruit*0.5; pieza=1 fruit; rebanada=1 slice; taza=1 cup
+63409010 | Guacamole |  | cucharada=1 tablespoon
+~Raisins | Pasas | pasitas; uva pasa | taza=1 cup
+71900200 | Plátano macho frito | plátanos fritos; plátano frito; tajadas de plátano | rebanada=1 slice; pieza=1 whole; taza=1 cup
+
+## Verduras y salsas
+sr11964 | Nopales cocidos | nopales; nopal; nopalitos; ensalada de nopales; nopal asado | taza=cup; pieza=pad
+74101000 | Jitomate | tomate; tomate rojo; jitomates; jitomate picado | pieza=1 whole; rebanada=1 slice; taza=1 cup
+sr11954 | Tomate verde | tomatillo; tomates verdes | pieza=medium
+75117020 | Cebolla | cebolla cruda; cebolla picada | rebanada=1 slice; pieza=1 whole; taza=1 cup
+sr11979 | Chile jalapeño | jalapeño; chile verde | pieza=pepper
+sr11977 | Chile serrano | serrano | pieza=pepper
+sr11632 | Chiles en vinagre | chile en vinagre; jalapeños en vinagre; chiles jalapeños en escabeche; rajas en vinagre | pieza=pepper; taza=cup, sliced
+sr11478 | Calabacitas cocidas | calabacita; calabacitas; calabaza cocida; calabacitas a la mexicana | taza=cup, sliced
+sr11150 | Chayote cocido | chayote; chayotes | taza=cup (1" pieces)
+sr11428 | Verdolagas cocidas | verdolagas | taza=cup
+72125211 | Espinacas cocidas | espinaca cocida; quelites; acelgas cocidas | taza=1 cup
+72125100 | Espinacas crudas | espinacas; espinaca | taza=1 cup
+75113000 | Lechuga | lechuga picada | taza=1 cup; hoja=1 leaf
+75111000 | Pepino | pepino con limón; pepinos | pieza=1 regular; taza=1 cup
+73101010 | Zanahoria | zanahoria rallada; zanahorias; zanahoria cruda | pieza=1 regular carrot; taza=1 cup
+73102211 | Zanahoria cocida | zanahorias cocidas | taza=1 cup
+72201211 | Brócoli cocido | brócoli; brócoli al vapor | taza=1 cup
+75101800 | Ejotes | ejote; ejotes cocidos | taza=1 cup
+75107000 | Coliflor |  | taza=1 cup
+75115000 | Champiñones | champiñón; hongos; setas | taza=1 cup; pieza=1 whole
+75122100 | Pimiento verde | pimiento; pimiento morrón; chile morrón | pieza=1 regular; taza=1 cup
+75114000 | Ensalada verde | ensalada; ensalada de lechuga | taza=1 cup
+71103010 | Papa cocida | papa; papas cocidas; papa hervida; papas hervidas | pieza=1 medium; pieza chica=1 small; taza=1 cup
+71403020 | Papas fritas caseras | papas doradas; papas a la mexicana; papas salteadas; papas con chorizo | taza=1 cup
+71400990 | Papas a la francesa | papas fritas; papas francesas | taza=1 cup
+71200010 | Papas de bolsa | papitas; sabritas; papas sabritas | taza=1 cup; bolsa chica=1 small single serving bag; bolsa mediana=1 medium single serving bag
+71501000 | Puré de papa | puré de papas; papa machacada | taza=1 cup
+73405010 | Camote cocido | camote | pieza=1 medium; taza=1 cup, mashed
+74402100 | Salsa picante de jitomate | salsa; salsa casera; salsa de molcajete | cucharada=1 tablespoon; taza=1 cup
+74402150 | Salsa roja | salsa de jitomate con chile; salsa taquera | cucharada=1 tablespoon; taza=1 cup
+74402350 | Salsa verde | salsa de tomate verde | cucharada=1 tablespoon; taza=1 cup
+74402110 | Pico de gallo | salsa mexicana; salsa bandera | taza=1 cup; cucharada (1/16 de taza)=1 cup*0.0625
+
+## Sopas
+28340670 | Caldo de pollo | consomé de pollo; caldo tlalpeño; sopa de pollo; consomé | plato (1½ tazas)=1 cup*1.5; taza=1 cup
+28315140 | Caldo de res | puchero; mole de olla; cocido de res | plato (1½ tazas)=1 cup*1.5; taza=1 cup
+58421020 | Sopa de fideo | sopa aguada; fideos; sopa de pasta; sopa de letras; sopa de estrellitas | plato (1½ tazas)=1 cup*1.5; taza=1 cup
+58421080 | Sopa de tortilla | sopa azteca | plato (1½ tazas)=1 cup*1.5; taza=1 cup
+28355480 | Caldo de pescado | caldo de camarón; sopa de mariscos; caldo de mariscos | plato (1½ tazas)=1 cup*1.5; taza=1 cup
+41603010 | Sopa de lentejas |  | plato (1½ tazas)=1 cup*1.5; taza=1 cup
+41601010 | Sopa de frijol | crema de frijol; sopa tarasca | plato (1½ tazas)=1 cup*1.5; taza=1 cup
+75649110 | Sopa de verduras | caldo de verduras | plato (1½ tazas)=1 cup*1.5; taza=1 cup
+58407030 | Sopa instantánea | maruchan; sopa maruchan; ramen | envase=1 individual container; taza=1 cup
+
+## Bebidas
+92101000 | Café negro | café; café americano; café solo; café sin azúcar; café de grano; café negro sin azúcar; americano; café de olla sin azúcar | taza=1 cup (8 fl oz); vaso mediano=1 small; vaso grande=1 medium | liquid
+92130020 | Café con azúcar | café de olla; café endulzado; café con piloncillo; café negro con azúcar | taza=1 cup (8 fl oz) | liquid
+92101850 | Café con leche | café con leche sin azúcar; café lechero; lechero | taza=1 cup (8 fl oz); vaso=1 cup (8 fl oz) | liquid
+92130000 | Café con leche y azúcar | café con crema y azúcar; café con leche con azúcar; café con leche endulzado | taza=1 cup (8 fl oz) | liquid
+92130010 | Café con crema | café con sustituto de crema; café con coffee mate; café con un chorrito de leche | taza=1 cup (8 fl oz) | liquid
+92103000 | Café soluble | nescafé; café instantáneo; café soluble sin azúcar | taza=1 cup (8 fl oz) | liquid
+92161000 | Capuchino | cappuccino; capuccino | taza=1 cup (8 fl oz); vaso mediano=1 small; vaso grande=1 medium | liquid
+92101900 | Latte | café latte; late | taza=1 cup (8 fl oz); vaso mediano=1 small; vaso grande=1 medium | liquid
+92101610 | Café expreso | expreso; espresso; café espresso | taza=1 espresso cup (2 fl oz) | liquid
+92101950 | Moka | café moka; mocha; mocachino | taza=1 cup (8 fl oz); vaso mediano=1 small | liquid
+92302000 | Té negro | té; té sin azúcar; té caliente | taza=1 cup | liquid
+92303010 | Té verde |  | taza=1 cup | liquid
+92306700 | Té de manzanilla | manzanilla | taza=1 cup | liquid
+92306000 | Té de hierbas | té de limón; té de canela; té de hierbabuena; infusión; té de menta | taza=1 cup | liquid
+92306800 | Té con leche | té chai; chai; chai latte | taza=1 cup | liquid
+92613010 | Atole | atole de vainilla; atole de fresa; atole de guayaba; atole blanco; atole de masa; atole de maicena; atole de nuez | taza=1 cup; vaso=1 cup | liquid
+92613510 | Champurrado | atole de chocolate | taza=1 cup; vaso=1 cup | liquid
+92611100 | Atole de avena | avena para beber; atole de granillo | taza=1 cup; vaso=1 cup | liquid
+11512010 | Chocolate caliente | chocolate; chocolate abuelita | taza=1 cup; vaso=1 cup | liquid
+11514100 | Chocolate con agua | chocolate de agua; chocolate caliente con agua | taza=1 cup | liquid
+11551050 | Licuado | licuado de plátano; licuado de fresa; licuado de plátano con leche; licuado de chocolate; licuado de mamey; licuado de papaya; licuado con leche; licuado de plátano con avena; choco banana; malteada casera; licuado de plátano con chocolate | vaso=1 cup; taza=1 cup | liquid
+11553100 | Smoothie | smoothie de frutas; batido de frutas; licuado de frutas; esquimo | vaso=1 cup; taza=1 cup | liquid
+11541120 | Malteada | malteada de vainilla; malteada de fresa; milkshake | vaso=1 milkshake (10 fl oz) | liquid
+61210010 | Jugo de naranja | jugo; jugo natural; jugo de naranja natural; jugo de naranja fresco; jugo de naranja recién exprimido | vaso=1 fl oz (no ice)*8; taza=1 fl oz (no ice)*8 | liquid
+61201010 | Jugo de toronja |  | vaso=1 fl oz (no ice)*8; taza=1 fl oz (no ice)*8 | liquid
+73105010 | Jugo de zanahoria |  | vaso=1 fl oz (no ice)*8; taza=1 fl oz (no ice)*8 | liquid
+74303000 | Jugo de verduras | jugo de jitomate con verduras; jugo v8 | vaso=1 fl oz (no ice)*8; taza=1 fl oz (no ice)*8 | liquid
+78101000 | Jugo verde | jugo verde con fruta; jugo de verduras con fruta | vaso=1 fl oz (NFS)*8; taza=1 fl oz (NFS)*8 | liquid
+~Apple juice, 100% | Jugo de manzana | jugo de manzana de caja | vaso=1 fl oz (no ice)*8; taza=1 fl oz (no ice)*8 | liquid
+92610020 | Agua de horchata | horchata; horchata de arroz; agua fresca de horchata | vaso=1 cup; taza=1 cup | liquid
+92610030 | Horchata con leche | agua de horchata con leche | vaso=1 cup; taza=1 cup | liquid
+mix sr14649:237 + 91101010:25.2 | Agua de jamaica | jamaica; agua fresca; agua de jamaica con azúcar; agua fresca de jamaica | vaso=262.2 | liquid
+sr14649 | Agua de jamaica sin azúcar | té de jamaica; jamaica sin azúcar; flor de jamaica | vaso=fl oz*8 | liquid
+92510955 | Limonada | agua de limón; naranjada; agua de limón con azúcar | vaso=1 fl oz (no ice)*8; taza=1 fl oz (no ice)*8 | liquid
+sr9437 | Néctar de tamarindo | agua de tamarindo; jugo de tamarindo | vaso=cup | liquid
+42403010 | Agua de coco |  | vaso=1 fl oz (no ice)*8 | liquid
+~Water, tap | Agua | agua natural; agua simple; vaso de agua; agua sola | vaso=1 cup | liquid
+92410310 | Refresco de cola | refresco; coca; coca cola; coca-cola; pepsi; soda; gaseosa | lata=1 can (12 fl oz); vaso chico=1 small drink | liquid
+~Soft drink, cola, diet | Refresco de cola sin azúcar | coca light; coca zero; coca cola light; refresco light; coca sin azúcar; refresco de dieta | lata=1 can (12 fl oz); vaso chico=1 small drink | liquid
+~Soft drink, fruit flavored, caffeine free | Refresco de sabor | refresco de naranja; refresco de limón; refresco de manzana; fanta; sprite; sidral; jarritos; boing | lata=1 can (12 fl oz); vaso chico=1 small drink | liquid
+~Sports drink, NFS | Bebida deportiva | gatorade; electrolit; powerade; suero | vaso=1 cup | liquid
+93101000 | Cerveza |  cerveza clara | lata=1 can or bottle (12 fl oz) | liquid
+93301113 | Michelada | chelada | vaso=1 drink | liquid
+93301100 | Margarita | margarita de limón | copa=1 drink | liquid
+
+## Dulces, botanas y otros
+91101010 | Azúcar | azúcar blanca; azúcar refinada | cucharadita=1 teaspoon; cucharada (3 cucharaditas)=1 teaspoon*3
+sr2010 | Canela en polvo | canela; canela molida | cucharadita=tsp
+91102010 | Azúcar morena | azúcar mascabado; piloncillo; piloncillo rallado | cucharadita=1 teaspoon, NFS; cucharada (3 cucharaditas)=1 teaspoon, NFS*3
+91302010 | Miel de abeja | miel; miel de abeja natural | cucharada=1 tablespoon
+91300100 | Miel de maple | jarabe de maple; miel maple; jarabe para hot cakes; miel para hot cakes | cucharada=1 tablespoon
+91402000 | Mermelada | mermelada de fresa; mermelada de piña | cucharada=1 tablespoon
+91306020 | Cajeta | dulce de leche; cajeta de cabra | cucharada=1 tablespoon
+42202000 | Crema de cacahuate | mantequilla de maní; crema de maní; mantequilla de cacahuate | cucharada=1 tablespoon
+83107000 | Mayonesa | mayonesa con limón | cucharada=1 tablespoon
+74401010 | Catsup | cátsup; ketchup; salsa cátsup | cucharada=1 tablespoon
+82101000 | Aceite | aceite vegetal; aceite para cocinar | cucharada=1 tablespoon
+82104000 | Aceite de oliva |  | cucharada=1 tablespoon
+81202000 | Manteca de cerdo | manteca; manteca de puerco | cucharada=1 tablespoon
+42111100 | Cacahuates | cacahuate; cacahuates salados | bolsa chica=1 package; taza=1 cup, without shell
+42100100 | Almendras | almendra | puño (28 g)=1 oz; pieza=1 nut; taza=1 cup
+42112000 | Nuez | nueces; nuez pecana | puño (28 g)=1 oz; pieza=1 nut; taza=1 cup
+42116000 | Nuez de Castilla |  | puño (28 g)=1 oz; pieza=1 nut; taza=1 cup
+42110000 | Mezcla de nueces | nueces mixtas; frutos secos | puño (¼ de taza)=1 cup*0.25; taza=1 cup
+sr12006 | Semillas de chía | chía; semilla de chía | 
+~Pumpkin seeds, NFS | Pepitas de calabaza | pepitas; semillas de calabaza | puño (28 g)=1 oz, without shell; taza=1 cup, without shell
+53240000 | Galletas de animalitos | animalitos; galleta de animalito | taza=1 cup, NFS; pieza=1 cracker
+sr28351 | Galletas Marías | galletas; galleta; galletas maría; galletas marías con leche | pieza=cookie
+53241500 | Galletas de mantequilla | galleta de mantequilla; galletas de nata; galletas danesas | pieza=1 medium; pieza chica=1 small
+53206000 | Galletas con chispas de chocolate | galleta de chispas; galletas chokis; chokis; galleta de chocolate | pieza=1 large cookie
+53209015 | Galletas de chocolate rellenas | galletas oreo; oreo; galletas emperador; emperador | pieza=1 sandwich
+53233000 | Galletas de avena | galleta de avena | pieza=1 medium; pieza chica=1 small
+54325000 | Galletas saladas | galletas saladitas; saladitas; galleta salada | pieza=1 cracker
+54403045 | Palomitas | palomitas de maíz; palomitas naturales | taza=1 cup, popped
+91705010 | Chocolate en barra | barra de chocolate; tableta de chocolate | barra=1 pouch/regular size
+91501010 | Gelatina | gelatina de agua; gelatina de fresa | taza=1 cup; envase=1 snack size container
+13210350 | Flan | flan napolitano; flan casero | taza=1 cup
+13210410 | Arroz con leche | arroz con leche y canela | taza=1 cup; envase=1 snack size container
+13110000 | Helado | nieve; helado de vainilla; nieve de leche; helado de chocolate | bola=1 scoop
+91610900 | Paleta de hielo | paleta de agua; paleta helada | pieza=1 single stick
+27510521 | Hamburguesa | hamburguesa sencilla; hamburguesa de res | pieza=1 hamburger
+27510155 | Hamburguesa con queso |  | pieza=1 cheeseburger
+27564000 | Hot dog | jocho; dogo; perro caliente | pieza=1 sandwich
+58106225 | Pizza de queso | pizza; rebanada de pizza | rebanada=1 piece, medium pizza
+27520220 | Sándwich de jamón con queso | sándwich; sandwich; sándwich de jamón y queso; sandwich de jamon; sándwich de jamón | pieza=1 regular
+14640100 | Sándwich de queso a la plancha | sándwich de queso; sandwich de queso derretido | pieza=1 sandwich
+27540120 | Sándwich de pollo | sandwich de pollo con mayonesa; torta de pollo con mayonesa | pieza=1 regular
+34001100 | Sándwich de huevo | sandwich de huevo | pieza=1 regular
+34001130 | Sándwich de huevo con jamón y queso | sandwich de huevo con jamón; sándwich de huevo y jamón | pieza=1 regular
