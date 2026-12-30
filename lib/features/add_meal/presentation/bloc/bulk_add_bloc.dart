@@ -53,7 +53,7 @@ enum BulkAddQuantityError {
 /// Holds the user's edits separately from what the resolver produced, so
 /// re-parsing or picking a different candidate never silently discards a
 /// quantity the user typed.
-/// What the bundled Mexican catalogue calls one whole unit of a food, and a
+/// What the bundled catalogues call one whole unit of a food, and a
 /// cup of it.
 const _piece = 'pieza';
 const _cup = 'taza';

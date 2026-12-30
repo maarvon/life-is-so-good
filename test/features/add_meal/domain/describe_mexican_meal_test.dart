@@ -240,6 +240,33 @@ void main() {
       'Tortilla de harina: 45',
     ],
     'gorditas de chicharrón': ['Gordita: 175'],
+    'desayuné kimchi, arroz y sopa de algas': [
+      'Kimchi: 60',
+      'Arroz blanco: 158',
+      'Miyeokguk: 392',
+    ],
+    'comí un bibimbap con kimchi y té de cebada': [
+      'Bibimbap (estimado): 499',
+      'Kimchi: 60',
+      'Té de cebada (estimado): 240',
+    ],
+    'una orden de topokki y 3 mandu': ['Tteokbokki: 300', 'Mandu al vapor: 75'],
+    'kimbap de atún y un shin ramyun con huevo': [
+      'Kimbap de atún (estimado): 257',
+      'Ramyeon con huevo (estimado): 650',
+    ],
+    'cené bulgogi con arroz': ['Arroz con bulgogi (estimado): 490'],
+    '200 g de samgyeopsal, kimchi jjigae y una cerveza': [
+      'Samgyeopsal: 200',
+      'Kimchi jjigae (estimado): 400',
+      'Cerveza: 360',
+    ],
+    'pollo frito': ['Pollo empanizado: 85'],
+    'pollo frito coreano': ['Pollo frito coreano: 85'],
+    'jajangmyeon y japchae': [
+      'Jajangmyeon (estimado): 648',
+      'Japchae (estimado): 230',
+    ],
     'me comí un burrito de frijol con queso': [
       'Burrito de frijoles con queso: 190',
     ],
@@ -302,21 +329,23 @@ void main() {
     expect(reading.result.items.single.query, 'eggs con jamón y toast');
   });
 
-  group('the catalogue', () {
-    late List<dynamic> foods;
+  group('the catalogues', () {
+    late List<(String, dynamic)> foods;
 
     setUpAll(() async {
-      final json =
-          jsonDecode(
-                await rootBundle.loadString(BundledFoodDataSource.assetPath),
-              )
-              as Map<String, dynamic>;
-      foods = json['foods'] as List;
+      foods = [
+        for (final catalogue in BundledFoodDataSource.catalogues)
+          for (final food
+              in (jsonDecode(await rootBundle.loadString(catalogue.assetPath))
+                      as Map<String, dynamic>)['foods']
+                  as List)
+            (catalogue.codePrefix, food),
+      ];
     });
 
     test('gives every name to one food only', () {
       final owners = <String, String>{};
-      for (final food in foods) {
+      for (final (_, food) in foods) {
         for (final name in food['also'] as List) {
           final owner = owners.putIfAbsent(
             foldSpanish(name as String),
@@ -330,10 +359,10 @@ void main() {
     test('finds every food by each of its names, with its energy', () async {
       final source = BundledFoodDataSource();
       final misses = <String>[];
-      for (final food in foods) {
+      for (final (prefix, food) in foods) {
         for (final name in food['also'] as List) {
           final found = await source.search(name as String);
-          if (found.first.code != 'mx-${food['id']}') {
+          if (found.first.code != '$prefix${food['id']}') {
             misses.add('$name -> ${found.first.name}');
           }
           expect(found.first.nutriments.energyKcal100, isNotNull);

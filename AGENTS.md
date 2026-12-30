@@ -330,7 +330,7 @@ When adding a new `@HiveType`, assign a unique `typeId`. Check all existing DBOs
 | ---------------- | ------------------ | ----------------------------------------------------------------------------------- |
 | Open Food Facts  | `OFFDataSource`    | REST API — text search + barcode lookup                                             |
 | Supabase backend | `SpFoodDataSource` | Full-text search on `food_summary` + `food_translation` (multi-source: FDC, BLS, …) |
-| Bundled Mexican foods | `BundledFoodDataSource` | Offline catalogue in `assets/foods/`, generated from USDA data by `tool/mexican_foods/` (see its README); Spanish names and portions |
+| Bundled Mexican and Korean foods | `BundledFoodDataSource` | Offline catalogues in `assets/foods/`, generated from USDA data by `tool/mexican_foods/` (see its README); Spanish names and portions |
 
 The app makes no requests to USDA. `SearchProductsUseCase.searchFDCFoodByString` uses the **Supabase** source — "FDC" throughout the search stack names the data corpus, not the host. A direct `FDCDataSource` HTTP client existed but was never called from anywhere; it and its `FDC_API_KEY` were removed. The backend schema and import pipeline live in the [OpenNutriTracker-Backend](https://github.com/simonoppowa/OpenNutriTracker-Backend) repo; users choose which backend sources to search in Settings → Food databases (`SPConst.settingsSelectableFoodSources`).
 

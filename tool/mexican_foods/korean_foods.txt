@@ -1,0 +1,151 @@
+# record | name | other names; ... | portion=USDA portion; ... | liquid | check=kcal
+# README.md explains the format.
+
+# Seasonings and parts several dishes share.
+let gochujang = 41420110:25 + 91301030:45 + sr2028:12 + sr2047:3 + 94000100:15
+let ssamjang = 41420110:52 + @gochujang:36 + 82107000:5 + 91101010:4 + 75111500:3
+let tteok = sr20061:57 + 94000100:42.4 + sr2047:0.6
+let eomuk = sr15109:70 + sr20081:11 + 82101000:4 + sr2047:1 + 94000100:14
+let danmuji = sr11431:90 + 91101010:7.5 + sr2047:2.5
+let bulgogi = 21101140:68 + 41420300:8 + 91101010:5 + sr11282:12 + 82107000:2 + 63137050:5
+let cerdo-picante = 22201100:50 + sr11282:16 + sr11124:6 + @gochujang:14 + 41420300:4 + 91101010:3 + 82101000:4 + 75111500:3
+
+## Arroz
+mix sr20053:235 + 21101140:35 + 31105005:55 + 72125211:45 + sr11453:35 + sr11124:25 + 75128010:30 + @gochujang:28 + 82107000:8 + sr12024:3 | Bibimbap | bibimbop; pibimpap; bibimbap de res; dolsot bibimbap; bibimbap con huevo; bibimbap en olla de piedra; arroz coreano con verduras | tazón=499; taza=200 | check=707
+mix sr20053:275 + 72125211:50 + sr11453:45 + sr11124:35 + 75128010:35 + 99997515:25 + @gochujang:28 + 82107000:9 + sr12024:3 | Bibimbap vegetariano | bibimbap sin carne; bibimbap de verduras; yachae bibimbap | tazón=505; taza=200
+mix sr20053:290 + @bulgogi:140 + sr11282:45 + 41420300:10 + 82101000:5 | Arroz con bulgogi | bulgogi con arroz; bulgogi deopbap; tazón de bulgogi; bowl de bulgogi | plato=490; taza=200 | check=669
+mix sr20053:300 + @cerdo-picante:200 | Arroz con cerdo picante coreano | jeyuk deopbap; jeyuk con arroz; cerdo picante coreano con arroz | plato=500; taza=200 | check=782
+mix sr20053:370 + 75502520:80 + 22201100:20 + 31105005:55 + @gochujang:8 + 82101000:7 | Arroz frito con kimchi | kimchi bokkeumbap; kimchi fried rice; arroz con kimchi; arroz frito coreano | plato=540; taza=200 | check=755
+mix sr20053:285 + 26153100:80 + 75113000:60 + 75111000:30 + sr11124:15 + @gochujang:35 + 82107000:9 + sr12024:3 | Hoedeopbap | bibimbap de pescado crudo; hwedupbap; hoe deopbap | tazón=517; taza=200 | check=683
+mix sr20053:300 + 32130010:75 + 22311000:30 + sr11282:30 + sr11124:15 + 74401010:35 + 82101000:9 | Omurice | omuraisu; omelette relleno de arroz; arroz con omelette | plato=494 | check=730
+mix sr20053:300 + 22201100:35 + 71103010:55 + sr11282:45 + sr11124:25 + sr20081:14 + 82101000:9 + 41420300:6 + 94000100:20 | Arroz con curry coreano | curry coreano; kare rice; arroz al curry coreano | plato=509 | check=672
+mix sr20053:75 + sr20041:15 + sr16002:10 | Arroz multigrano coreano | japgokbap; arroz morado coreano; arroz con granos coreano | tazón=210; taza=186
+
+## Kimbap
+mix sr20053:152 + 32130010:16 + 22311000:10 + @danmuji:14 + sr11124:10 + 72125211:10 + @eomuk:7 + 75232000:2 + 82107000:4 | Kimbap | gimbap; kimbab; quimbap; sushi coreano; rollo de arroz coreano; kimbap clásico | rollo=225; rebanada=22.5 | check=318
+mix sr20053:165 + sr15119:32 + 83107000:9 + 32130010:14 + @danmuji:14 + sr11124:10 + 75113000:8 + 75232000:2 + 82107000:3 | Kimbap de atún | gimbap de atún; chamchi kimbap; kimbap con atún; kimbap de atún con mayonesa | rollo=257; rebanada=25.7 | check=418
+mix sr20053:172 + @bulgogi:42 + 32130010:12 + @danmuji:14 + sr11124:10 + 72125211:10 + 75232000:2 + 82107000:3 | Kimbap de res | kimbap de bulgogi; gimbap de bulgogi; kimbap de carne; sogogi kimbap | rollo=265; rebanada=26.5 | check=401
+mix sr20053:170 + 75502520:30 + 32130010:18 + 22311000:12 + sr11124:10 + 72125211:10 + 75232000:2 + 82107000:4 | Kimbap de kimchi | gimbap de kimchi; kimchi kimbap; kimbap con kimchi | rollo=256; rebanada=25.6 | check=345
+mix sr20053:160 + 14410110:21 + 32130010:16 + 22311000:10 + @danmuji:14 + sr11124:10 + 72125211:10 + 75232000:2 + 82107000:3 | Kimbap de queso | gimbap de queso; cheese kimbap; kimbap con queso | rollo=246; rebanada=24.6
+mix sr20053:85 + sr15119:9 + 83107000:4 + 75232000:1.5 | Triángulo de arroz coreano | samgak kimbap; samgak gimbap; onigiri; onigiri de atún; triangulo de arroz con atún; kimbap triangular | pieza=99.5 | check=172
+
+## Fideos
+mix 41425010:115 + 21101140:22 + 72125211:22 + sr11124:18 + sr11282:18 + 99997515:15 + 41420300:9 + 91101010:5 + 82107000:5 + sr12024:1 | Japchae | chapchae; jap chae; fideos de camote coreanos; fideos coreanos con verduras; fideos de vidrio coreanos | plato=230; taza=140
+mix sr20053:290 + 41425010:150 + 21101140:28 + 72125211:35 + sr11124:28 + sr11282:28 + 99997515:20 + 41420300:15 + 91101010:7 + 82107000:9 | Japchae con arroz | japchaebap; japchae bap | plato=610 | check=885
+mix sr20117:360 + 41205100:30 + 22201100:26 + sr11282:90 + 71103010:35 + 75128010:30 + 82101000:11 + 91101010:7 + sr20027:7 + 94000100:52 | Jajangmyeon | jjajangmyeon; chajangmyeon; jjajang; jajang; fideos con salsa de frijol negro; fideos negros coreanos; chapagetti | plato=648; taza=230 | check=797
+mix sr20117:330 + sr15175:50 + 26313110:35 + sr11282:50 + sr11109:60 + sr11124:20 + 82101000:12 + sr2028:5 + sr2047:7 + 94000100:430 | Jjamppong | jjampong; champong; sopa picante de mariscos coreana; sopa de fideos con mariscos coreana | tazón=999; taza=245 | check=688
+mix sr20115:395 + 91101010:16 + 31103010:25 + 21410000:15 + sr11431:40 + 63137050:30 + 75111000:20 + sr2047:5 + 94000100:255 | Naengmyeon | mul naengmyeon; fideos fríos coreanos; nengmyeon; sopa fría coreana | tazón=801; taza=245 | check=552
+mix sr20115:425 + @gochujang:40 + 91101010:10 + 82107000:3 + 31103010:25 + 75111000:30 + sr11431:20 | Bibim naengmyeon | naengmyeon picante; fideos fríos picantes coreanos | plato=553; taza=230 | check=623
+mix sr20117:350 + @gochujang:42 + 75502520:50 + 75111000:45 + 82107000:5 + 91101010:4 + 31103010:25 | Bibim guksu | fideos picantes coreanos; bibimguksu; fideos fríos con gochujang | plato=521; taza=230 | check=618
+mix sr20117:285 + 31101010:30 + 75128010:35 + sr11124:15 + 75117010:8 + 75232000:1 + 82107000:2 + 41420300:12 + sr2047:3 + 94000100:330 | Janchi guksu | fideos de banquete coreanos; sopa de fideos coreana; somyeon | tazón=721; taza=245
+mix sr20117:425 + 26303160:40 + 75128010:35 + 71103010:20 + sr11282:20 + sr2047:5 + 94000100:355 | Kalguksu | fideos cortados a cuchillo; haemul kalguksu; kalguksu de almejas | tazón=900; taza=245 | check=628
+mix sr20117:340 + 41107010:90 + 75111000:25 + sr12024:4 + sr2047:2 + 94000100:340 | Kongguksu | kong guksu; fideos en leche de soya; fideos fríos con soya | tazón=801; taza=245 | check=667
+mix sr6583:115 + 94000100:485 | Ramyeon | ramyun; ramyon; ramen coreano; shin ramyun; ramen instantáneo coreano; sopa ramen coreana; neoguri | paquete=600; taza=245
+mix sr6583:115 + 31101010:50 + 94000100:485 | Ramyeon con huevo | ramyun con huevo; ramen coreano con huevo; shin ramyun con huevo | paquete=650; taza=245
+mix sr6583:115 + 14410110:21 + 94000100:485 | Ramyeon con queso | ramyun con queso; ramen coreano con queso; cheese ramyeon | paquete=621; taza=245
+mix sr6583:112 + @gochujang:12 + 82101000:2 + 94000100:125 | Buldak ramen | buldak; buldak bokkeummyeon; ramen picante coreano; fideos buldak; ramen buldak; samyang | paquete=251
+
+## Tteok y antojitos
+58150520 | Tteokbokki | topokki; tokpoki; tokbokki; ddeokbokki; dukbokki; teokbokki; pastel de arroz picante; tteokbokki picante | plato=1 cup*1.2; taza=1 cup
+mix 58150520:270 + 14107010:35 | Tteokbokki con queso | topokki con queso; cheese tteokbokki; tteokbokki de queso | plato=305; taza=250
+mix 58150520:255 + 12130100:35 + 11111000:30 | Tteokbokki rosé | rose tteokbokki; rosé topokki; tteokbokki rosa; tteokbokki cremoso | plato=320; taza=250
+mix 58150520:230 + sr6583:40 + 94000100:70 | Rabokki | ramen con tteokbokki; tteokbokki con ramen; labokki | plato=340; taza=250
+mix @eomuk:100 | Eomuk | pastel de pescado coreano; odeng; oden coreano; fish cake coreano | brocheta=60; pieza=40
+mix 25220210:22 + 41425010:52 + 56205190:26 | Soondae | sundae coreano; morcilla coreana; soondae coreano; sundae de sangre | plato=200; rebanada=15
+mix 14107010:40 + 25221400:15 + sr20081:28 + sr18079:8 + 82101000:9 + 91101010:5 + 94000100:15 | Corn dog coreano | hot dog coreano; banderilla coreana; korean corn dog; banderilla coreana de queso; corn dog coreano de queso | pieza=120
+58111110 | Mandu frito | gun mandu; dumplings fritos; gyoza; gyozas fritas; empanaditas coreanas fritas; yaki mandu; dumplings coreanos fritos | pieza=1 item, any size; orden de 6=1 item, any size*6
+58112510 | Mandu al vapor | mandu; dumplings; dumplings al vapor; dumplings coreanos; jjin mandu; empanaditas coreanas; mandu de cerdo; mandoo | pieza=1 item, any size; orden de 6=1 item, any size*6
+mix 51101000:58 + 32130490:75 + 22311000:28 + sr11109:30 + 81101000:7 + 74401010:12 + 91101010:4 | Toast coreano | gilgeori toast; street toast coreano; sándwich de huevo coreano; pan tostado coreano; egg drop sandwich | pieza=214
+75440200 | Verduras fritas coreanas | yachae twigim; twigim; tempura de verduras; tempura; twigim de verduras | pieza=1 fritter; taza=1 cup
+
+## Tortitas
+mix sr20081:62 + 75117010:60 + sr15175:35 + 31101010:25 + 82101000:12 + sr2047:1.5 + 94000100:55 | Pajeon de mariscos | haemul pajeon; pajeon; tortita coreana de cebollín; panqueque coreano; pancake coreano; hotcake salado coreano; jeon | pieza=250; rebanada=60
+mix sr20081:60 + 75502520:85 + 82101000:12 + 94000100:35 | Tortita de kimchi | kimchi jeon; kimchijeon; kimchi buchimgae; pancake de kimchi; panqueque de kimchi | pieza=192; rebanada=48
+mix sr16080:38 + 75502520:20 + 22002000:10 + sr11044:10 + 82101000:8 + sr2047:0.7 + 94000100:13 | Bindaetteok | tortita de frijol mungo; pancake de frijol mungo; nokdujeon | pieza=100
+mix 71103010:80 + sr20027:8 + 82101000:8 + sr2047:0.6 | Gamjajeon | gamja jeon; tortita de papa coreana; panqueque de papa coreano | pieza=100
+
+## Carnes, pollo y mariscos
+mix @bulgogi:100 | Bulgogi | bulgogi de res; carne coreana; res marinada coreana; carne marinada coreana; pulgogi | porción=200; taza=140
+21304200 | Galbi | kalbi; costillas coreanas; costilla coreana; costilla de res coreana; costillas de res a la coreana; la galbi | pieza=1 rib; porción=1 rib*3
+mix 21410000:130 + 71103010:45 + sr11124:30 + sr11431:40 + 41420300:16 + 91101010:9 + 82107000:3 + 94000100:50 | Galbijjim | galbi jjim; costillas estofadas coreanas; costillas guisadas coreanas | plato=323; taza=240
+22708020 | Samgyeopsal | samgyupsal; samgyopsal; panceta coreana; panceta a la parrilla; tocino coreano; parrillada coreana; bbq coreano; barbacoa coreana; pork belly | rebanada=1 slice; porción=1 slice*5
+mix @cerdo-picante:100 | Cerdo picante coreano | jeyuk bokkeum; jeyuk; cerdo bulgogi; dwaeji bulgogi; bulgogi de cerdo; cerdo salteado picante | porción=200; taza=170
+mix 22708020:50 + 22400100:50 | Bossam | cerdo hervido coreano; suyuk; cerdo en lechuga coreano | porción=150; rebanada=25
+22707010 | Jokbal | manitas de cerdo coreanas; patitas de cerdo coreanas; pata de cerdo coreana | porción=1 item*2; pieza=1 item
+22201400 | Donkatsu | tonkatsu; donkaseu; chuleta empanizada coreana; chuleta de cerdo empanizada coreana | pieza=1 steak, any size; taza=1 cup
+27120060 | Tangsuyuk | cerdo agridulce coreano; cerdo agridulce; tang su yuk | plato=1 cup; pieza=1 nugget
+24107070 | Pollo frito coreano | korean fried chicken; chikin; chimaek; pollo coreano; pollo crujiente coreano; pollo bbq coreano | pieza=1 piece; taza=1 cup, cooked, diced
+mix 24107070:80 + @gochujang:8 + 91301030:9 + 91101010:3 | Pollo frito coreano con salsa | yangnyeom chicken; pollo yangnyeom; dakgangjeong; pollo coreano picante; yangnyeom; alitas coreanas; pollo coreano con salsa dulce | pieza=100; taza=160
+mix 24153220:100 + sr11109:60 + 73405010:45 + @tteok:35 + sr11282:25 + @gochujang:28 + 41420300:5 + 82101000:6 | Dakgalbi | dak galbi; pollo picante salteado coreano; takkalbi | plato=304; taza=200
+mix 24153220:140 + 71103010:80 + sr11124:35 + sr11282:35 + @gochujang:30 + 41420300:8 + 91101010:5 + 94000100:70 | Dakdoritang | dakbokkeumtang; guiso picante de pollo coreano; pollo guisado coreano; dak bokkeum tang | plato=403; taza=240
+mix 24153220:140 + 71103010:60 + 41425010:70 + sr11124:30 + sr11282:35 + 41420300:22 + 91101010:14 + 82107000:3 + 94000100:40 | Jjimdak | andong jjimdak; pollo estofado coreano; pollo con soya coreano | plato=414; taza=240
+mix 24153220:65 + 75117010:12 + @gochujang:9 + 41420300:4 + 91301030:7 + 82101000:3 | Dakkochi | brocheta de pollo coreana; brochetas de pollo coreanas; dak kkochi | brocheta=100
+mix sr15175:55 + sr11282:16 + sr11124:8 + sr11109:8 + @gochujang:10 + 82101000:4 + 91101010:2 | Calamar picante coreano | ojingeo bokkeum; ojingeo; calamar salteado coreano; pulpo picante coreano; nakji bokkeum | porción=200; taza=170
+26121121 | Macarela asada coreana | godeungeo gui; macarela a la parrilla; caballa asada; saengseon gui; pescado asado coreano | pieza=1 small/regular fillet
+
+## Sopas y guisos
+mix 75502520:110 + 22708020:33 + sr16427:60 + sr11282:20 + 75117010:5 + sr2028:3 + 82101000:1 + sr2047:1.5 + 94000100:167 | Kimchi jjigae | kimchi chigae; guiso de kimchi; sopa de kimchi; kimchi jigae; kimchi jjigae con cerdo; estofado de kimchi | tazón=400; taza=245 | check=243
+mix 41420110:27 + sr16427:65 + 75128010:50 + sr11282:30 + 99997515:20 + 26303160:10 + 75117010:5 + 94000100:193 | Doenjang jjigae | sopa de soya fermentada; guiso de pasta de soya; doenjang chigae; doenjang jigae; sopa de doenjang; miso coreano | tazón=400; taza=245 | check=145
+mix sr16127:180 + 31101010:25 + 26303160:15 + sr11282:20 + 82101000:4 + sr2028:3 + sr2047:2 + 94000100:151 | Sundubu jjigae | soondubu; sundubu; soondubu jjigae; guiso de tofu suave; sopa de tofu picante; sopa de tofu coreana; sundubu chigae | tazón=400; taza=245 | check=200
+mix 25230530:42 + 25221400:30 + 75502520:50 + sr16427:40 + sr6583:35 + @gochujang:10 + 14410110:10 + 94000100:285 | Budae jjigae | guiso del ejército; army stew; budae chigae; sopa del ejército coreana | tazón=502; taza=245
+mix 26109120:190 + sr16427:80 + sr11431:80 + sr11282:25 + sr2028:5 + 75117010:10 + sr2047:5 + 94000100:405 | Guiso de pescado coreano | dongtae jjigae; maeuntang; sopa picante de pescado coreana; saengseon jjigae | tazón=800; taza=245 | check=368
+mix 24153220:350 + sr4542:4 + 56205190:170 + sr9147:10 + 75111500:12 + 75117010:8 + sr2047:0.5 + 94000100:445.5 | Samgyetang | sopa de pollo con ginseng; sopa de ginseng; caldo de pollo coreano; sopa de pollo coreana; samgye tang | tazón=1000; taza=245 | check=918
+mix 21410000:215 + 75117010:12 + 94000100:473 | Seolleongtang | gomtang; sopa de hueso coreana; caldo de res coreano; seollongtang; sopa blanca de res coreana; komtang | tazón=700; taza=245 | check=580
+mix 21410000:78 + sr11431:80 + 41425010:20 + 75117010:8 + sr2047:4 + 94000100:410 | Galbitang | sopa de costilla coreana; galbi tang; caldo de costilla coreano; kalbitang | tazón=600; taza=245 | check=237
+mix 21410000:62 + sr11044:80 + sr11431:50 + 75117010:60 + 31101010:25 + sr2028:6 + 82107000:6 + sr2047:6 + 94000100:405 | Yukgaejang | sopa picante de res coreana; yukejang; caldo picante de res coreano | tazón=700; taza=245 | check=340
+75647000 | Miyeokguk | sopa de algas; miyeok guk; sopa de cumpleaños coreana; sopa de alga coreana | tazón=1 cup*1.6; taza=1 cup
+mix sr11453:70 + 75117010:8 + 75111500:3 + sr2047:3 + 94000100:316 | Kongnamulguk | kongnamul guk; sopa de germinado de soya; sopa de germen de soya | tazón=400; taza=245
+mix @eomuk:150 + sr11431:90 + 75117010:8 + 41420300:12 + sr2047:1.5 + 94000100:338 | Eomukguk | eomuk guk; eomuktang; odeng guk; sopa de pastel de pescado; odentang | tazón=600; taza=245 | check=251
+mix @tteok:165 + 21410000:22 + 31101010:30 + 75117010:8 + 82107000:2 + 75232000:0.5 + sr2047:3.5 + 94000100:369 | Tteokguk | tteok guk; sopa de pastel de arroz; sopa de año nuevo coreana; dduk guk; dukguk | tazón=600; taza=245
+mix 58112510:300 + 31101010:30 + 21410000:20 + 75117010:10 + sr2047:3 + 94000100:337 | Manduguk | mandu guk; sopa de mandu; sopa de dumplings; sopa de dumplings coreana | tazón=700; taza=245 | check=434
+mix 21410000:110 + 25220210:25 + 41425010:52 + 22201100:50 + 75117010:12 + sr2047:3.5 + 94000100:547 | Sundaeguk | soondae guk; sundae guk; sopa de morcilla coreana; sundaegukbap | tazón=800; taza=245 | check=540
+
+## Avenas de arroz
+mix sr20053:410 + 26303160:30 + 82107000:4 + sr2047:3 + 94000100:353 | Juk | jeonbokjuk; congee; atole de arroz coreano; avena de arroz; papilla de arroz; juk de abulón; congee coreano | tazón=800; taza=245 | check=591
+mix sr11423:300 + sr20061:77 + 91101010:18 + 82107000:3 + sr2047:2 + 94000100:200 | Hobakjuk | hobak juk; crema de calabaza coreana; juk de calabaza; atole de calabaza coreano | tazón=600; taza=245 | check=443
+mix sr16002:200 + sr20053:120 + sr20061:18 + 82107000:1 + sr2047:2.5 + 94000100:259 | Patjuk | pat juk; juk de frijol rojo; sopa de frijol rojo; atole de frijol rojo coreano | tazón=600; taza=245 | check=498
+
+## Guarniciones (banchan)
+75502520 | Kimchi | kimchee; kim chi; gimchi; baechu kimchi; col fermentada; kimchi de col; repollo fermentado coreano | porción=1 cup*0.4; taza=1 cup
+mix sr11430:92 + sr2028:3 + 91101010:1.5 + 75111500:2 + sr2047:1.5 | Kimchi de rábano | kkakdugi; kakdugi; kimchi de nabo; kkakduki; chonggak kimchi | porción=60; taza=150
+mix 75111000:92 + sr2028:3 + 91101010:1.5 + 75111500:2 + sr2047:1.5 | Kimchi de pepino | oi sobagi; oi kimchi; oisobagi | porción=60; taza=150
+mix 75111000:88 + sr2028:2 + 82107000:2.5 + 91101010:2 + 41420300:3 + sr12024:1.5 + sr2047:1 | Ensalada de pepino coreana | oi muchim; pepino picante coreano; ensalada coreana de pepino; pepinos coreanos | porción=70; taza=140
+mix sr11453:92 + 82107000:3 + 75117010:2 + sr12024:1.5 + 75111500:1 + sr2047:0.8 | Germinado de soya coreano | kongnamul; kongnamul muchim; germen de soya coreano; brotes de soya coreanos | porción=60; taza=110
+mix 72125211:92 + 82107000:3 + 41420300:2.5 + sr12024:1.5 + 75111500:1 | Espinacas coreanas | sigeumchi namul; sigeumchi; namul; espinaca coreana; espinacas con ajonjolí | porción=60; taza=180
+mix @danmuji:100 | Rábano amarillo encurtido | danmuji; takuan; nabo amarillo; rábano encurtido coreano | porción=30; rebanada=8
+mix 71103010:80 + 41420300:8 + 91101010:4 + 91301030:4 + 82101000:3 + sr12024:1 | Papas en salsa de soya coreanas | gamja jorim; gamja bokkeum; papas coreanas; papitas coreanas | porción=80; taza=165
+mix sr16427:84 + 41420300:7 + 82107000:3 + 75117010:3 + 91101010:2 + sr2028:1 | Tofu estofado coreano | dubu jorim; dubu buchim; tofu coreano; tofu en salsa de soya coreano | porción=100; rebanada=40
+mix 31103010:86 + 41420300:9 + 91101010:3 + 82107000:1 + 75117010:1 | Huevos marinados coreanos | mayak gyeran; mayak eggs; huevo marinado coreano; gyeran jangjorim; huevos en salsa de soya | pieza=55
+32130490 | Gyeran mari | gyeranmari; omelette enrollado coreano; rollo de huevo coreano; tamagoyaki; omelette coreano | porción=1 egg*2; taza=1 cup
+mix 31101010:55 + 75117010:3 + 82107000:0.5 + sr2047:0.6 + 94000100:41 | Gyeran jjim | gyeranjjim; huevo al vapor coreano; flan de huevo coreano | tazón=200; taza=240
+mix 75232000:62 + 82107000:35 + sr2047:3 | Alga tostada coreana | gim; kim coreano; alga nori tostada; snack de alga; alga; algas; laver tostado; nori | paquete=5; hoja=2.5
+mix 75232110:88 + 82107000:4 + 91101010:3 + 41420300:4 + sr12024:1 | Ensalada de algas coreana | miyeok muchim; ensalada de alga; ensalada de algas; wakame | porción=60; taza=100
+
+## Salsas y tofu
+mix @gochujang:100 | Gochujang | pasta de chile coreana; kochujang; salsa gochujang; pasta de chile gochujang | cucharada=18; cucharadita=6
+mix 41420110:100 | Doenjang | pasta de soya coreana; pasta de soya fermentada; miso | cucharada=17; cucharadita=6
+mix @ssamjang:100 | Ssamjang | samjang; salsa para carne coreana; salsa ssamjang | cucharada=17; cucharadita=6
+sr2028 | Gochugaru | chile coreano en polvo; hojuelas de chile coreanas; kochukaru | cucharada=tbsp; cucharadita=tsp
+83208500 | Aderezo coreano | marinada coreana; aderezo de ajonjolí coreano; salsa coreana | cucharada=1 tablespoon
+sr16427 | Tofu | tofu firme; queso de soya; tofu natural; dubu | porción=cup*0.4; taza=cup
+41420010 | Tofu suave | tofu sedoso; sundubu solo; tofu blando | porción=1 piece; taza=1 cup
+41421010 | Tofu frito | tofu dorado; yubu | porción=1 oz*3
+
+## Postres y dulces
+mix @tteok:100 | Pastel de arroz coreano | garaetteok; tteok; dduk; ttoek; mochi coreano; baekseolgi; pastelito de arroz coreano | pieza=50; porción=100
+mix sr20061:52 + sr12024:3 + 91101010:5 + sr2047:0.4 + 82107000:1 + 94000100:39 | Songpyeon | kkultteok; pastelito de arroz relleno coreano; tteok relleno de miel | pieza=25; porción=100
+55703000 | Tteok de frijol | sirutteok; injeolmi; siru tteok; pastel de arroz con frijol rojo; tteok con frijol | pieza=1 piece; porción=1 piece*6
+mix sr20081:45 + 91102010:15 + 42111210:4 + 82101000:7 + 94000100:26 | Hotteok | hoddeok; hotcake coreano; panqueque dulce coreano; pancake dulce coreano; hotteok de canela | pieza=97
+mix sr20081:36 + 91407150:35 + 31101010:5 + 91101010:4 + 11111000:14 + 82101000:2 | Bungeoppang | pan de pez; bungeo ppang; taiyaki; pescadito dulce coreano; pan de pescado coreano | pieza=90
+mix sr20081:28 + 31101010:50 + 11111000:20 + 91101010:7 + 81101000:3 | Gyeranppang | gyeran ppang; pan de huevo coreano; panecillo de huevo coreano | pieza=105
+mix 94000100:110 + 11111000:130 + 91407150:80 + 11220000:28 + @tteok:15 | Bingsu | patbingsu; bingsoo; raspado coreano; pat bingsu; hielo raspado coreano | plato=363; taza=160
+mix 91101010:100 | Dalgona | caramelo dalgona; dulce dalgona; ppopgi; galleta del juego del calamar | pieza=15
+63137050 | Pera coreana | pera asiática; pera nashi; bae; pera china | pieza=1 fruit; taza=1 cup
+
+## Bebidas
+mix 11111000:200 + 91101010:12 + 92103000:20 | Café dalgona | dalgona coffee; café batido coreano; café batido | vaso=232 | liquid
+mix 11111000:93 + 91101010:7 | Leche de plátano coreana | banana milk; banana uyu; leche sabor plátano; leche de banana coreana; binggrae | botella=240; vaso=240 | liquid
+mix 92306000:100 | Té de cebada | boricha; bori cha; té coreano; té de cebada tostada | vaso=240; taza=240 | liquid
+mix sr14037:42 + 94000100:58 | Soju | soju natural; chamisul | copita=50; botella=360 | liquid
+mix sr14037:41 + 94000100:49 + 91101010:10 | Soju de sabores | soju de durazno; soju de fresa; soju de uva; soju de sabor; soju frutal | copita=50; botella=360 | liquid
+mix sr14037:15 + sr20061:2 + 91101010:2.5 + 94000100:80.5 | Makgeolli | makkoli; vino de arroz coreano; makoli | tazón=240; botella=750 | liquid

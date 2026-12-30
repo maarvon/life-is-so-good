@@ -112,7 +112,7 @@ class MealEntity extends Equatable {
   /// Every name this food answers to in a search, its own included:
   /// "huevo", "huevo estrellado" and "blanquillo" for "Huevo frito".
   ///
-  /// Only the bundled Mexican catalogue fills it, and the scorers read a
+  /// Only the bundled catalogues fill it, and the scorers read a
   /// meal that has it with the Spanish rules in `spanish_food_text.dart`.
   /// Never persisted, like [portions].
   final List<String> searchNames;

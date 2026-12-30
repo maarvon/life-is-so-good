@@ -1,10 +1,10 @@
-"""Builds assets/foods/mexican_foods.json from foods.txt and USDA data.
+"""Builds the catalogues in assets/foods/ from the .txt lists and USDA data.
 
     python3 -I tool/mexican_foods/build_catalog.py SURVEY.json SR_LEGACY.json
 
 The two files are the FNDDS 2021-2023 and SR Legacy JSON downloads from
 https://fdc.nal.usda.gov/download-datasets. Every figure comes from them:
-foods.txt only names records and portions. Any reference that does not match
+the lists only name records and portions. Any reference that does not match
 stops the build.
 """
 
@@ -15,7 +15,11 @@ import sys
 import unicodedata
 
 HERE = pathlib.Path(__file__).resolve().parent
-OUTPUT = HERE.parent.parent / "assets/foods/mexican_foods.json"
+ASSETS = HERE.parent.parent / "assets/foods"
+CATALOGUES = {"foods.txt": "mexican_foods.json", "korean_foods.txt": "korean_foods.json"}
+
+# How far a dish added up from ingredients may be from its published energy.
+TOLERANCE = 0.12
 
 # Our name -> FoodData Central nutrient id. Units match MealNutrimentsEntity.
 NUTRIENTS = {
@@ -86,17 +90,25 @@ def slug(name):
     return re.sub(r"[^a-z0-9]+", "-", plain).strip("-")
 
 
-def build(records, by_description):
-    foods, errors, slugs = [], [], set()
-    for number, line in enumerate((HERE / "foods.txt").read_text().splitlines(), 1):
+def read_parts(text):
+    parts = [p.strip().split(":") for p in text.split("+")]
+    return [(ref, float(grams)) for ref, grams in parts]
+
+
+def build(records, by_description, source, slugs):
+    foods, errors = [], []
+    for number, line in enumerate((HERE / source).read_text().splitlines(), 1):
         if not line.strip() or line.startswith("#"):
             continue
         try:
+            if line.startswith("let "):
+                name, _, parts = line[4:].partition("=")
+                records[f"@{name.strip()}"] = {"values": mix(records, read_parts(parts))}
+                continue
             ref, name, also, portions, *flags = [f.strip() for f in line.split("|")]
             estimated = ref.startswith("mix ")
             if estimated:
-                parts = [p.strip().split(":") for p in ref[4:].split("+")]
-                values = mix(records, [(r, float(g)) for r, g in parts])
+                values = mix(records, read_parts(ref[4:]))
                 weigh, fdc_id = float, None
             else:
                 key = by_description[ref[1:]] if ref.startswith("~") else ref
@@ -126,26 +138,38 @@ def build(records, by_description):
             for portion in filter(None, (p.strip() for p in portions.split(";"))):
                 label, _, wanted = portion.partition("=")
                 food["portions"].append([f"1 {label}", round(weigh(wanted), 2)])
+            for flag in flags:
+                if flag.startswith("check="):
+                    published = float(flag[6:])
+                    energy = values[0] * food["portions"][0][1] / 100
+                    if abs(energy / published - 1) > TOLERANCE:
+                        raise ValueError(f"{energy:.0f} kcal, published {published:.0f}")
             foods.append(food)
         except (KeyError, ValueError) as error:
-            errors.append(f"foods.txt:{number}: {line[:50]}: {type(error).__name__} {error}")
+            errors.append(f"{source}:{number}: {line[:50]}: {type(error).__name__} {error}")
     return foods, errors
 
 
 def main():
     records, by_description = load(*sys.argv[1:3])
-    foods, errors = build(records, by_description)
+    slugs = set()
+    built = {
+        output: build(records, by_description, source, slugs)
+        for source, output in CATALOGUES.items()
+    }
+    errors = [error for _, found in built.values() for error in found]
     if errors:
         sys.exit("\n".join(errors))
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    rows = ",\n".join(json.dumps(f, ensure_ascii=False, separators=(",", ":")) for f in foods)
+    ASSETS.mkdir(parents=True, exist_ok=True)
     source = "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central. fdc.nal.usda.gov (CC0 1.0)"
-    OUTPUT.write_text(
-        '{"source":%s,\n"nutrients":%s,\n"foods":[\n%s\n]}\n'
-        % (json.dumps(source), json.dumps(list(NUTRIENTS)), rows)
-    )
-    names = sum(len(f["also"]) for f in foods)
-    print(f"{len(foods)} foods, {names} names, {OUTPUT.stat().st_size} bytes")
+    for output, (foods, _) in built.items():
+        rows = ",\n".join(json.dumps(f, ensure_ascii=False, separators=(",", ":")) for f in foods)
+        (ASSETS / output).write_text(
+            '{"source":%s,\n"nutrients":%s,\n"foods":[\n%s\n]}\n'
+            % (json.dumps(source), json.dumps(list(NUTRIENTS)), rows)
+        )
+        names = sum(len(f["also"]) for f in foods)
+        print(f"{output}: {len(foods)} foods, {names} names, {(ASSETS / output).stat().st_size} bytes")
 
 
 main()

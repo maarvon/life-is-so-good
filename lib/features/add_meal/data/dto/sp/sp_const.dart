@@ -98,9 +98,10 @@ class SPConst {
   /// Used to default drinks to millilitre entry in the app.
   static const blsBeverageGroups = {'N', 'P'};
 
-  /// Source code of the food catalogue bundled with the app. Not a backend
-  /// source, and always on: it costs no request to search.
+  /// Source codes of the food catalogues bundled with the app. Not backend
+  /// sources, and always on: they cost no request to search.
   static const mexicanFoodsSourceCode = 'mx_catalog';
+  static const koreanFoodsSourceCode = 'kr_catalog';
 
   /// Human-readable names of the backend food sources, keyed by
   /// food_source.code. Proper nouns — shown as-is in every app language.
@@ -118,6 +119,7 @@ class SPConst {
     'mvt': 'Matvaretabellen (Mattilsynet)',
     'slv': 'Livsmedelsdatabasen (Livsmedelsverket)',
     mexicanFoodsSourceCode: 'USDA FoodData Central',
+    koreanFoodsSourceCode: 'USDA FoodData Central',
   };
 
   /// Compact source labels for chips on list items, where the full
@@ -136,6 +138,7 @@ class SPConst {
     'mvt': 'Matvaretabellen',
     'slv': 'Livsmedelsverket',
     mexicanFoodsSourceCode: 'México',
+    koreanFoodsSourceCode: 'Corea',
   };
 
   /// Sources offered in Settings → Food databases. INDB and TBCA exist in
@@ -170,6 +173,7 @@ class SPConst {
     'mvt': 'https://www.matvaretabellen.no',
     'slv': 'https://soknaringsinnehall.livsmedelsverket.se',
     mexicanFoodsSourceCode: 'https://fdc.nal.usda.gov',
+    koreanFoodsSourceCode: 'https://fdc.nal.usda.gov',
   };
 
   /// BCP 47 locale used in food_translation for [language], or null when
