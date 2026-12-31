@@ -47,6 +47,7 @@ import 'package:opennutritracker/features/diary/presentation/bloc/diary_bloc.dar
 import 'package:opennutritracker/features/diary/presentation/widgets/day_info_widget.dart';
 import 'package:opennutritracker/features/home/presentation/bloc/home_bloc.dart';
 import 'package:opennutritracker/features/meal_detail/presentation/bloc/meal_detail_bloc.dart';
+import 'package:opennutritracker/features/steps/data/steps_repository.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 import 'package:provider/provider.dart';
 
@@ -172,6 +173,10 @@ void main() {
       intakeBox: intakeBox,
       trackedDayBox: trackedDayBox,
       userActivityBox: activityBox,
+      stepsBox: await Hive.openBox<int>(
+        'diary_delete_steps_$tag',
+        bytes: Uint8List(0),
+      ),
     );
     final configDataSource = ConfigDataSource(db);
     await configDataSource.initializeConfig();
@@ -224,6 +229,9 @@ void main() {
       RecipeRepository(RecipeDataSource(db)),
     );
     locator
+      ..registerSingleton<StepsRepository>(
+        StepsRepository(db, configRepository),
+      )
       ..registerSingleton<DiaryBloc>(
         DiaryBloc(getTrackedDay, getConfig, getIntake),
       )

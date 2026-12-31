@@ -77,6 +77,8 @@ class HiveDBProvider extends ChangeNotifier {
   // The food this person has at home, and the dish ideas they starred.
   static const pantryBoxName = 'PantryBox';
   static const favouriteDishBoxName = 'FavouriteDishBox';
+  // Steps written down per diary day, keyed yyyy-MM-dd.
+  static const stepsBoxName = 'StepsBox';
   // #471: registry of profiles. Global — shared across every profile so
   // the app can enumerate and switch profiles before any one of them is
   // active.
@@ -106,6 +108,7 @@ class HiveDBProvider extends ChangeNotifier {
     reminderBoxName,
     pantryBoxName,
     favouriteDishBoxName,
+    stepsBoxName,
   ];
 
   // Global boxes — opened once, never closed on a profile switch.
@@ -139,6 +142,7 @@ class HiveDBProvider extends ChangeNotifier {
   Box<ReminderDBO>? _reminderBox;
   Box<String>? _pantryBox;
   Box<String>? _favouriteDishBox;
+  Box<int>? _stepsBox;
 
   late final HiveAesCipher _cipher;
   String _activeProfileId = '';
@@ -170,6 +174,7 @@ class HiveDBProvider extends ChangeNotifier {
   Box<String> get pantryBox => _requireBox(_pantryBox, pantryBoxName);
   Box<String> get favouriteDishBox =>
       _requireBox(_favouriteDishBox, favouriteDishBoxName);
+  Box<int> get stepsBox => _requireBox(_stepsBox, stepsBoxName);
 
   Box<T> _requireBox<T>(Box<T>? box, String name) {
     if (_switching) {
@@ -277,6 +282,7 @@ class HiveDBProvider extends ChangeNotifier {
     _favouriteDishBox = await _openEncryptedBox(
       boxNameFor(favouriteDishBoxName, suffix),
     );
+    _stepsBox = await _openEncryptedBox(boxNameFor(stepsBoxName, suffix));
   }
 
   Future<void> _closeActiveProfileBoxes() async {
@@ -295,6 +301,7 @@ class HiveDBProvider extends ChangeNotifier {
       if (_reminderBox != null) _reminderBox!.close(),
       if (_pantryBox != null) _pantryBox!.close(),
       if (_favouriteDishBox != null) _favouriteDishBox!.close(),
+      if (_stepsBox != null) _stepsBox!.close(),
     ]);
     _configBox = null;
     _intakeBox = null;
@@ -310,6 +317,7 @@ class HiveDBProvider extends ChangeNotifier {
     _reminderBox = null;
     _pantryBox = null;
     _favouriteDishBox = null;
+    _stepsBox = null;
   }
 
   /// Opens (or returns the already-open) box for an arbitrary profile

@@ -12,6 +12,7 @@ import 'package:opennutritracker/features/add_activity/presentation/bloc/recent_
 import 'package:opennutritracker/features/add_activity/presentation/widgets/activity_item_card.dart';
 import 'package:opennutritracker/features/add_activity/presentation/widgets/quick_add_activity_bottom_sheet.dart';
 import 'package:opennutritracker/features/add_meal/presentation/widgets/no_results_widget.dart';
+import 'package:opennutritracker/features/steps/presentation/steps_card.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
 class AddActivityScreen extends StatefulWidget {
@@ -117,7 +118,9 @@ class _AddActivityScreenState extends State<AddActivityScreen>
                 );
               },
             ),
-            const SizedBox(height: Dimens.spacing16),
+            const SizedBox(height: Dimens.spacing12),
+            StepsCard(day: _day, padding: EdgeInsets.zero),
+            const SizedBox(height: Dimens.spacing12),
             TabBar(
               tabs: [
                 Tab(text: S.of(context).allItemsLabel),

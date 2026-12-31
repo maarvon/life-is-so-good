@@ -143,6 +143,7 @@ import 'package:opennutritracker/features/pantry/presentation/bloc/pantry_bloc.d
 import 'package:opennutritracker/features/reminders/data/data_source/reminder_data_source.dart';
 import 'package:opennutritracker/features/reminders/data/repository/reminder_repository.dart';
 import 'package:opennutritracker/features/reminders/domain/reminder_scheduler.dart';
+import 'package:opennutritracker/features/steps/data/steps_repository.dart';
 import 'package:opennutritracker/features/reminders/presentation/bloc/reminders_bloc.dart';
 import 'package:opennutritracker/features/settings/domain/usecase/download_sample_csv_usecase.dart';
 import 'package:opennutritracker/features/settings/domain/usecase/download_sample_json_usecase.dart';
@@ -625,6 +626,7 @@ Future<void> initLocator() async {
       habitRepository: locator(),
       reminderRepository: locator(),
       pantryRepository: locator(),
+      stepsRepository: locator(),
     ),
   );
   locator.registerLazySingleton(
@@ -640,6 +642,7 @@ Future<void> initLocator() async {
       habitRepository: locator(),
       reminderRepository: locator(),
       pantryRepository: locator(),
+      stepsRepository: locator(),
       onRemindersImported: () => locator<ReminderScheduler>().refresh(),
       restoreTrackedDays:
           (
@@ -728,6 +731,9 @@ Future<void> initLocator() async {
   );
   locator.registerLazySingleton<PantryRepository>(
     () => PantryRepository(hiveDBProvider),
+  );
+  locator.registerLazySingleton<StepsRepository>(
+    () => StepsRepository(hiveDBProvider, locator()),
   );
   locator.registerLazySingleton<ReminderRepository>(
     () => ReminderRepository(locator()),

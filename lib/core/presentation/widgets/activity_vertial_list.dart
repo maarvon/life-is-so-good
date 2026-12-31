@@ -8,6 +8,7 @@ import 'package:opennutritracker/core/styles/dimens.dart';
 import 'package:opennutritracker/core/utils/navigation_options.dart';
 import 'package:opennutritracker/features/add_activity/presentation/add_activity_screen.dart';
 import 'package:opennutritracker/features/home/domain/entity/shared_activity_payload.dart';
+import 'package:opennutritracker/features/steps/presentation/steps_card.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
 enum _ActivityPopupMenuSelection { onCopy, onShare, onImport }
@@ -116,6 +117,7 @@ class _ActivityVerticalListState extends State<ActivityVerticalList> {
         ),
         Column(
           children: [
+            StepsCard(day: widget.day),
             for (final userActivity in widget.userActivityList)
               ActivityCard(
                 activityEntity: userActivity,

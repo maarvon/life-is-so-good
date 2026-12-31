@@ -157,6 +157,7 @@ class _TestHiveDBProvider extends HiveDBProvider {
   final Box<ReminderDBO> reminders;
   final Box<String> pantry;
   final Box<String> dishes;
+  final Box<int> steps;
   final Box<ConfigDBO> sharedAppConfig;
 
   _TestHiveDBProvider({
@@ -174,6 +175,7 @@ class _TestHiveDBProvider extends HiveDBProvider {
     required this.reminders,
     required this.pantry,
     required this.dishes,
+    required this.steps,
     required this.sharedAppConfig,
   });
 
@@ -205,6 +207,8 @@ class _TestHiveDBProvider extends HiveDBProvider {
   Box<String> get pantryBox => pantry;
   @override
   Box<String> get favouriteDishBox => dishes;
+  @override
+  Box<int> get stepsBox => steps;
   @override
   Box<ConfigDBO> get appConfigBox => sharedAppConfig;
 }
@@ -250,6 +254,7 @@ void main() {
       ),
       pantry: await Hive.openBox<String>('wipe_pantry_$tag'),
       dishes: await Hive.openBox<String>('wipe_dishes_$tag'),
+      steps: await Hive.openBox<int>('wipe_steps_$tag'),
       favourites: favouriteBox = await Hive.openBox<FavouriteMealDBO>(
         'wipe_favourites_$tag',
       ),
@@ -430,6 +435,12 @@ void main() {
 
     expect(provider.pantryBox.isEmpty, isTrue);
     expect(provider.favouriteDishBox.isEmpty, isTrue);
+  });
+
+  test('clears the steps', () async {
+    await provider.stepsBox.put('2026-06-15', 6500);
+    await sut.deleteAll();
+    expect(provider.stepsBox.isEmpty, isTrue);
   });
 
   test('clears the active profile\'s reminders', () async {

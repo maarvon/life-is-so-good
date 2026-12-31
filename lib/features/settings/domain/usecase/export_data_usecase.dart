@@ -29,6 +29,7 @@ import 'package:opennutritracker/features/reminders/data/repository/reminder_rep
 import 'package:opennutritracker/features/settings/domain/export_import_failure.dart';
 import 'package:opennutritracker/features/settings/domain/goal_settings_backup.dart';
 import 'package:opennutritracker/features/settings/domain/tracked_day_boundary_record.dart';
+import 'package:opennutritracker/features/steps/data/steps_repository.dart';
 
 /// The two export shapes available from Settings → Export / Import App Data.
 /// JSON is the canonical backup-and-restore format the app re-imports from;
@@ -50,6 +51,7 @@ class ExportDataUsecase {
   final HabitRepository? _habitRepository;
   final ReminderRepository? _reminderRepository;
   final PantryRepository? _pantryRepository;
+  final StepsRepository? _stepsRepository;
 
   ExportDataUsecase(
     this._userActivityRepository,
@@ -64,14 +66,17 @@ class ExportDataUsecase {
     HabitRepository? habitRepository,
     ReminderRepository? reminderRepository,
     PantryRepository? pantryRepository,
+    StepsRepository? stepsRepository,
   }) : _habitRepository = habitRepository,
        _reminderRepository = reminderRepository,
-       _pantryRepository = pantryRepository;
+       _pantryRepository = pantryRepository,
+       _stepsRepository = stepsRepository;
 
   static const habitsJsonFileName = 'habits.json';
   static const habitLogJsonFileName = 'habit_log.json';
   static const remindersJsonFileName = 'reminders.json';
   static const pantryJsonFileName = 'pantry.json';
+  static const stepsJsonFileName = 'steps.json';
 
   /// Exports user activity, intake, tracked day, recipe, weight-log, Custom
   /// activity template and favourites data, plus the profile's goal
@@ -342,6 +347,12 @@ class ExportDataUsecase {
           archive.addFile(
             ArchiveFile(pantryJsonFileName, bytes.length, bytes),
           );
+        }
+
+        final steps = _stepsRepository;
+        if (steps != null) {
+          final bytes = utf8.encode(jsonEncode(steps.toBackup()));
+          archive.addFile(ArchiveFile(stepsJsonFileName, bytes.length, bytes));
         }
 
         final habits = _habitRepository;

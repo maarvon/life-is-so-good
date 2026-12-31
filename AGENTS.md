@@ -262,6 +262,7 @@ lib/
     add_activity/ # Log physical activity, including custom kcal templates
     activity_detail/ # View logged activity
     fasting/      # Intermittent-fasting timer with content-warning gate
+    steps/        # Steps per diary day, written down by hand
     pantry/       # What is at home, and dish ideas from assets/foods/dishes.json
     habits/       # Habits by time of day, calendar and 7/30-day consistency
     reminders/    # Reminders the user writes, scheduled as notifications
@@ -318,6 +319,7 @@ Named routes are defined in `NavigationOptions` and registered in `main.dart`. T
 | `HabitLogBox`                  | `HabitLogDBO`               | What was done of each habit per logical day                          |
 | `PantryBox`                    | `String` (JSON)             | Foods at home, as written, with an optional amount                   |
 | `FavouriteDishBox`             | `String`                    | Starred dish ideas; the key is the dish id                           |
+| `StepsBox`                     | `int`                       | Steps written down per diary day, keyed `yyyy-MM-dd`                 |
 | `ReminderBox`                  | `ReminderDBO`               | Reminders with their own text, picture and times                     |
 
 When adding a new `@HiveType`, assign a unique `typeId`. Check all existing DBOs to avoid collisions — IDs are currently scattered across 0–30+.

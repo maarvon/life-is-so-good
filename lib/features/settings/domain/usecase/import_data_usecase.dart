@@ -35,6 +35,7 @@ import 'package:opennutritracker/features/settings/domain/export_import_failure.
 import 'package:opennutritracker/features/settings/domain/goal_settings_backup.dart';
 import 'package:opennutritracker/features/settings/domain/tracked_day_boundary_record.dart';
 import 'package:opennutritracker/features/settings/domain/usecase/export_data_usecase.dart';
+import 'package:opennutritracker/features/steps/data/steps_repository.dart';
 
 /// Opens the system file picker for a single file of any type and resolves
 /// to the pick, or to null when the user dismissed the picker.
@@ -68,6 +69,7 @@ class ImportDataUsecase {
   final HabitRepository? _habitRepository;
   final ReminderRepository? _reminderRepository;
   final PantryRepository? _pantryRepository;
+  final StepsRepository? _stepsRepository;
 
   /// Runs once the backup is in place, to schedule its reminders.
   final Future<void> Function()? _onRemindersImported;
@@ -94,10 +96,12 @@ class ImportDataUsecase {
     HabitRepository? habitRepository,
     ReminderRepository? reminderRepository,
     PantryRepository? pantryRepository,
+    StepsRepository? stepsRepository,
     Future<void> Function()? onRemindersImported,
   }) : _habitRepository = habitRepository,
        _reminderRepository = reminderRepository,
        _pantryRepository = pantryRepository,
+       _stepsRepository = stepsRepository,
        _onRemindersImported = onRemindersImported,
        _pickFile = pickFile,
        _restoreTrackedDays = restoreTrackedDays;
@@ -217,6 +221,12 @@ class ImportDataUsecase {
         ? const <PantryBackup>[]
         : _decodeJsonList(pantryFile, PantryBackup.fromJson);
 
+    // Steps per day, absent from older zips.
+    final stepsFile = archive.findFile(ExportDataUsecase.stepsJsonFileName);
+    final stepDays = stepsFile == null
+        ? const <MapEntry<String, int>>[]
+        : _decodeJsonList(stepsFile, StepsRepository.fromBackup);
+
     // The profile's goal settings (#1363), absent from zips written before
     // they were exported. Checked here with everything else, so a bad
     // value rejects the zip before any of the writes below.
@@ -263,6 +273,7 @@ class ImportDataUsecase {
       for (final backup in pantryBackups) {
         await _pantryRepository?.restore(backup);
       }
+      await _stepsRepository?.restore(stepDays);
       if (goalSettings != null) {
         await _configRepository.setConfigGoalSettings(
           kcalAdjustment: goalSettings.kcalAdjustment,

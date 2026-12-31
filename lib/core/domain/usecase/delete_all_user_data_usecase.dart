@@ -88,6 +88,7 @@ class DeleteAllUserDataUsecase {
         _hiveDBProvider.reminderBox.clear(),
         _hiveDBProvider.pantryBox.clear(),
         _hiveDBProvider.favouriteDishBox.clear(),
+        _hiveDBProvider.stepsBox.clear(),
       ]);
       await recordTrackedDayBoundary(ConfigDataSource(_hiveDBProvider));
     });

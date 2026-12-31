@@ -47,6 +47,7 @@ import 'package:opennutritracker/features/reminders/domain/entity/reminder_entit
 import 'package:opennutritracker/features/settings/domain/export_import_failure.dart';
 import 'package:opennutritracker/features/settings/domain/usecase/export_data_usecase.dart';
 import 'package:opennutritracker/features/settings/domain/usecase/import_data_usecase.dart';
+import 'package:opennutritracker/features/steps/data/steps_repository.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
@@ -144,8 +145,12 @@ void main() {
       reminderBox: await Hive.openBox<ReminderDBO>('reminder$n'),
       pantryBox: await Hive.openBox<String>('pantry$n'),
       favouriteDishBox: await Hive.openBox<String>('favouriteDish$n'),
+      stepsBox: await Hive.openBox<int>('steps$n'),
     );
   }
+
+  StepsRepository stepsOf(HiveDBProvider db) =>
+      StepsRepository(db, ConfigRepository(ConfigDataSource(db)));
 
   HabitRepository repositoryOf(HiveDBProvider db) =>
       HabitRepository(HabitDataSource(db));
@@ -250,6 +255,7 @@ void main() {
           habitRepository: repositoryOf(db),
           reminderRepository: ReminderRepository(ReminderDataSource(db)),
           pantryRepository: PantryRepository(db),
+        stepsRepository: stepsOf(db),
         ).assembleArchive(
           format: format,
           userActivityJsonFileName: _files.activity,
@@ -280,6 +286,7 @@ void main() {
         habitRepository: repositoryOf(db),
         reminderRepository: ReminderRepository(ReminderDataSource(db)),
         pantryRepository: PantryRepository(db),
+        stepsRepository: stepsOf(db),
         onRemindersImported: () async => imports++,
       ).importData(
         _files.activity,
@@ -370,6 +377,16 @@ void main() {
       await restored.setFavouriteDish('x/a', favourite: false);
       expect(restored.getItems().single.name, 'Arroz');
       expect(restored.getFavouriteDishes(), isEmpty);
+    });
+
+    test('restores the steps of each day', () async {
+      final source = await device();
+      final day = DateTime.utc(2026, 6, 14);
+      await stepsOf(source).setSteps(day, 6500);
+
+      final target = await device();
+      expect(await import(target, await export(source, .json)), isTrue);
+      expect(await stepsOf(target).stepsOn(day), 6500);
     });
 
     test('a CSV export leaves habits out', () async {

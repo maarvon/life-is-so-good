@@ -138,6 +138,7 @@ void main() {
         reminderBox: await Hive.openBox<ReminderDBO>('delete_all_reminders'),
         pantryBox: await Hive.openBox<String>('delete_all_pantry'),
         favouriteDishBox: await Hive.openBox<String>('delete_all_dishes'),
+        stepsBox: await Hive.openBox<int>('delete_all_steps'),
       );
       final configDataSource = ConfigDataSource(provider);
       configRepository = ConfigRepository(configDataSource);
