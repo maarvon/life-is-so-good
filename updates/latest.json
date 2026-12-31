@@ -1,7 +1,7 @@
 {
-  "versionCode": 107,
-  "versionName": "1.6.0",
-  "notes": "Nuevo: 116 alimentos y comidas coreanas con sus macros y porciones, como kimchi, bibimbap, kimbap, tteokbokki, ramyeon, bulgogi y japchae. Encuéntralos al buscar o al describir tu comida.",
-  "url": "https://raw.githubusercontent.com/maarvon/life-is-so-good/descargas/life-is-so-good-1.6.0.apk",
-  "sha256": "13c2b52be78dd1bbd8a0233e18006a0926701a5bc5ed8e5cbef9913c7e32ac33"
+  "versionCode": 108,
+  "versionName": "1.7.0",
+  "notes": "Ahora puedes anotar a mano los pasos del día en Actividad, desde Inicio, Diario o al agregar una actividad. Puedes corregirlos o quitarlos cuando quieras.",
+  "url": "https://raw.githubusercontent.com/maarvon/life-is-so-good/descargas/life-is-so-good-1.7.0.apk",
+  "sha256": "bd02b77abc4adb1ee5a6f891594e3ba9f71d5c9c7e8bc3caeb839a6f707029ec"
 }
